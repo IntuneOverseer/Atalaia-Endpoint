@@ -1,6 +1,6 @@
 <script>
 /* ===================== CONFIGURAÇÃO ===================== */
-const APP = { name: 'Atalaia Endpoint', short: 'ATALAIA', version: '0.1.2', credit: 'KaLeK', storeKey: 'atalaia.state.v010' };
+const APP = { name: 'Atalaia Endpoint', short: 'ATALAIA', version: '0.1.3', credit: 'KaLeK', storeKey: 'atalaia.state.v010' };
 
 /* ===================== IDIOMAS (PT-BR / EN) ===================== */
 const I18N = {

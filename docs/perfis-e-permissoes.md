@@ -1,8 +1,10 @@
-# Perfis e permissões · Atalaia Endpoint v0.1.2
+# Perfis e permissões · Atalaia Endpoint v0.1.3
 
 🇧🇷 Português · [🇺🇸 English](#english)
 
 A demonstração tem três perfis fictícios. **Qualquer senha não vazia entra**; não existe autenticação real nesta versão.
+
+A sessão vale só para a aba aberta (`sessionStorage`). Toda visita nova, ou uma aba nova, começa na tela de login; um F5 na mesma aba mantém o usuário logado. O botão **Sair** volta para a tela de login na hora.
 
 | Usuário | Nome (fictício) | Perfil | O que pode |
 |---|---|---|---|

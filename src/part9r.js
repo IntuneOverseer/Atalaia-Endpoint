@@ -43,8 +43,9 @@ const SESSION_KEY='atalaia.session';
 let SESSION=null;
 function can(a){return !SESSION||!(ROLE_BLOCK[SESSION.role]||[]).includes(a);}
 function needsAppr(){return !!SESSION&&SESSION.role==='analista';}
-function loadSession(){try{const o=JSON.parse(localStorage.getItem(SESSION_KEY)||'null'); if(o&&ROLES[o.role]) return o;}catch(e){} return null;}
-function saveSession(){try{SESSION?localStorage.setItem(SESSION_KEY,JSON.stringify(SESSION)):localStorage.removeItem(SESSION_KEY);}catch(e){}}
+/* sessão por aba (sessionStorage): toda visita nova começa na tela de login; F5 na mesma aba mantém logado */
+function loadSession(){try{localStorage.removeItem(SESSION_KEY); const o=JSON.parse(sessionStorage.getItem(SESSION_KEY)||'null'); if(o&&ROLES[o.role]) return o;}catch(e){} return null;}
+function saveSession(){try{SESSION?sessionStorage.setItem(SESSION_KEY,JSON.stringify(SESSION)):sessionStorage.removeItem(SESSION_KEY);}catch(e){}}
 
 /* bloqueio visual das ações que o perfil não pode fazer */
 (function(){const css=Object.keys(ROLE_BLOCK).filter(r=>ROLE_BLOCK[r].length).map(r=>ROLE_BLOCK[r].map(a=>`body.r-${r} .main [data-act="${a}"],body.r-${r} .drawer [data-act="${a}"],body.r-${r} .modal [data-act="${a}"],body.r-${r} .side [data-act="${a}"]`).join(',')+'{opacity:.42;cursor:not-allowed;filter:grayscale(.6)}').join('\n');

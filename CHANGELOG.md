@@ -1,5 +1,23 @@
 # Changelog · Atalaia Endpoint
 
+## v0.1.3 · 2026-12-04
+
+### 🇧🇷 Português
+
+- **Login a cada visita:** a sessão passou a valer só para a aba aberta (`sessionStorage`). Toda visita nova, ou uma aba nova, abre na tela de login com o paladino; um F5 na mesma aba mantém o usuário logado.
+  - Antes, a sessão ficava guardada no `localStorage` e quem voltava ao link caía direto no painel, sem passar pelo login.
+  - Uma sessão antiga, guardada pela v0.1.2, é apagada na primeira abertura.
+- **README:** o print da tela de login virou o botão de entrada. Clicando na imagem, o sistema abre no login.
+- O kit de scripts não mudou.
+
+### 🇺🇸 English
+
+- **Sign-in on every visit:** the session now lasts only for the open tab (`sessionStorage`). Every new visit, or new tab, opens on the sign-in screen with the paladin; a refresh in the same tab keeps the user signed in.
+  - Before, the session was kept in `localStorage`, so returning visitors went straight to the dashboard and skipped the sign-in.
+  - An old session saved by v0.1.2 is removed on first load.
+- **README:** the sign-in screenshot is now the entry button. Clicking the image opens the system on the sign-in screen.
+- The script kit is unchanged.
+
 ## v0.1.2 · 2026-12-04
 
 ### 🇧🇷 Português

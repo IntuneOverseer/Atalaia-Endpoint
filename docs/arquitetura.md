@@ -1,4 +1,4 @@
-# Arquitetura · Atalaia Endpoint v0.1.2
+# Arquitetura · Atalaia Endpoint v0.1.3
 
 🇧🇷 Português · [🇺🇸 English](#english)
 

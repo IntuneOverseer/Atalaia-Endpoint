@@ -6,6 +6,10 @@
 
 ## ▶ [Clique aqui para abrir o sistema](https://intuneoverseer.github.io/Atalaia-Endpoint/)
 
+[![Tela de login do Atalaia Endpoint. Clique para abrir o sistema](docs/img/01-login.png)](https://intuneoverseer.github.io/Atalaia-Endpoint/)
+
+**Clique na imagem** e o sistema abre na tela de login, com o paladino de guarda na torre. Toda visita nova começa por ela.
+
 [![Abrir o sistema](https://img.shields.io/badge/%E2%96%B6%20Abrir%20o%20sistema-Atalaia%20Endpoint-0a63e8?style=for-the-badge)](https://intuneoverseer.github.io/Atalaia-Endpoint/)
 
 Abre direto no navegador, sem instalar nada. Entre com `admin`, `analista` ou `auditor` e qualquer senha.
@@ -18,11 +22,9 @@ O Atalaia Endpoint é um projeto de portfólio inspirado em ferramentas corporat
 ▶ **Abrir a demonstração:** https://intuneoverseer.github.io/Atalaia-Endpoint/
 (entre com `admin`, `analista` ou `auditor` e qualquer senha)
 
-![Tela de login](docs/img/01-login.png)
-
 ## O que é e o que não é (hoje)
 
-| | Situação na v0.1.2 |
+| | Situação na v0.1.3 |
 |---|---|
 | Painel | **Simulador.** Os dados são fictícios e ficam só no seu navegador. O painel ainda não se conecta a máquinas reais. |
 | Scripts | **Reais.** Simulam por padrão e só alteram com `-Apply` / `--apply`. Gravam um manifesto de rollback antes de mudar qualquer coisa. |
@@ -92,6 +94,10 @@ Licença [MIT](LICENSE): pode usar, copiar e adaptar, inclusive em empresas, man
 
 ## ▶ [Click here to open the system](https://intuneoverseer.github.io/Atalaia-Endpoint/)
 
+[![Atalaia Endpoint sign-in screen. Click to open the system](docs/img/01-login.png)](https://intuneoverseer.github.io/Atalaia-Endpoint/)
+
+**Click the image** and the system opens on the sign-in screen, with the paladin guarding the tower. Every new visit starts there.
+
 Atalaia Endpoint is a portfolio project inspired by enterprise endpoint management tools such as Tanium and Microsoft Intune. It has two parts:
 
 1. **HTML dashboard (simulator):** a single file, nothing to install, running in the browser with 200 fictitious machines. It shows what operating inventory, fleet-wide questions, software deployment, patches and vulnerabilities would look like.
@@ -102,7 +108,7 @@ Atalaia Endpoint is a portfolio project inspired by enterprise endpoint manageme
 
 ## What it is and isn't (today)
 
-| | Status in v0.1.2 |
+| | Status in v0.1.3 |
 |---|---|
 | Dashboard | **Simulator.** Data is fictitious and stays in your browser. It does not connect to real machines yet. |
 | Scripts | **Real.** They simulate by default and only change things with `-Apply` / `--apply`. A rollback manifest is written before any change. |
