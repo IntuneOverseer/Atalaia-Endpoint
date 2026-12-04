@@ -1,0 +1,28 @@
+#!/usr/bin/env python3
+"""Atalaia Endpoint · build: embute o kit (../scripts) no HTML e concatena as partes de src/.
+Uso (dentro de src/): python3 build.py   → gera ../index.html
+A versão exibida no sistema fica em APP.version (part3.js)."""
+import json, pathlib, sys
+
+ROOT = pathlib.Path(__file__).parent
+KIT = ROOT.parent / 'scripts'
+
+files = {}
+for p in sorted(KIT.rglob('*')):
+    rel = p.relative_to(KIT).as_posix()
+    if p.is_file() and p.suffix in ('.ps1', '.sh', '.yml', '.ini') and not rel.startswith('.'):
+        files[rel] = p.read_text(encoding='utf-8')
+catalog = json.loads((KIT / 'catalog.json').read_text(encoding='utf-8'))
+catalog.pop('_comment', None)
+
+def js(o):  # JSON seguro dentro de <script>
+    return json.dumps(o, ensure_ascii=False).replace('</', '<\\/').replace('\u2028', '\\u2028').replace('\u2029', '\\u2029')
+
+(ROOT / 'part9k.js').write_text(
+    '\n/* ===== KIT embutido pelo build.py a partir de kit/scripts (não editar aqui) ===== */\n'
+    f'const KIT = {js(files)};\nconst KIT_CATALOG = {js(catalog)};\n', encoding='utf-8')
+
+order = ['part1.html', 'part2.html', 'part2b.html', 'part3.js', 'part4.js', 'part5.js', 'part6.js', 'part7.js', 'part8.js', 'part9k.js', 'part9a.js', 'part9r.js', 'part9.js']
+out = ROOT.parent / 'index.html'
+out.write_text(''.join((ROOT / f).read_text(encoding='utf-8') for f in order), encoding='utf-8')
+print(out, out.stat().st_size, 'bytes ·', len(files), 'arquivos do kit embutidos')

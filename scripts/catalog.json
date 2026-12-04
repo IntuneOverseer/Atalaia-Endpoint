@@ -1,0 +1,16 @@
+{
+  "_comment": "Catálogo homologado / Approved catalog. Cada item mapeia o ID do sistema para o nome do pacote em cada gerenciador. Edite para a sua empresa / Edit for your company.",
+  "chrome":  { "name": "Google Chrome",        "winget": "Google.Chrome",                   "brew": "google-chrome",        "apt": "google-chrome-stable",    "dnf": "google-chrome-stable" },
+  "firefox": { "name": "Mozilla Firefox",      "winget": "Mozilla.Firefox",                 "brew": "firefox",              "apt": "firefox",                 "dnf": "firefox" },
+  "acrobat": { "name": "Adobe Acrobat Reader", "winget": "Adobe.Acrobat.Reader.64-bit",     "brew": "adobe-acrobat-reader" },
+  "7zip":    { "name": "7-Zip",                "winget": "7zip.7zip" },
+  "java":    { "name": "Java Runtime (Temurin 21)", "winget": "EclipseAdoptium.Temurin.21.JRE", "brew": "temurin@21",     "apt": "temurin-21-jre",          "dnf": "temurin-21-jre" },
+  "zoom":    { "name": "Zoom Workplace",       "winget": "Zoom.Zoom",                       "brew": "zoom" },
+  "vlc":     { "name": "VLC media player",     "winget": "VideoLAN.VLC",                    "brew": "vlc",                  "apt": "vlc",                     "dnf": "vlc" },
+  "npp":     { "name": "Notepad++",            "winget": "Notepad++.Notepad++" },
+  "anydesk": { "name": "AnyDesk",              "winget": "AnyDesk.AnyDesk",                 "brew": "anydesk" },
+  "openssl": { "name": "OpenSSL",              "apt": "openssl libssl3t64",                 "dnf": "openssl openssl-libs" },
+  "openssh": { "name": "OpenSSH Server",       "apt": "openssh-server",                     "dnf": "openssh-server" },
+  "sudo":    { "name": "sudo",                 "apt": "sudo",                               "dnf": "sudo" },
+  "curl":    { "name": "curl",                 "apt": "curl libcurl4t64",                   "dnf": "curl libcurl" }
+}

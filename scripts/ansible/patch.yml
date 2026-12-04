@@ -1,0 +1,31 @@
+---
+# Atalaia Endpoint · patch de segurança em Linux via Ansible
+# Simulação: ansible-playbook -i alvos.ini patch.yml
+# Executar:  ansible-playbook -i alvos.ini patch.yml -e "apply=true"
+# Aviso RHEL específico: -e "advisory=RHSA-2026:8811"   · Reiniciar se preciso: -e "reboot=true"
+- name: Atalaia · patch de segurança
+  hosts: "{{ alvo | default('atalaia_alvos') }}"
+  become: true
+  gather_facts: false
+  serial: "{{ lote | default('25%') }}"
+  max_fail_percentage: "{{ max_falha | default(10) }}"
+  vars:
+    script_dir: "{{ playbook_dir }}/../linux"   # o painel usa script_dir=. quando os arquivos ficam na mesma pasta
+    apply: false
+    reboot: false
+    advisory: ""
+  tasks:
+    - name: Executar atalaia-patch.sh
+      ansible.builtin.script:
+        cmd: >-
+          {{ script_dir }}/atalaia-patch.sh
+          {{ ('--advisory ' ~ (advisory | quote)) if advisory | length > 0 else '--security' }}
+          {{ '--apply' if (apply | bool) else '' }}
+          {{ '--reboot' if (reboot | bool) else '' }}
+      register: r
+      failed_when: r.rc not in [0, 4, 100]
+      changed_when: (apply | bool) and r.rc in [0, 100]
+
+    - name: Resultado
+      ansible.builtin.debug:
+        msg: "{{ r.stdout_lines + (['>>> REINÍCIO PENDENTE'] if r.rc == 100 else []) }}"

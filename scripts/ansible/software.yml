@@ -1,0 +1,34 @@
+---
+# Atalaia Endpoint · software em Linux via Ansible (usa o mesmo script do kit: uma única fonte de verdade)
+# Simulação (padrão):  ansible-playbook -i alvos.ini software.yml -e "action=update pkgs='openssl libssl3t64'"
+# Executar:            ansible-playbook -i alvos.ini software.yml -e "action=update pkgs='openssl libssl3t64' apply=true"
+# Piloto primeiro:     acrescente --limit 'pdv001-loja0001' ou use serial (lotes) abaixo.
+- name: Atalaia · software ({{ action | default('?') }})
+  hosts: "{{ alvo | default('atalaia_alvos') }}"
+  become: true
+  gather_facts: false
+  serial: "{{ lote | default('25%') }}"
+  max_fail_percentage: "{{ max_falha | default(10) }}"
+  vars:
+    script_dir: "{{ playbook_dir }}/../linux"   # o painel usa script_dir=. quando os arquivos ficam na mesma pasta
+    apply: false
+  tasks:
+    - name: Validar parâmetros
+      ansible.builtin.assert:
+        that:
+          - action in ['update', 'install', 'remove']
+          - pkgs is defined and pkgs | length > 0
+        fail_msg: "Informe action=update|install|remove e pkgs='pacote1 pacote2'"
+
+    - name: Executar atalaia-software.sh
+      ansible.builtin.script:
+        cmd: >-
+          {{ script_dir }}/atalaia-software.sh --action {{ action | quote }} --pkgs {{ pkgs | quote }}
+          {{ '--apply' if (apply | bool) else '' }}
+      register: r
+      failed_when: r.rc not in [0, 4]
+      changed_when: (apply | bool) and r.rc == 0
+
+    - name: Resultado
+      ansible.builtin.debug:
+        msg: "{{ r.stdout_lines }}"

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atalaia Endpoint</title>
+<!--
+  ============================================================================
+  ATALAIA ENDPOINT v0.1.0 — Simulador de gestão e segurança de endpoints
+  Desenvolvido por KaLeK. Projeto open source (clean-room): funções inspiradas
+  em plataformas de mercado, código, nome e visual 100% próprios.
+
+  COMO PERSONALIZAR
+  - Nome do sistema ........ altere APP.name (primeiro bloco do <script>)
+  - Idiomas ................ dicionário I18N (pt / en). Para novo idioma,
+                             copie o bloco "en" e traduza.
+  - Dados fictícios ........ função gerarDados(). Em ambiente real, troque pelas
+                             chamadas marcadas com "AMBIENTE REAL:".
+  - Novo módulo ............ 1) adicione em NAV  2) crie VIEWS.<id>()
+                             3) textos em I18N  4) guia em REAL_ENV.<id>
+  - Cores / fontes ......... tokens em :root logo abaixo.
+  ============================================================================
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* Plano: console claro "torre de vigia" — azul elétrico + ciano, grade técnica ao fundo, menu vertical à esquerda. Tema único claro (escolha do projeto). */
+:root{--bg:#edf2f8;--surface:#ffffff;--ink:#0b1626;--muted:#526278;--line:#d6e0ec;--accent:#0a63e8;--accent-d:#0748b0;--cyan:#00a9bd;--soft:#e7f0ff;
+--ok:#0d8a4e;--warn:#b86e00;--high:#d9480f;--crit:#c92a3a;--font-d:'Rajdhani','Segoe UI',system-ui,sans-serif;--font-b:'IBM Plex Sans','Segoe UI',system-ui,sans-serif;--font-m:'JetBrains Mono',Consolas,monospace;
+--glow:0 0 0 1px rgba(10,99,232,.16),0 10px 30px -10px rgba(10,99,232,.40);color-scheme:light}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 var(--font-b);overflow:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:
+ radial-gradient(900px 500px at 85% -10%,rgba(0,169,189,.13),transparent 60%),
+ radial-gradient(700px 500px at 10% 110%,rgba(10,99,232,.10),transparent 60%),
+ linear-gradient(rgba(10,99,232,.05) 1px,transparent 1px) 0 0/32px 32px,
+ linear-gradient(90deg,rgba(10,99,232,.05) 1px,transparent 1px) 0 0/32px 32px;animation:drift 40s linear infinite}
+@keyframes drift{to{background-position:0 0,0 0,0 32px,32px 0}}
+h1,h2,h3{font-family:var(--font-d);font-weight:700;letter-spacing:.02em;text-wrap:balance;margin:0}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+.num{font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <symbol id="i-dashboard" viewBox="0 0 24 24"><path d="M3 3h8v8H3zM13 3h8v5h-8zM13 10h8v11h-8zM3 13h8v8H3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-ask" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 9l2 1.5L8 12M12 12h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-endpoints" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 20h8M12 16v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-discover" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 12l6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-software" viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z M4 7.5l8 4.5 8-4.5M12 12v9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-patch" viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-vulns" viewBox="0 0 24 24"><path d="M12 7a4 4 0 014 4v4a4 4 0 01-8 0v-4a4 4 0 014-4zM9 5l1.5 2M15 5l-1.5 2M4 12h4M16 12h4M5 18l3-1.5M19 18l-3-1.5M12 11v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-threat" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-integrity" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="11.5" cy="13" r="2.8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M13.6 15.1L16 17.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-performance" viewBox="0 0 24 24"><path d="M3 12h4l3-7 4 14 3-7h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-policies" viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="16" cy="6" r="2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="10" cy="12" r="2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="18" cy="18" r="2" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="i-sensitive" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 10V7a4 4 0 018 0v3" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="i-audit" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-reports" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-integrations" viewBox="0 0 24 24"><path d="M9 3v5M15 3v5M6 8h12v4a6 6 0 01-12 0zM12 18v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-admin" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M16 4.5a3.5 3.5 0 010 7M18 14c2 .7 3 2.8 3 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-docs" viewBox="0 0 24 24"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2zM4 5v16M8 7h7M8 11h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6c-2-1.5-5-2-8-1.5v14c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-14c-3-.5-6 0-8 1.5zM12 6v14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 12a8 8 0 108-8 8 8 0 00-6 2.7M4 4v4h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M16 8V5a1 1 0 00-1-1H5a1 1 0 00-1 1v10a1 1 0 001 1h3" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+ </defs>
+</svg>
+
+<style>
+.app{position:relative;z-index:1;display:grid;grid-template-columns:272px 1fr;height:100%}
+.side{background:rgba(255,255,255,.86);backdrop-filter:blur(10px);border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
+.brand{display:flex;align-items:center;gap:12px;padding:20px 18px 14px}
+.logo{width:46px;height:46px;flex:none;position:relative}
+.logo .ring{position:absolute;inset:0;border-radius:50%;border:2px dashed rgba(0,169,189,.55);animation:spin 18s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.brand b{display:block;font:700 22px/1 var(--font-d);letter-spacing:.06em}
+.brand small{display:block;color:var(--muted);font-size:12px;margin-top:4px}
+.nav{flex:1;overflow:auto;padding:6px 12px 12px;display:flex;flex-direction:column;gap:4px}
+.nav h4{font:600 11px/1 var(--font-b);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:14px 10px 6px}
+.nb{position:relative;display:flex;align-items:center;gap:14px;min-height:54px;padding:0 14px;border:1px solid transparent;border-radius:14px;background:none;cursor:pointer;text-align:left;font-weight:600;font-size:15.5px;color:#243449;transition:background .2s,box-shadow .2s,transform .15s}
+.nb svg{width:24px;height:24px;flex:none;color:var(--accent)}
+.nb:hover{background:var(--soft);transform:translateX(2px)}
+.nb.on{background:linear-gradient(90deg,#e3eeff,#f2fbfd);border-color:#bcd3f7;box-shadow:var(--glow);color:var(--ink)}
+.nb.on::before{content:"";position:absolute;left:-12px;top:12px;bottom:12px;width:4px;border-radius:0 4px 4px 0;background:linear-gradient(var(--accent),var(--cyan))}
+.nb.soon{opacity:.55;cursor:default}
+.nb.soon:hover{background:none;transform:none}
+.nb .tag{margin-left:auto;font-size:11px;font-weight:600;padding:2px 8px;border-radius:99px;background:#eef2f7;color:var(--muted)}
+.nb .cnt{margin-left:auto;font-size:12px;font-weight:700;min-width:24px;text-align:center;padding:2px 7px;border-radius:99px;background:var(--crit);color:#fff}
+.side-foot{border-top:1px solid var(--line);padding:14px;display:grid;gap:10px}
+.lang{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#eef3fa;padding:4px;border-radius:12px}
+.lang button{border:0;border-radius:9px;min-height:40px;background:none;font-weight:600;cursor:pointer}
+.lang button.on{background:#fff;box-shadow:0 1px 4px rgba(11,22,38,.14);color:var(--accent)}
+.credit{font-size:12px;color:var(--muted);text-align:center}
+.main{display:flex;flex-direction:column;min-width:0;min-height:0}
+.head{position:relative;display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:16px 28px;background:rgba(255,255,255,.72);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);overflow:hidden}
+.head::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:30%;background:linear-gradient(90deg,transparent,var(--cyan),transparent);animation:scan 5s ease-in-out infinite}
+@keyframes scan{0%{transform:translateX(-100%)}100%{transform:translateX(420%)}}
+.head h1{font-size:28px;line-height:1.1}
+.head .sub{color:var(--muted);font-size:14px}
+.head .ttl{flex:1;min-width:260px}
+.live{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--ok);padding:6px 12px;border-radius:99px;background:#e8f7ef}
+.dot{width:9px;height:9px;border-radius:50%;background:currentColor;box-shadow:0 0 0 0 currentColor;animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(13,138,78,.5)}70%{box-shadow:0 0 0 9px rgba(13,138,78,0)}100%{box-shadow:0 0 0 0 rgba(13,138,78,0)}}
+.head .menu-btn{display:none}
+.view{flex:1;overflow:auto;padding:24px 28px 48px}
+.demo-flag{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--warn);background:#fff4e0;border:1px solid #f3d6a2;padding:4px 10px;border-radius:99px}
+</style>

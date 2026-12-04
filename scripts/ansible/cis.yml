@@ -1,0 +1,26 @@
+---
+# Atalaia Endpoint · checagens CIS em Linux via Ansible
+# Auditoria: ansible-playbook -i alvos.ini cis.yml
+# Corrigir:  ansible-playbook -i alvos.ini cis.yml -e "checks=ssh,pwd apply=true"
+- name: Atalaia · CIS
+  hosts: "{{ alvo | default('atalaia_alvos') }}"
+  become: true
+  gather_facts: false
+  serial: "{{ lote | default('25%') }}"
+  vars:
+    script_dir: "{{ playbook_dir }}/../linux"   # o painel usa script_dir=. quando os arquivos ficam na mesma pasta
+    apply: false
+    checks: "ssh,pwd,enc,upd,fw"
+  tasks:
+    - name: Executar atalaia-cis.sh
+      ansible.builtin.script:
+        cmd: >-
+          {{ script_dir }}/atalaia-cis.sh --check {{ checks | quote }}
+          {{ '--apply' if (apply | bool) else '' }}
+      register: r
+      failed_when: r.rc not in [0, 5]
+      changed_when: (apply | bool) and r.rc == 0
+
+    - name: Resultado
+      ansible.builtin.debug:
+        msg: "{{ r.stdout_lines }}"

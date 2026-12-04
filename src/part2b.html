@@ -1,0 +1,252 @@
+
+<!-- ===================== TELA DE LOGIN (v0.1.2) =====================
+     Formulário claro à esquerda + cena noturna do castelo à direita.
+     O paladino reage ao formulário (classes st-* em #login):
+       st-user = digitando usuário · st-pw = digitando senha (ergue o escudo)
+       st-peek = senha visível (espia) · st-err = acesso negado · st-ok = entrou
+     Perfis fictícios e permissões: bloco LOGIN E PERFIS no <script>. -->
+<style>
+.login{position:fixed;inset:0;z-index:100;display:grid;grid-template-columns:minmax(380px,500px) 1fr;background:#fff;transition:opacity .6s}
+.login[hidden]{display:none}
+.login.out{opacity:0;pointer-events:none}
+.lg-panel{position:relative;overflow:auto;padding:28px 40px 22px;display:flex;flex-direction:column;gap:16px;background:#fff;border-right:1px solid var(--line);transition:transform .6s,opacity .6s}
+.login.out .lg-panel{transform:translateX(-24px)}
+.lg-top{display:flex;align-items:center;gap:12px}
+.lg-top .brand{padding:0;flex:1}
+.lg-lang{width:118px}
+.lg-lang button{min-height:36px;font-size:13px}
+.lg-panel h1{font-size:30px;line-height:1.1;margin-top:6px}
+.lg-intro{margin:0;color:#33445b;font-size:15px;line-height:1.55}
+.lg-feats{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.lg-feats li{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;color:#243449}
+.lg-feats svg{width:22px;height:22px;color:var(--accent);flex:none}
+#lg-form{display:grid;gap:12px;padding:18px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(180deg,#fbfdff,#f4f8fe)}
+.lg-pw{position:relative;display:flex}
+.lg-pw .input{flex:1;padding-right:54px}
+.lg-eye{position:absolute;right:4px;top:4px;bottom:4px;width:44px;border:0;border-radius:9px;background:none;cursor:pointer;color:var(--muted);display:grid;place-items:center}
+.lg-eye:hover{background:var(--soft);color:var(--accent)}
+.lg-eye svg{width:22px;height:22px}
+.lg-err{min-height:20px;font-size:14px;font-weight:600;color:var(--crit)}
+.lg-go{width:100%;min-height:52px;font-size:16px}
+.lg-demo{display:grid;gap:10px}
+.lg-demo-h{font:600 12px/1 var(--font-b);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.lg-roles{display:grid;gap:8px}
+.lg-role{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;text-align:left;min-height:64px;padding:10px 14px;border:1px solid var(--line);border-radius:14px;background:#fff;cursor:pointer;transition:border-color .2s,box-shadow .2s,transform .15s}
+.lg-role:hover{border-color:var(--rc);box-shadow:0 8px 22px -14px var(--rc);transform:translateY(-1px)}
+.lg-role:disabled{opacity:.6;cursor:wait;transform:none}
+.lg-role .av{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:#fff;font:700 17px var(--font-d);background:var(--rc)}
+.lg-role b{display:block;font-size:15px}
+.lg-role small{display:block;color:var(--muted);font-size:13px;line-height:1.35}
+.lg-role .go{font-size:13px;font-weight:700;color:var(--rc);white-space:nowrap}
+.lg-note{margin:0;font-size:13px;color:#7a4a00;background:#fff7e8;border:1px solid #f3d6a2;border-radius:12px;padding:10px 12px}
+.lg-foot{margin-top:auto;padding-top:8px;font-size:12.5px;color:var(--muted);text-align:center}
+.lg-foot b{color:var(--ink)}
+.lg-scene{position:relative;overflow:hidden;background:#0a1030;min-height:0}
+.lg-scene svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.lg-tag{position:absolute;z-index:2;left:0;right:0;top:0;padding:30px 40px 50px;text-align:center;color:#fff;background:linear-gradient(#060b22,rgba(6,11,34,0));pointer-events:none}
+.lg-tag b{display:block;font:700 34px/1.1 var(--font-d);letter-spacing:.03em;text-shadow:0 2px 18px rgba(0,0,0,.6)}
+.lg-tag span{display:block;margin-top:8px;font-size:14px;letter-spacing:.24em;text-transform:uppercase;color:#a9c3ff}
+/* --- cena: animações --- */
+#castle .tw{animation:twk 3s ease-in-out infinite}
+@keyframes twk{50%{opacity:.25}}
+#castle .win{animation:winb 7s steps(1) infinite}
+@keyframes winb{0%,86%{opacity:1}88%{opacity:.35}90%,100%{opacity:1}}
+#castle .ping{transform-box:fill-box;transform-origin:center;animation:ping 3.2s ease-out infinite;opacity:0}
+@keyframes ping{0%{transform:scale(.3);opacity:.9}100%{transform:scale(2.4);opacity:0}}
+#castle .fl{transform-box:fill-box;transform-origin:50% 100%;animation:fl .18s ease-in-out infinite alternate}
+@keyframes fl{from{transform:scale(.92,.86) skewX(-3deg)}to{transform:scale(1.06,1.1) skewX(3deg)}}
+#castle .flw{transform-box:fill-box;transform-origin:50% 100%;transition:transform .5s}
+#castle .tglow{transform-box:fill-box;transform-origin:center;animation:tg 2.4s ease-in-out infinite;transition:transform .6s}
+@keyframes tg{50%{opacity:.75}}
+#castle .slit{fill:#ffb347;filter:url(#glow);animation:tg 3.6s ease-in-out infinite}
+#castle #palb{animation:breath 3.4s ease-in-out infinite}
+@keyframes breath{50%{transform:translateY(1.4px)}}
+#castle .cape{transform-box:view-box;transform-origin:300px 214px;animation:cape 4s ease-in-out infinite}
+@keyframes cape{50%{transform:skewX(2.2deg)}}
+#castle .plume{transform-box:view-box;transform-origin:302px 152px;animation:plume 2.8s ease-in-out infinite}
+@keyframes plume{50%{transform:rotate(5deg)}}
+#castle .eye{transform-box:fill-box;transform-origin:center;animation:blink 5.2s infinite;transition:fill .3s}
+@keyframes blink{0%,93%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+#castle .sarm{transform-box:view-box;transform-origin:330px 218px;transition:transform .5s cubic-bezier(.3,1.35,.5,1)}
+#castle .larm{transform-box:view-box;transform-origin:268px 218px;transition:transform .45s cubic-bezier(.3,1.3,.5,1)}
+#castle .shield{transform-box:view-box;transform-origin:255px 255px;transition:transform .45s cubic-bezier(.3,1.3,.5,1)}
+#castle .door{transform-box:view-box;transition:transform 1s .35s cubic-bezier(.4,0,.2,1)}
+#castle .door-l{transform-origin:262px 650px}
+#castle .door-r{transform-origin:338px 650px}
+#castle .gate-light{opacity:0;transition:opacity .8s .5s}
+#castle #bub{transition:opacity .25s}
+#castle #bub.pop{animation:pop .35s cubic-bezier(.3,1.5,.5,1)}
+#castle #bub{transform-box:fill-box;transform-origin:100% 100%}
+@keyframes pop{from{transform:scale(.8);opacity:0}}
+/* estados do paladino */
+.st-pw #castle .shield{transform:translate(45px,-70px) rotate(-4deg)}
+.st-pw #castle .larm{transform:rotate(-75deg)}
+.st-peek #castle .shield{transform:translate(44px,-26px) rotate(-3deg)}
+.st-peek #castle .larm{transform:rotate(-58deg)}
+.st-err #castle .sarm{transform:rotate(55deg)}
+.st-err #castle .larm{transform:rotate(-25deg)}
+.st-err #castle .shield{animation:shk .12s linear 5;transform:translate(18px,-10px)}
+@keyframes shk{0%,100%{transform:translate(18px,-10px)}50%{transform:translate(24px,-10px) rotate(2deg)}}
+.st-err #castle .eye{fill:#ff6b6b}
+.st-ok #castle .sarm{transform:rotate(-150deg)}
+.st-ok #castle .shield{transform:translate(-4px,8px) rotate(-8deg)}
+.st-ok #castle .eye{fill:#c9fff4}
+.st-ok #castle .flw{transform:scale(1.7)}
+.st-ok #castle .tglow{transform:scale(1.5);animation:none;opacity:1}
+.st-ok #castle .door-l,.st-ok #castle .door-r{transform:scaleX(.12)}
+.st-ok #castle .gate-light{opacity:1}
+.st-ok #castle .blade{filter:url(#glow)}
+/* caixa do usuário logado (menu esquerdo) */
+.who{display:grid;grid-template-columns:40px 1fr auto;gap:10px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:14px;background:#fff}
+.who .av{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;color:#fff;font:700 16px var(--font-d)}
+.who b{display:block;font-size:14px;line-height:1.2}
+.who small{display:block;font-size:12px;color:var(--muted)}
+.who .btn{min-height:40px;padding:0 12px}
+.role-flag{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px;color:#fff}
+.toasts{z-index:130}
+@media (max-width:900px){
+ .login{grid-template-columns:1fr;overflow:auto;display:block}
+ .lg-panel{overflow:visible;padding:22px 18px;border-right:0}
+ .lg-scene{height:420px}
+ .lg-tag{padding:20px 16px 50px}
+ .lg-tag b{font-size:24px}
+ .lg-tag span{letter-spacing:.12em;font-size:12px}
+ .lg-scene{height:460px}
+ .lg-role{grid-template-columns:40px 1fr}
+ .lg-role .go{display:none}
+}
+@media (prefers-reduced-motion:reduce){#castle *{animation:none!important;transition:none!important}}
+</style>
+<div class="login" id="login" role="dialog" aria-modal="true" aria-labelledby="lg-h" hidden>
+ <section class="lg-panel">
+  <div class="lg-top">
+   <div class="brand">
+    <div class="logo" aria-hidden="true"><div class="ring"></div><svg viewBox="0 0 46 46" width="46" height="46"><path d="M23 6l14 8v18l-14 8-14-8V14z" fill="url(#lg)"/><path d="M23 14l5 14h-10z" fill="#fff" opacity=".95"/><circle cx="23" cy="19" r="2.4" fill="#0a63e8"/><path d="M15 31h16" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></div>
+    <div><b>ATALAIA</b><small id="lg-ver"></small></div>
+   </div>
+   <div class="lang lg-lang" role="group" aria-label="Idioma / Language"><button type="button" data-act="lang" data-v="pt" id="lg-pt">PT</button><button type="button" data-act="lang" data-v="en" id="lg-en">EN</button></div>
+  </div>
+  <h1 id="lg-h"></h1>
+  <p class="lg-intro" id="lg-intro"></p>
+  <ul class="lg-feats" id="lg-feats"></ul>
+  <form id="lg-form" novalidate autocomplete="off">
+   <div class="field"><label for="lg-user" id="lg-user-l"></label><input class="input" id="lg-user" autocomplete="username" autocapitalize="off" spellcheck="false"></div>
+   <div class="field"><label for="lg-pass" id="lg-pass-l"></label><div class="lg-pw"><input class="input" id="lg-pass" type="password" autocomplete="current-password"><button type="button" class="lg-eye" id="lg-eye" data-act="lg-eye" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button></div></div>
+   <div class="lg-err" id="lg-err" role="alert"></div>
+   <button class="btn pri lg-go" type="submit" id="lg-go"></button>
+  </form>
+  <div class="lg-demo"><div class="lg-demo-h" id="lg-demo-h"></div><div class="lg-roles" id="lg-roles"></div><p class="lg-note" id="lg-note"></p></div>
+  <footer class="lg-foot" id="lg-foot"></footer>
+ </section>
+ <section class="lg-scene" aria-hidden="true">
+  <div class="lg-tag"><b id="lg-tag1"></b><span id="lg-tag2"></span></div>
+  <!-- Cena desenhada em SVG puro (arte original do projeto). Coordenadas: viewBox 600x700. -->
+  <svg id="castle" viewBox="-200 -120 1000 820" preserveAspectRatio="xMidYMax slice">
+   <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#060b22"/><stop offset=".5" stop-color="#121b46"/><stop offset=".85" stop-color="#2a2a5c"/><stop offset="1" stop-color="#43375f"/></linearGradient>
+    <radialGradient id="moonglow"><stop offset="0" stop-color="#fff6d8" stop-opacity=".5"/><stop offset="1" stop-color="#fff6d8" stop-opacity="0"/></radialGradient>
+    <pattern id="brick" width="40" height="20" patternUnits="userSpaceOnUse">
+     <rect width="40" height="20" fill="#3d2416"/>
+     <rect x="1" y="1" width="18" height="8.5" rx="1.2" fill="#9a6340"/><rect x="21" y="1" width="18" height="8.5" rx="1.2" fill="#87563a"/>
+     <rect x="-9" y="11" width="18" height="8" rx="1.2" fill="#8f5c3d"/><rect x="11" y="11" width="18" height="8" rx="1.2" fill="#a46c47"/><rect x="31" y="11" width="18" height="8" rx="1.2" fill="#835236"/>
+    </pattern>
+    <linearGradient id="shadeX" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0a0718" stop-opacity=".65"/><stop offset=".45" stop-color="#0a0718" stop-opacity=".05"/><stop offset="1" stop-color="#0a0718" stop-opacity=".72"/></linearGradient>
+    <linearGradient id="shadeY" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a0718" stop-opacity="0"/><stop offset="1" stop-color="#0a0718" stop-opacity=".55"/></linearGradient>
+    <radialGradient id="warm"><stop offset="0" stop-color="#ffb347" stop-opacity=".7"/><stop offset=".45" stop-color="#ff8c2a" stop-opacity=".22"/><stop offset="1" stop-color="#ff8c2a" stop-opacity="0"/></radialGradient>
+    <linearGradient id="steel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3f6fb"/><stop offset=".45" stop-color="#b9c5d5"/><stop offset="1" stop-color="#5d6b80"/></linearGradient>
+    <linearGradient id="bladeg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#d7e0ec"/><stop offset="1" stop-color="#8e9cb0"/></linearGradient>
+    <linearGradient id="capeg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2459c4"/><stop offset="1" stop-color="#0f2a6b"/></linearGradient>
+    <linearGradient id="field" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d68dc"/><stop offset="1" stop-color="#11317c"/></linearGradient>
+    <linearGradient id="flame" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff5a14"/><stop offset=".5" stop-color="#ffb52e"/><stop offset="1" stop-color="#fff3b0"/></linearGradient>
+    <linearGradient id="gatel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe3a0"/><stop offset="1" stop-color="#ff9d3c"/></linearGradient>
+    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="2.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <g id="emblem"><path d="M-8,13 L-8,-7 L-5,-7 L-5,-11 L-2,-11 L-2,-7 L2,-7 L2,-11 L5,-11 L5,-7 L8,-7 L8,13 Z" fill="#f1c453"/><ellipse cx="0" cy="1" rx="4.4" ry="2.8" fill="#12337f"/><circle cx="0" cy="1" r="1.5" fill="#8ff0ff"/></g>
+   </defs>
+   <rect x="-200" y="-120" width="1000" height="820" fill="url(#sky)"/>
+   <g id="stars"></g>
+   <circle cx="505" cy="96" r="95" fill="url(#moonglow)"/>
+   <circle cx="505" cy="96" r="32" fill="#f4eed8"/>
+   <circle cx="494" cy="87" r="6" fill="#e3dabd"/><circle cx="517" cy="106" r="4.5" fill="#e3dabd"/><circle cx="512" cy="82" r="2.5" fill="#e3dabd"/>
+   <path d="M-200,500 L-130,462 L-60,510 L0,520 L70,452 L130,500 L190,436 L250,488 L350,452 L420,505 L500,440 L600,498 L670,450 L740,492 L800,470 L800,700 L-200,700Z" fill="#1b2352"/>
+   <path d="M-200,580 Q-80,550 0,590 Q120,545 240,584 T480,572 T600,562 Q700,548 800,575 L800,700 L-200,700Z" fill="#141a3c"/>
+   <g id="village"></g>
+   <g id="packets"></g>
+   <!-- torre -->
+   <rect x="205" y="334" width="190" height="370" fill="url(#brick)"/>
+   <rect x="205" y="334" width="190" height="370" fill="url(#shadeX)"/>
+   <rect x="205" y="334" width="190" height="370" fill="url(#shadeY)"/>
+   <rect class="slit" x="295" y="398" width="10" height="40" rx="5"/>
+   <rect class="slit" x="246" y="478" width="9" height="34" rx="4.5" style="animation-delay:-1.2s"/>
+   <rect class="slit" x="345" y="478" width="9" height="34" rx="4.5" style="animation-delay:-2.1s"/>
+   <!-- portão -->
+   <path d="M256,700 L256,628 A44,44 0 0 1 344,628 L344,700 Z" fill="#2a1a10"/>
+   <path class="gate-light" d="M262,700 L262,630 A38,38 0 0 1 338,630 L338,700 Z" fill="url(#gatel)"/>
+   <g class="door door-l"><path d="M262,700 L262,630 A38,38 0 0 1 300,592 L300,700 Z" fill="#5d3a21" stroke="#2a1a10" stroke-width="2"/><path d="M272,700V604M281,700V597M290,700V593M262,646H300M262,680H300" stroke="#3b2414" stroke-width="2.2"/><circle cx="293" cy="664" r="2.6" fill="#c9a24a"/></g>
+   <g class="door door-r"><path d="M338,700 L338,630 A38,38 0 0 0 300,592 L300,700 Z" fill="#5a381f" stroke="#2a1a10" stroke-width="2"/><path d="M328,700V604M319,700V597M310,700V593M300,646H338M300,680H338" stroke="#3b2414" stroke-width="2.2"/><circle cx="307" cy="664" r="2.6" fill="#c9a24a"/></g>
+   <!-- tochas do portão -->
+   <circle class="tglow" cx="236" cy="572" r="60" fill="url(#warm)"/><circle class="tglow" cx="364" cy="572" r="60" fill="url(#warm)" style="animation-delay:-1s"/>
+   <g><rect x="233" y="576" width="6" height="22" rx="2" fill="#4a2d1a"/><path d="M228,598h16" stroke="#2b2b33" stroke-width="4" stroke-linecap="round"/><g class="flw"><path class="fl" d="M236,552 C243,563 244,571 236,578 C228,571 229,563 236,552Z" fill="url(#flame)"/></g></g>
+   <g><rect x="361" y="576" width="6" height="22" rx="2" fill="#4a2d1a"/><path d="M356,598h16" stroke="#2b2b33" stroke-width="4" stroke-linecap="round"/><g class="flw"><path class="fl" d="M364,552 C371,563 372,571 364,578 C356,571 357,563 364,552Z" fill="url(#flame)" style="animation-delay:-.09s"/></g></g>
+   <!-- PALADINO (atrás das ameias) -->
+   <g id="pal"><g id="palb">
+    <path class="cape" d="M272,214 C262,252 254,292 248,336 L352,336 C346,292 338,252 328,214 Z" fill="url(#capeg)"/>
+    <rect x="284" y="282" width="13" height="50" rx="4" fill="url(#steel)"/><rect x="303" y="282" width="13" height="50" rx="4" fill="url(#steel)"/>
+    <path d="M280,274 L320,274 L316,322 L300,330 L284,322 Z" fill="#1f4fa8" stroke="#e6b84a" stroke-width="2"/>
+    <use href="#emblem" transform="translate(300 300) scale(.8)"/>
+    <path d="M272,212 Q300,203 328,212 L324,266 Q300,282 276,266 Z" fill="url(#steel)" stroke="#3d4a5e" stroke-width="1.5"/>
+    <path d="M300,214 L300,272" stroke="#8796ab" stroke-width="1.5"/>
+    <path d="M286,232 h28 M300,222 v24" stroke="#e6b84a" stroke-width="4" stroke-linecap="round"/>
+    <rect x="276" y="266" width="48" height="9" rx="2" fill="#5a3a22"/><rect x="295" y="265.5" width="10" height="10" rx="2" fill="#e6b84a"/>
+    <!-- braço da espada -->
+    <g class="sarm" id="sarm">
+     <path d="M332,220 L345,258" stroke="url(#steel)" stroke-width="13" stroke-linecap="round"/>
+     <path d="M332,220 L345,258" stroke="#3d4a5e" stroke-width="13" stroke-linecap="round" opacity=".18"/>
+     <circle cx="346" cy="250" r="4.4" fill="#e6b84a"/>
+     <rect x="343" y="252" width="6" height="16" rx="2" fill="#5a3a22"/>
+     <circle cx="346" cy="261" r="7" fill="#6c7b90"/>
+     <rect x="331" y="268" width="30" height="5" rx="2.5" fill="#e6b84a"/>
+     <path class="blade" d="M342,273 L350,273 L349.5,328 L346,336 L342.5,328 Z" fill="url(#bladeg)" stroke="#6c7b90" stroke-width=".8"/>
+     <path d="M346,276 V326" stroke="#9aa8bc" stroke-width="1.2"/>
+    </g>
+    <ellipse cx="331" cy="216" rx="17" ry="13" fill="url(#steel)" stroke="#3d4a5e" stroke-width="1.5"/>
+    <path d="M318,214 q13,-8 26,0" stroke="#e6b84a" stroke-width="2" fill="none"/>
+    <rect x="292" y="196" width="16" height="16" rx="3" fill="#7d8ca2"/>
+    <!-- cabeça -->
+    <path class="plume" d="M300,152 C292,128 312,112 332,120 C318,126 310,138 306,154 Z" fill="#c8343c"/>
+    <path d="M276,182 Q276,151 300,149 Q324,151 324,182 L324,198 Q300,209 276,198 Z" fill="url(#steel)" stroke="#3d4a5e" stroke-width="1.5"/>
+    <path d="M300,150 L300,176" stroke="#e6b84a" stroke-width="3" stroke-linecap="round"/>
+    <rect x="280" y="177" width="40" height="11" rx="5" fill="#0b1220"/>
+    <g id="eyes"><circle class="eye" cx="291" cy="182.5" r="2.7" fill="#9ff3ff" filter="url(#glow)"/><circle class="eye" cx="309" cy="182.5" r="2.7" fill="#9ff3ff" filter="url(#glow)"/></g>
+    <path d="M292,193 v6 M297,194 v6 M303,194 v6 M308,193 v6" stroke="#4d5b70" stroke-width="1.6" stroke-linecap="round"/>
+    <!-- braço do escudo -->
+    <g class="larm"><path d="M268,220 L262,256" stroke="url(#steel)" stroke-width="13" stroke-linecap="round"/><circle cx="261" cy="258" r="7" fill="#6c7b90"/></g>
+    <ellipse cx="269" cy="216" rx="17" ry="13" fill="url(#steel)" stroke="#3d4a5e" stroke-width="1.5"/>
+    <path d="M256,214 q13,-8 26,0" stroke="#e6b84a" stroke-width="2" fill="none"/>
+    <g class="shield" id="shield">
+     <path d="M226,212 L284,212 L284,245 Q284,283 255,298 Q226,283 226,245 Z" fill="url(#field)" stroke="#e6b84a" stroke-width="3.5"/>
+     <path d="M231,217 L279,217 L279,245 Q279,279 255,292 Q231,279 231,245 Z" fill="none" stroke="#8fb2ff" stroke-width="1" opacity=".5"/>
+     <use href="#emblem" transform="translate(255 250) scale(1.25)"/>
+     <path d="M234,220 L246,220 L236,262 Z" fill="#fff" opacity=".13"/>
+    </g>
+   </g></g>
+   <!-- ameias (na frente do paladino) -->
+   <rect x="186" y="300" width="228" height="36" fill="url(#brick)"/>
+   <rect x="186" y="300" width="228" height="36" fill="url(#shadeX)"/>
+   <rect x="186" y="298" width="228" height="5" fill="#6e4429"/>
+   <path d="M196,336h12v10h-12zM226,336h12v10h-12zM256,336h12v10h-12zM286,336h12v10h-12zM316,336h12v10h-12zM346,336h12v10h-12zM376,336h12v10h-12z" fill="#2f1c11"/>
+   <rect x="186" y="258" width="36" height="42" fill="url(#brick)"/><rect x="186" y="258" width="36" height="42" fill="#0a0718" opacity=".38"/>
+   <rect x="378" y="258" width="36" height="42" fill="url(#brick)"/><rect x="378" y="258" width="36" height="42" fill="#0a0718" opacity=".5"/>
+   <!-- tocha da ameia -->
+   <circle class="tglow" cx="204" cy="238" r="72" fill="url(#warm)"/>
+   <g><rect x="201" y="238" width="6" height="22" rx="2" fill="#4a2d1a"/><g class="flw"><path class="fl" d="M204,210 C212,223 213,232 204,240 C195,232 196,223 204,210Z" fill="url(#flame)"/></g></g>
+   <!-- estandarte -->
+   <path d="M398,258 V184" stroke="#c9a24a" stroke-width="3.2" stroke-linecap="round"/><circle cx="398" cy="183" r="3.5" fill="#e6b84a"/>
+   <path id="flag" d="M400,190 C428,182 450,198 480,190 L480,232 C450,240 428,224 400,232 Z" fill="url(#capeg)" stroke="#e6b84a" stroke-width="1.5">
+    <animate attributeName="d" dur="3s" repeatCount="indefinite" values="M400,190 C428,182 450,198 480,190 L480,232 C450,240 428,224 400,232 Z;M400,190 C428,198 450,182 480,194 L480,236 C450,224 428,240 400,232 Z;M400,190 C428,182 450,198 480,190 L480,232 C450,240 428,224 400,232 Z"/>
+   </path>
+   <use href="#emblem" transform="translate(438 211) scale(.9)"/>
+   <!-- balão de fala -->
+   <g id="bub"><rect id="bub-r" x="100" y="96" width="160" height="38" rx="12" fill="#fff" stroke="#c9d7ea"/><path d="M236,133 L268,156 L224,133 Z" fill="#fff"/><text id="bub-t" x="114" y="120" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="14.5" font-weight="600" fill="#0b1626"></text></g>
+  </svg>
+ </section>
+</div>
