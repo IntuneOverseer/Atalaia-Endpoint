@@ -6,7 +6,7 @@
 <title>Atalaia Endpoint</title>
 <!--
   ============================================================================
-  ATALAIA ENDPOINT v0.1.0 — Simulador de gestão e segurança de endpoints
+  ATALAIA ENDPOINT v0.2.0 — Simulador de gestão e segurança de endpoints
   Desenvolvido por KaLeK. Projeto open source (clean-room): funções inspiradas
   em plataformas de mercado, código, nome e visual 100% próprios.
 
@@ -25,21 +25,22 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
-/* Plano: console claro "torre de vigia" — azul elétrico + ciano, grade técnica ao fundo, menu vertical à esquerda. Tema único claro (escolha do projeto). */
+/* Plano: console claro "torre de vigia" — azul elétrico + ciano, grade técnica ao fundo, menu vertical à esquerda. Tema claro padrão; outros 4 temas por usuário (v0.2.0). */
 :root{--bg:#edf2f8;--surface:#ffffff;--ink:#0b1626;--muted:#526278;--line:#d6e0ec;--accent:#0a63e8;--accent-d:#0748b0;--cyan:#00a9bd;--soft:#e7f0ff;
 --ok:#0d8a4e;--warn:#b86e00;--high:#d9480f;--crit:#c92a3a;--font-d:'Rajdhani','Segoe UI',system-ui,sans-serif;--font-b:'IBM Plex Sans','Segoe UI',system-ui,sans-serif;--font-m:'JetBrains Mono',Consolas,monospace;
---glow:0 0 0 1px rgba(10,99,232,.16),0 10px 30px -10px rgba(10,99,232,.40);color-scheme:light}
+--glow:0 0 0 1px rgba(10,99,232,.16),0 10px 30px -10px rgba(10,99,232,.40);color-scheme:light;
+--surface2:#f5f8fc;--track:#e8eef6;--row:#edf1f6;--hover:#f3f8ff;--headbg:rgba(255,255,255,.72);--sidebg:rgba(255,255,255,.86);--nbink:#243449;--nbon:linear-gradient(90deg,#e3eeff,#f2fbfd);--nbonb:#bcd3f7;--sumbg:linear-gradient(135deg,#f2f7ff,#effbfc);--sumb:#cfe0f7;--grid:rgba(10,99,232,.05)}
 *{box-sizing:border-box}
 html,body{height:100%;margin:0}
 body{background:var(--bg);color:var(--ink);font:15px/1.5 var(--font-b);overflow:hidden}
 body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:
  radial-gradient(900px 500px at 85% -10%,rgba(0,169,189,.13),transparent 60%),
  radial-gradient(700px 500px at 10% 110%,rgba(10,99,232,.10),transparent 60%),
- linear-gradient(rgba(10,99,232,.05) 1px,transparent 1px) 0 0/32px 32px,
- linear-gradient(90deg,rgba(10,99,232,.05) 1px,transparent 1px) 0 0/32px 32px;animation:drift 40s linear infinite}
+ linear-gradient(var(--grid) 1px,transparent 1px) 0 0/32px 32px,
+ linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/32px 32px;animation:drift 40s linear infinite}
 @keyframes drift{to{background-position:0 0,0 0,0 32px,32px 0}}
 h1,h2,h3{font-family:var(--font-d);font-weight:700;letter-spacing:.02em;text-wrap:balance;margin:0}
-button,input,select{font:inherit;color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
 .num{font-variant-numeric:tabular-nums}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -65,8 +66,10 @@ button,input,select{font:inherit;color:inherit}
   <symbol id="i-integrations" viewBox="0 0 24 24"><path d="M9 3v5M15 3v5M6 8h12v4a6 6 0 01-12 0zM12 18v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-admin" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M16 4.5a3.5 3.5 0 010 7M18 14c2 .7 3 2.8 3 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
   <symbol id="i-docs" viewBox="0 0 24 24"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2zM4 5v16M8 7h7M8 11h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="8" ry="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
   <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
   <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6c-2-1.5-5-2-8-1.5v14c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-14c-3-.5-6 0-8 1.5zM12 6v14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 11V8a4 4 0 018 0v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
   <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
   <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 12a8 8 0 108-8 8 8 0 00-6 2.7M4 4v4h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -76,7 +79,7 @@ button,input,select{font:inherit;color:inherit}
 
 <style>
 .app{position:relative;z-index:1;display:grid;grid-template-columns:272px 1fr;height:100%}
-.side{background:rgba(255,255,255,.86);backdrop-filter:blur(10px);border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
+.side{background:var(--sidebg);backdrop-filter:blur(10px);border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
 .brand{display:flex;align-items:center;gap:12px;padding:20px 18px 14px}
 .logo{width:46px;height:46px;flex:none;position:relative}
 .logo .ring{position:absolute;inset:0;border-radius:50%;border:2px dashed rgba(0,169,189,.55);animation:spin 18s linear infinite}
@@ -85,22 +88,22 @@ button,input,select{font:inherit;color:inherit}
 .brand small{display:block;color:var(--muted);font-size:12px;margin-top:4px}
 .nav{flex:1;overflow:auto;padding:6px 12px 12px;display:flex;flex-direction:column;gap:4px}
 .nav h4{font:600 11px/1 var(--font-b);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:14px 10px 6px}
-.nb{position:relative;display:flex;align-items:center;gap:14px;min-height:54px;padding:0 14px;border:1px solid transparent;border-radius:14px;background:none;cursor:pointer;text-align:left;font-weight:600;font-size:15.5px;color:#243449;transition:background .2s,box-shadow .2s,transform .15s}
+.nb{position:relative;display:flex;align-items:center;gap:14px;min-height:54px;padding:0 14px;border:1px solid transparent;border-radius:14px;background:none;cursor:pointer;text-align:left;font-weight:600;font-size:15.5px;color:var(--nbink);transition:background .2s,box-shadow .2s,transform .15s}
 .nb svg{width:24px;height:24px;flex:none;color:var(--accent)}
 .nb:hover{background:var(--soft);transform:translateX(2px)}
-.nb.on{background:linear-gradient(90deg,#e3eeff,#f2fbfd);border-color:#bcd3f7;box-shadow:var(--glow);color:var(--ink)}
+.nb.on{background:var(--nbon);border-color:var(--nbonb);box-shadow:var(--glow);color:var(--ink)}
 .nb.on::before{content:"";position:absolute;left:-12px;top:12px;bottom:12px;width:4px;border-radius:0 4px 4px 0;background:linear-gradient(var(--accent),var(--cyan))}
 .nb.soon{opacity:.55;cursor:default}
 .nb.soon:hover{background:none;transform:none}
-.nb .tag{margin-left:auto;font-size:11px;font-weight:600;padding:2px 8px;border-radius:99px;background:#eef2f7;color:var(--muted)}
+.nb .tag{margin-left:auto;white-space:nowrap;flex-shrink:0;font-size:11px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--surface2);color:var(--muted)}
 .nb .cnt{margin-left:auto;font-size:12px;font-weight:700;min-width:24px;text-align:center;padding:2px 7px;border-radius:99px;background:var(--crit);color:#fff}
 .side-foot{border-top:1px solid var(--line);padding:14px;display:grid;gap:10px}
-.lang{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#eef3fa;padding:4px;border-radius:12px}
+.lang{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--surface2);padding:4px;border-radius:12px}
 .lang button{border:0;border-radius:9px;min-height:40px;background:none;font-weight:600;cursor:pointer}
-.lang button.on{background:#fff;box-shadow:0 1px 4px rgba(11,22,38,.14);color:var(--accent)}
+.lang button.on{background:var(--surface);box-shadow:0 1px 4px rgba(11,22,38,.14);color:var(--accent)}
 .credit{font-size:12px;color:var(--muted);text-align:center}
 .main{display:flex;flex-direction:column;min-width:0;min-height:0}
-.head{position:relative;display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:16px 28px;background:rgba(255,255,255,.72);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);overflow:hidden}
+.head{position:relative;display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:16px 28px;background:var(--headbg);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);overflow:hidden}
 .head::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:30%;background:linear-gradient(90deg,transparent,var(--cyan),transparent);animation:scan 5s ease-in-out infinite}
 @keyframes scan{0%{transform:translateX(-100%)}100%{transform:translateX(420%)}}
 .head h1{font-size:28px;line-height:1.1}

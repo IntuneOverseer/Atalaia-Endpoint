@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Atalaia Endpoint · build: embute o kit (../scripts) no HTML e concatena as partes de src/.
 Uso (dentro de src/): python3 build.py   → gera ../index.html
-A versão exibida no sistema fica em APP.version (part3.js)."""
+A versão exibida no sistema fica em APP.version (part3.js).
+v0.2.0: também embute o SQLite (sql.js 1.17.0, MIT) de src/vendor/ como part9s.js."""
 import json, pathlib, sys
 
 ROOT = pathlib.Path(__file__).parent
@@ -22,7 +23,17 @@ def js(o):  # JSON seguro dentro de <script>
     '\n/* ===== KIT embutido pelo build.py a partir de kit/scripts (não editar aqui) ===== */\n'
     f'const KIT = {js(files)};\nconst KIT_CATALOG = {js(catalog)};\n', encoding='utf-8')
 
-order = ['part1.html', 'part2.html', 'part2b.html', 'part3.js', 'part4.js', 'part5.js', 'part6.js', 'part7.js', 'part8.js', 'part9k.js', 'part9a.js', 'part9r.js', 'part9.js']
+import base64
+VEN = ROOT / 'vendor'
+lic = (VEN / 'LICENSE-sqljs').read_text(encoding='utf-8').replace('*/', '* /')
+sqljs = (VEN / 'sql-wasm.js').read_text(encoding='utf-8')
+assert '</script' not in sqljs.lower()
+wasm = base64.b64encode((VEN / 'sql-wasm.wasm').read_bytes()).decode('ascii')
+(ROOT / 'part9s.js').write_text(
+    '\n/* ===== sql.js 1.17.0 (SQLite em WebAssembly) embutido pelo build.py a partir de vendor/ (não editar aqui) =====\n'
+    + lic + '\n*/\n' + sqljs + '\nconst SQL_WASM_B64 = "' + wasm + '";\n', encoding='utf-8')
+
+order = ['part1.html', 'part2.html', 'part2b.html', 'part2c.html', 'part3.js', 'part4.js', 'part5.js', 'part6.js', 'part7.js', 'part8.js', 'part9k.js', 'part9a.js', 'part9v.js', 'part9u.js', 'part9s.js', 'part9d.js', 'part9m.js', 'part9r.js', 'part9.js']
 out = ROOT.parent / 'index.html'
 out.write_text(''.join((ROOT / f).read_text(encoding='utf-8') for f in order), encoding='utf-8')
 print(out, out.stat().st_size, 'bytes ·', len(files), 'arquivos do kit embutidos')

@@ -27,6 +27,7 @@ function createJob(o){
  const j={id:'J'+(S.seq++),type:o.type,sw:o.sw||null,patch:o.patch||null,cis:o.cis||null,action:o.action||null,label:o.label,ids:o.ids.slice(),st:{},created:Date.now(),when:o.when||'now',state:needsAppr()?'appr':(o.when==='window'?'sched':'run'),by:SESSION?SESSION.name:'',ok:0,fail:0};
  j.ids.forEach(id=>j.st[id]='pend');
  S.jobs.unshift(j); S.jobs=S.jobs.slice(0,30);
+ audit('endpoint',o.type,{pt:o.label.pt+' · '+j.ids.length+' alvo(s)'+(j.state==='appr'?' · enviado para aprovação':''),en:o.label.en+' · '+j.ids.length+' target(s)'+(j.state==='appr'?' · sent for approval':'')});
  const k=j.state==='appr'?'t_job_appr':'t_job_new';
  feed(both(k,{t:j.label}));
  toast(t(k,{t:L(j.label)}));
@@ -104,16 +105,20 @@ function updateLive(){
 
 /* ===================== NAVEGAÇÃO / CASCA ===================== */
 const NAV=[
- {sec:'sec_ops'},{id:'dashboard'},{id:'ask'},{id:'endpoints'},{id:'discover'},{id:'software'},{id:'patch'},
- {sec:'sec_sec'},{id:'vulns'},
- {sec:'sec_next'},{id:'threat',soon:1},{id:'integrity',soon:1},{id:'performance',soon:1},{id:'policies',soon:1},{id:'sensitive',soon:1},{id:'audit',soon:1},{id:'reports',soon:1},{id:'integrations',soon:1},{id:'admin',soon:1},{id:'docs',soon:1}
+ {sec:'sec_ops'},{id:'dashboard'},{id:'ask'},{id:'endpoints'},{id:'discover'},{id:'software'},{id:'patch'},{id:'performance'},
+ {sec:'sec_sec'},{id:'vulns'},{id:'threat'},{id:'integrity'},{id:'policies'},{id:'sensitive'},
+ {sec:'sec_data'},{id:'db'},{id:'reports'},
+ {sec:'sec_gov'},{id:'audit'},{id:'admin'},{id:'integrations'},
+ {sec:'sec_help'},{id:'docs'}
 ];
+/* v0.3.0: todos os módulos aparecem; os que o perfil não permite ficam apagados, com cadeado, e não abrem */
+function navVisible(){return NAV.map(n=>n.sec?n:Object.assign({},n,{lock:!viewAllowed(n.id)}));}
 function renderShell(){
  document.documentElement.lang=S.lang==='pt'?'pt-BR':'en';
  $('#app-name').textContent=APP.short; $('#app-tag').textContent='Endpoint · v'+APP.version;
  const crit=S.eps.filter(e=>critCount(e)>0).length;
- $('#nav').innerHTML=NAV.map(n=>n.sec?`<h4>${t(n.sec)}</h4>`:
-  `<button class="nb ${U.view===n.id?'on':''} ${n.soon?'soon':''}" data-act="${n.soon?'soon':'go'}" data-v="${n.id}" ${U.view===n.id?'aria-current="page"':''}><svg><use href="#i-${n.id}"/></svg><span>${t('nav_'+n.id)}</span>${n.soon?`<span class="tag">${t('soon')}</span>`:n.id==='vulns'&&crit?`<span class="cnt">${crit}</span>`:n.id==='discover'&&S.disc.length?`<span class="cnt" style="background:var(--warn)">${S.disc.length}</span>`:''}</button>`).join('');
+ $('#nav').innerHTML=navVisible().map(n=>n.sec?`<h4>${t(n.sec)}</h4>`:
+  `<button class="nb ${U.view===n.id?'on':''} ${n.lock?'locked':''}" data-act="${n.lock?'locked':'go'}" data-v="${n.id}" title="${t('nav_'+n.id)}${n.lock?' · '+tt('sem permissão no seu perfil','not allowed for your profile'):''}" ${n.lock?'aria-disabled="true"':''} ${U.view===n.id?'aria-current="page"':''}><svg><use href="#i-${n.id}"/></svg><span>${t('nav_'+n.id)}</span>${n.lock?`<svg class="lock" aria-hidden="true"><use href="#i-lock"/></svg>`:n.id==='vulns'&&crit?`<span class="cnt">${crit}</span>`:n.id==='discover'&&S.disc.length?`<span class="cnt" style="background:var(--warn)">${S.disc.length}</span>`:''}</button>`).join('');
  $('#lang-pt').classList.toggle('on',S.lang==='pt'); $('#lang-en').classList.toggle('on',S.lang==='en');
  $('#btn-reset span').textContent=t('reset');
  $('#credit').textContent=t('credit',{c:APP.credit})+' · v'+APP.version;
@@ -124,6 +129,7 @@ function renderShell(){
  renderWho(); renderLogin();
 }
 function render(keepScroll){
+ if(!viewAllowed(U.view)) U.view=firstAllowed();
  renderShell();
  const v=$('#view'), top=v.scrollTop;
  v.innerHTML=`<div class="stack ${keepScroll?'':'fadein'}">${(VIEWS[U.view]||VIEWS.dashboard)()}</div>`;
@@ -141,7 +147,7 @@ function countUp(instant){
 function donut(parts,size,th,center){
  size=size||170; th=th||24; const r=(size-th)/2, C=2*Math.PI*r, tot=parts.reduce((a,p)=>a+p.v,0)||1; let off=0;
  const seg=parts.map(p=>{const len=p.v/tot*C; const s=`<circle r="${r}" cx="${size/2}" cy="${size/2}" fill="none" stroke="${p.c}" stroke-width="${th}" stroke-dasharray="${len} ${C-len}" stroke-dashoffset="${-off}" transform="rotate(-90 ${size/2} ${size/2})"><title>${esc(p.l)}: ${p.v}</title></circle>`; off+=len; return s;}).join('');
- return `<svg viewBox="0 0 ${size} ${size}" width="${size}" height="${size}" role="img"><circle r="${r}" cx="${size/2}" cy="${size/2}" fill="none" stroke="#e8eef6" stroke-width="${th}"/>${seg}${center?`<text x="50%" y="50%" text-anchor="middle" dominant-baseline="central" font-family="Rajdhani, Segoe UI, sans-serif" font-weight="700" font-size="${size/5}" fill="#0b1626">${center}</text>`:''}</svg>`;
+ return `<svg viewBox="0 0 ${size} ${size}" width="${size}" height="${size}" role="img"><circle r="${r}" cx="${size/2}" cy="${size/2}" fill="none" style="stroke:var(--track)" stroke-width="${th}"/>${seg}${center?`<text x="50%" y="50%" text-anchor="middle" dominant-baseline="central" font-family="Rajdhani, Segoe UI, sans-serif" font-weight="700" font-size="${size/5}" style="fill:var(--ink)">${center}</text>`:''}</svg>`;
 }
 function hbars(rows){ // rows [{l,v,max,c,suf}]
  return `<div style="display:grid;gap:12px">${rows.map(r=>`<div style="display:grid;grid-template-columns:minmax(110px,160px) 1fr 54px;gap:12px;align-items:center"><span style="font-weight:600;font-size:14px">${r.l}</span><div class="bar" style="height:12px"><i style="width:${(r.v/(r.max||1)*100).toFixed(1)}%;${r.c?'background:'+r.c:''}"></i></div><b class="num" style="text-align:right">${r.v}${r.suf||''}</b></div>`).join('')}</div>`;

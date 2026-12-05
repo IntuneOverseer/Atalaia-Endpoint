@@ -1,5 +1,66 @@
 # Changelog · Atalaia Endpoint
 
+## v0.3.0 · 2026-12-05
+
+### 🇧🇷 Português
+
+- **8 módulos novos**, todos com dados fictícios, ações com aprovação e auditoria:
+  - **Ameaças:** 26 alertas com tática e técnica MITRE ATT&CK, árvore de processos e linha de comando; investigar, marcar falso positivo, resolver, encerrar processo e isolar ou liberar máquina.
+  - **Integridade:** 9 regras (hosts, chave Run, serviços, tarefas, /etc/passwd, sudoers, sshd_config, cron, LaunchDaemons) e 34 mudanças com hash antes e depois; marcar como esperada, suspeita (vira alerta em Ameaças) ou reverter.
+  - **Desempenho:** CPU, memória, disco e inicialização por máquina, curva de 24 horas, processos que mais pesam; limpar disco e reiniciar.
+  - **Políticas:** 8 políticas (criptografia, firewall, USB, senha, bloqueio de tela, SSH, atualização, Gatekeeper) com grupo, versão e conformidade; aplicar nas máquinas fora.
+  - **Dados sensíveis:** 36 arquivos com CPF, cartão, listas de e-mail ou senhas, sempre mascarados; quarentena, aceitar risco e nova varredura.
+  - **Relatórios:** 8 relatórios prontos com visualização, CSV e o SQL equivalente no Banco de dados; envios agendados (simulados).
+  - **Integrações:** SIEM, ITSM, e-mail, webhook, chat e diretório, todas simuladas; nada sai do navegador.
+  - **Documentação:** ajuda dentro do sistema, com busca, aberta para todos.
+- **Menu com cadeado:** todos os módulos aparecem para todos; o que o perfil não permite fica apagado, com cadeado, e não abre. A tentativa fica na auditoria.
+- **Permissões:** Leitura só vê; Operar faz triagem direto e manda para aprovação o que muda máquinas; Administrar faz tudo. Mudar grupo de política, ativar integração e aceitar risco de dado sensível são só do administrador.
+- **Banco de dados:** 8 tabelas novas (alertas, integridade_eventos, desempenho, politicas, politicas_nao_conformes, dados_sensiveis, relatorios_agendados, integracoes). Bancos salvos da v0.2.0 recebem as tabelas novas sozinhos.
+- **Auditoria:** categorias novas Segurança e Configuração.
+- **Marca da empresa:** novo `docs/personalizar-marca.md` explica como trocar nome e logo, mantendo a licença e, na tela de login, o crédito a quem desenvolveu (agora com o nome completo do autor).
+
+### 🇺🇸 English
+
+- **8 new modules** with fictitious data, approval and audit: Threats (MITRE ATT&CK alerts, process tree, kill process, isolate/release machine), Integrity (9 rules, 34 changes, baseline/suspicious/revert), Performance (CPU, memory, disk, boot, 24 h curve, clean disk, restart), Policies (8 policies, groups, compliance, apply), Sensitive data (always masked, quarantine, accept risk, scan), Reports (8 ready-made, CSV, equivalent SQL, scheduled delivery), Integrations (all simulated) and in-app Documentation.
+- **Locked menu items:** every module is listed; those outside the user's profile are greyed out with a lock and do not open. Attempts are audited.
+- **Database:** 8 new tables, added automatically to databases saved by v0.2.0.
+- **Audit:** new Security and Configuration categories.
+- **Company branding:** new `docs/personalizar-marca.md` on replacing name and logo while keeping the license and the developer credit on the sign-in screen (now with the author's full name).
+
+## v0.2.0 · 2026-12-05
+
+### 🇧🇷 Português
+
+- **Banco de dados (novo módulo):** SQLite 3.54.1 de verdade no navegador (sql.js 1.17.0, MIT), embutido no `index.html` e funcionando offline.
+  - 7 tabelas fictícias geradas do inventário: lojas, máquinas, software instalado, patches, patches pendentes, vulnerabilidades e chamados.
+  - Abas Tabelas (navegar, inserir, editar, excluir), Consulta SQL (histórico, CSV, Ctrl+Enter), Estrutura (colunas e tabelas) e Assistente.
+  - Todo comando é classificado e exige o nível certo; consultas rodam com `query_only`, alterações em `SAVEPOINT`. `ATTACH` e transações manuais ficam bloqueados.
+  - Desfazer as últimas 5 alterações, recriar o banco e baixar o arquivo `.sqlite`.
+  - Assistente por regras, **sem IA**: entende frases conhecidas, mostra o SQL e só executa depois da confirmação.
+- **Acesso separado por usuário:** 5 usuários fictícios (`admin`, `analista`, `auditor`, `dba`, `dados`), cada um com nível em endpoints e nível no banco. O menu mostra só o que cada um pode abrir.
+- **Ações e auditoria (novo módulo):** logins, ações, aprovações, comandos SQL, tentativas bloqueadas e mudanças de acesso, com filtros e exportação CSV.
+- **Administração (novo módulo):** criar usuários e mudar níveis, com travas (não tirar o próprio acesso de administrador, sempre um administrador ativo).
+- **Meu perfil:** 10 avatares originais em SVG (paladino, DBA de óculos, cabelo cacheado, coque, arqueira, hacker do bem, suporte de boné, robô sentinela, mago e analista de barba), 5 temas (Claro padrão, Escuro, Castelo, Floresta e Alto contraste), cor de destaque e menu só com ícones. Abre clicando no avatar ou no nome, no rodapé do menu.
+- **Tela de login:** mostra o banco de dados como recurso, uma torre de dados no reino e os 5 usuários de acesso rápido com avatar e nível.
+- **Restaurar demonstração** agora é só do administrador e não apaga a auditoria.
+- **Documentação:** novos `docs/banco-de-dados.md` e `docs/seguranca-e-acesso.md` (desenho de login real com SSO e MFA); perfis, arquitetura, roadmap e README atualizados; `THIRD-PARTY-NOTICES.md`.
+- **Correções:** no celular, o menu lateral aberto ficava borrado por baixo do fundo escuro (defeito desde a v0.1.x); o selo "em breve" não quebra mais em duas linhas.
+- O `index.html` passou de ~240 KB para ~1,3 MB por causa do SQLite embutido.
+- O kit de scripts não mudou.
+
+### 🇺🇸 English
+
+- **Database (new module):** real SQLite 3.54.1 in the browser (sql.js 1.17.0, MIT), embedded in `index.html` and working offline: 7 fictitious tables, table browser and editor, SQL console with history and CSV, structure changes, undo (last 5), rebuild, `.sqlite` download and a rule-based assistant (no AI). Every command is classified and requires the right level; queries run with `query_only`, changes inside a `SAVEPOINT`; `ATTACH` and manual transactions are blocked.
+- **Separate access per user:** 5 fictitious users, each with an endpoint level and a database level. The menu shows only what each one can open.
+- **Actions & audit** and **Administration** (new modules), with CSV export and safety locks.
+- **My profile:** 10 original SVG avatars, 5 themes (Light default, Dark, Castle, Forest, High contrast), accent color and icons-only menu, opened by clicking the avatar or name at the bottom of the menu.
+- **Sign-in screen:** database feature, a data tower in the kingdom and the 5 quick-access users.
+- **Reset demo** is now admin-only and keeps the audit log.
+- **Docs:** new database and security/access (SSO + MFA design) docs; profiles, architecture, roadmap and README updated; `THIRD-PARTY-NOTICES.md`.
+- **Fixes:** on mobile, the open side menu was blurred under the dark backdrop (bug since v0.1.x); the "coming soon" badge no longer wraps.
+- `index.html` grew from ~240 KB to ~1.3 MB because of the embedded SQLite.
+- The script kit is unchanged.
+
 ## v0.1.3 · 2026-12-04
 
 ### 🇧🇷 Português

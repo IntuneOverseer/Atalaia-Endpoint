@@ -44,13 +44,17 @@ async function copyText(txt){try{await navigator.clipboard.writeText(txt);toast(
 document.addEventListener('click',ev=>{
  const b=ev.target.closest('[data-act]'); if(!b) return; const a=b.dataset.act, id=b.dataset.id;
  if(lgClick(a,b)) return;
- if(!can(a)){toast(t('rb_deny'),'bad'); return;}
+ if(!can(a)){audit('blocked',a,tt('Ação negada pelo nível em endpoints','Action denied by endpoint level'),false); toast(t('rb_deny'),'bad'); return;}
+ if(uxClick(a,b)) return;
+ if(dbClick(a,b)) return;
+ if(mClick(a,b)) return;
  switch(a){
-  case 'go': U.view=b.dataset.v; try{location.hash=U.view;}catch(e){} closeAll(); render(); break;
+  case 'go': if(!viewAllowed(b.dataset.v)){audit('blocked','view:'+b.dataset.v,'',false); toast(t('rb_deny'),'bad'); break;} U.view=b.dataset.v; try{location.hash=U.view;}catch(e){} closeAll(); render(); break;
   case 'soon': toast(t('t_soon')); break;
+  case 'locked': audit('blocked','view:'+b.dataset.v,tt('Módulo fora do perfil','Module outside profile'),false); toast(t('rb_deny'),'bad'); break;
   case 'menu': $('#side').classList.toggle('open'); $('#scrim').classList.toggle('on',$('#side').classList.contains('open')); break;
-  case 'lang': S.lang=b.dataset.v; save(); render(true); break;
-  case 'reset': try{localStorage.removeItem(APP.storeKey);}catch(e){} {const l=S.lang; S=gerarDados(); S.lang=l;} U.sel=[]; U.ask.res=null; closeAll(); render(); toast(t('t_reset'),'ok'); break;
+  case 'lang': S.lang=b.dataset.v; save(); render(true); if(U.drawer==='profile') openProfile(); break;
+  case 'reset': audit('endpoint','reset',tt('Demo restaurada (inventário, ações e grupos)','Demo reset (inventory, actions and groups)')); try{localStorage.removeItem(APP.storeKey);}catch(e){} {const l=S.lang; S=gerarDados(); S.lang=l;} U.sel=[]; U.ask.res=null; closeAll(); render(); toast(t('t_reset'),'ok'); break;
   case 'close': closeAll(); break;
   case 'jobs': U.drawer='jobs'; $('#d-title').textContent=t('c_jobs'); $('#d-body').innerHTML=`<div class="card"><div class="jobs-live">${jobsHTML()}</div></div>`; openDrawer(); break;
   case 'realenv': openReal(); break;
@@ -79,8 +83,8 @@ document.addEventListener('click',ev=>{
   case 'kitcopy': copyText(U.kit.plan[U.kit.tab].steps[+b.dataset.v][1]); break;
   case 'kitdl': kitDownload(U.kit.plan[U.kit.tab].files[+b.dataset.v]); break;
   case 'logout': logout(); break;
-  case 'approve': {const j=S.jobs.find(x=>x.id===id); if(j&&j.state==='appr'){j.state=j.when==='window'?'sched':'run'; feed(both('t_approved',{t:j.label})); toast(t('t_approved',{t:L(j.label)}),'ok'); save(); updateLive();} break;}
-  case 'reject': {const j=S.jobs.find(x=>x.id===id); if(j&&j.state==='appr'){j.state='rej'; feed(both('t_rejected',{t:j.label})); toast(t('t_rejected',{t:L(j.label)}),'bad'); save(); updateLive();} break;}
+  case 'approve': {const j=S.jobs.find(x=>x.id===id); if(j&&j.state==='appr'){j.state=j.when==='window'?'sched':'run'; audit('approval','approve',j.label); feed(both('t_approved',{t:j.label})); toast(t('t_approved',{t:L(j.label)}),'ok'); save(); updateLive();} break;}
+  case 'reject': {const j=S.jobs.find(x=>x.id===id); if(j&&j.state==='appr'){j.state='rej'; audit('approval','reject',j.label); feed(both('t_rejected',{t:j.label})); toast(t('t_rejected',{t:L(j.label)}),'bad'); save(); updateLive();} break;}
   case 'runnow': {const j=S.jobs.find(x=>x.id===id); if(j){j.state='run'; save(); updateLive();} break;}
   case 'retry': {const j=S.jobs.find(x=>x.id===id); if(j){j.ids.forEach(i=>{if(j.st[i]==='fail'){j.st[i]='pend';j.fail--;}}); j.state='run'; save(); updateLive();} break;}
   case 'ppilot': patchJob(id,'pilot'); break;
@@ -109,9 +113,10 @@ document.addEventListener('submit',ev=>{
  if(ev.target.id==='ask-form'){ev.preventDefault(); const txt=$('#ask-text').value.trim(); U.ask.text=txt; if(txt){const p=parseQuestion(txt); U.ask.sensors=p.sensors; U.ask.filters=p.filters;} render(true); runAsk();}
 });
 document.addEventListener('keydown',ev=>{if(ev.key==='Escape') closeAll();});
-window.addEventListener('hashchange',()=>{const h=location.hash.slice(1); if(VIEWS[h]&&h!==U.view){U.view=h; render();}});
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1); if(VIEWS[h]&&h!==U.view){if(!viewAllowed(h)){audit('blocked','view:'+h,'',false); toast(t('rb_deny'),'bad'); try{location.hash=U.view;}catch(e){} return;} U.view=h; render();}});
 
 /* ===================== INÍCIO ===================== */
+regRealEnvU(); regRealEnvD(); regRealEnvM();
 S=load();
 {const h=(location.hash||'').slice(1); if(VIEWS[h]) U.view=h;}
 render();

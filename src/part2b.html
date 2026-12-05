@@ -6,10 +6,10 @@
        st-peek = senha visível (espia) · st-err = acesso negado · st-ok = entrou
      Perfis fictícios e permissões: bloco LOGIN E PERFIS no <script>. -->
 <style>
-.login{position:fixed;inset:0;z-index:100;display:grid;grid-template-columns:minmax(380px,500px) 1fr;background:#fff;transition:opacity .6s}
+.login{position:fixed;inset:0;z-index:100;display:grid;grid-template-columns:minmax(380px,500px) 1fr;background:var(--surface);transition:opacity .6s}
 .login[hidden]{display:none}
 .login.out{opacity:0;pointer-events:none}
-.lg-panel{position:relative;overflow:auto;padding:28px 40px 22px;display:flex;flex-direction:column;gap:16px;background:#fff;border-right:1px solid var(--line);transition:transform .6s,opacity .6s}
+.lg-panel{position:relative;overflow:auto;padding:28px 40px 22px;display:flex;flex-direction:column;gap:16px;background:var(--surface);border-right:1px solid var(--line);transition:transform .6s,opacity .6s}
 .login.out .lg-panel{transform:translateX(-24px)}
 .lg-top{display:flex;align-items:center;gap:12px}
 .lg-top .brand{padding:0;flex:1}
@@ -18,7 +18,7 @@
 .lg-panel h1{font-size:30px;line-height:1.1;margin-top:6px}
 .lg-intro{margin:0;color:#33445b;font-size:15px;line-height:1.55}
 .lg-feats{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.lg-feats li{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;color:#243449}
+.lg-feats li{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;color:var(--nbink)}
 .lg-feats svg{width:22px;height:22px;color:var(--accent);flex:none}
 #lg-form{display:grid;gap:12px;padding:18px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(180deg,#fbfdff,#f4f8fe)}
 .lg-pw{position:relative;display:flex}
@@ -31,7 +31,7 @@
 .lg-demo{display:grid;gap:10px}
 .lg-demo-h{font:600 12px/1 var(--font-b);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 .lg-roles{display:grid;gap:8px}
-.lg-role{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;text-align:left;min-height:64px;padding:10px 14px;border:1px solid var(--line);border-radius:14px;background:#fff;cursor:pointer;transition:border-color .2s,box-shadow .2s,transform .15s}
+.lg-role{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;text-align:left;min-height:64px;padding:10px 14px;border:1px solid var(--line);border-radius:14px;background:var(--surface);cursor:pointer;transition:border-color .2s,box-shadow .2s,transform .15s}
 .lg-role:hover{border-color:var(--rc);box-shadow:0 8px 22px -14px var(--rc);transform:translateY(-1px)}
 .lg-role:disabled{opacity:.6;cursor:wait;transform:none}
 .lg-role .av{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:#fff;font:700 17px var(--font-d);background:var(--rc)}
@@ -97,7 +97,7 @@
 .st-ok #castle .gate-light{opacity:1}
 .st-ok #castle .blade{filter:url(#glow)}
 /* caixa do usuário logado (menu esquerdo) */
-.who{display:grid;grid-template-columns:40px 1fr auto;gap:10px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:14px;background:#fff}
+.who{display:grid;grid-template-columns:40px 1fr auto;gap:10px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
 .who .av{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;color:#fff;font:700 16px var(--font-d)}
 .who b{display:block;font-size:14px;line-height:1.2}
 .who small{display:block;font-size:12px;color:var(--muted)}
