@@ -1,20 +1,32 @@
-# Perfis e permissões · Atalaia Endpoint v0.2.0
+# Perfis e permissões · Atalaia Endpoint v0.3.1
 
 🇧🇷 Português · [🇺🇸 English](#english)
 
-A demonstração tem **cinco usuários fictícios**. **Qualquer senha não vazia entra**; não existe autenticação real nesta versão. O desenho de login real com MFA está em [seguranca-e-acesso.md](seguranca-e-acesso.md).
+A demonstração tem **seis usuários fictícios**. **Qualquer senha não vazia entra**; não existe autenticação real nesta versão. O desenho de login real com MFA está em [seguranca-e-acesso.md](seguranca-e-acesso.md).
 
 A sessão vale só para a aba aberta (`sessionStorage`). Toda visita nova, ou uma aba nova, começa na tela de login; um F5 na mesma aba mantém o usuário logado.
 
-## Os cinco usuários
+## Os seis usuários
 
-| Login | Nome (fictício) | Avatar | Endpoints | Banco de dados | Auditoria |
-|---|---|---|---|---|---|
-| `admin` | Marina Costa | Paladino | Administrar | Estrutura | Vê |
-| `analista` | Rafael Lima | Analista de barba | Operar (com aprovação) | Consulta | Não vê |
-| `auditor` | Sofia Mendes | Coque | Leitura | Consulta | Vê |
-| `dba` | Carlos Souza | DBA de óculos | Leitura | Estrutura | Não vê |
-| `dados` | Juliana Alves | Cabelo cacheado | Sem acesso | Dados | Não vê |
+| Login | Nome (fictício) | Papel | Endpoints | Banco de dados | Auditoria | Dá permissões |
+|---|---|---|---|---|---|---|
+| `admin` | Marina Costa | Administradora global | Leitura | Sem acesso | Vê | ✅ |
+| `endpoint` | Bruno Ramos | Administrador de endpoint | Administrar | Sem acesso | Não vê | ❌ |
+| `analista` | Rafael Lima | Analista de endpoints | Operar (com aprovação) | Sem acesso | Não vê | ❌ |
+| `auditor` | Sofia Mendes | Auditora | Leitura | Consulta | Vê | ❌ |
+| `dba` | Carlos Souza | DBA | Leitura | Estrutura | Não vê | ❌ |
+| `dados` | Juliana Alves | Analista de dados | Sem acesso | Dados | Não vê | ❌ |
+
+### Separação de funções (v0.3.1)
+
+- **Administradora global (Marina):** cria usuários e dá permissões na tela Administração. Vê os endpoints em leitura e vê a auditoria. Não implanta, não corrige e não mexe no banco.
+- **Administrador de endpoint (Bruno):** faz o trabalho de endpoint de verdade: implanta, atualiza, remove, corrige vulnerabilidades, aplica e edita políticas, ativa integrações e **aprova** o que o analista pede. Não mexe no banco nem em permissões.
+- **Analista de endpoints (Rafael):** cria as ações; as que mudam máquinas vão para aprovação do administrador de endpoint. Sem acesso ao banco.
+- **DBA (Carlos):** é quem altera a estrutura do banco.
+
+O papel de administrador global é a opção **Dá permissões** na tela Administração. Ele não depende do nível em endpoints: dá para ter um administrador global com Leitura, como a Marina. Sempre precisa existir pelo menos um administrador global ativo, e ninguém tira o próprio papel.
+
+Os usuários salvos no navegador por versões anteriores (chave `atalaia.users.v020`) não são mais lidos: a v0.3.1 começa com os seis usuários acima.
 
 Também aceita o e-mail fictício completo, por exemplo `dba@atalaia.demo`. Usuários criados pelo administrador entram do mesmo jeito.
 
@@ -29,10 +41,10 @@ Desde a v0.3.0 o menu lateral mostra **todos os módulos para todos**, mas o que
 | Corrigir vulnerabilidade / checagem CIS | ❌ | ❌ | ✅ (vai para aprovação) | ✅ |
 | Instalar agente em dispositivo descoberto | ❌ | ❌ | ✅ (vai para aprovação) | ✅ |
 | Salvar grupo, varredura de rede, exceções | ❌ | ❌ | ✅ | ✅ |
-| Aprovar ou rejeitar implantação | ❌ | ❌ | ❌ | ✅ |
+| Aprovar ou rejeitar implantação | ❌ | ❌ | ❌ | ✅ (administrador de endpoint) |
 | Executar agora uma ação agendada | ❌ | ❌ | ❌ | ✅ |
 | Restaurar dados da demonstração | ❌ | ❌ | ❌ | ✅ |
-| Tela Administração (usuários e níveis) | ❌ | ❌ | ❌ | ✅ |
+| Tela Administração (usuários e níveis) | só com **Dá permissões** (administrador global), em qualquer nível | | | |
 | Ver Ameaças, Integridade, Desempenho, Políticas, Dados sensíveis, Integrações | ❌ | ✅ | ✅ | ✅ |
 | Triagem: mudar status de alerta, aceitar mudança de integridade, testar integração, agendar relatório | ❌ | ❌ | ✅ | ✅ |
 | Isolar máquina, encerrar processo, reverter, limpar disco, reiniciar, aplicar política, quarentena, varredura | ❌ | ❌ | ✅ (vai para aprovação) | ✅ |
@@ -57,7 +69,7 @@ Regras de cada comando SQL em [banco-de-dados.md](banco-de-dados.md#permissão-p
 
 ## Auditoria
 
-A tela **Ações e auditoria** aparece para administradores e para quem tem a opção **Pode ver a auditoria** marcada. Ela registra:
+A tela **Ações e auditoria** aparece para o administrador global e para quem tem a opção **Vê auditoria** marcada. Ela registra:
 
 | Categoria | O que entra |
 |---|---|
@@ -73,11 +85,12 @@ Tem filtro por categoria e usuário, busca e **Exportar CSV**. Não existe botã
 
 ## Administração
 
-O administrador:
+A tela Administração abre só para o administrador global. Ele:
 
 - muda cargo, nível em endpoints, nível no banco, permissão de auditoria e se o usuário está ativo;
 - cria usuários novos (login de 3 a 24 caracteres, minúsculo, começando por letra);
-- restaura os 5 usuários padrão.
+- marca ou desmarca **Dá permissões** (administrador global);
+- restaura os 6 usuários padrão.
 
 Travas:
 
@@ -111,20 +124,22 @@ As escolhas ficam salvas por usuário. Ao sair, a tela volta ao tema claro.
 
 # Profiles and permissions · English
 
-Five fictitious users; **any non-empty password works**. Real sign-in with MFA is designed in [seguranca-e-acesso.md](seguranca-e-acesso.md).
+Six fictitious users; **any non-empty password works**. Real sign-in with MFA is designed in [seguranca-e-acesso.md](seguranca-e-acesso.md).
 
-| Login | Name | Endpoints | Database | Audit |
-|---|---|---|---|---|
-| `admin` | Marina Costa | Administer | Structure | Yes |
-| `analista` | Rafael Lima | Operate (with approval) | Query | No |
-| `auditor` | Sofia Mendes | Read | Query | Yes |
-| `dba` | Carlos Souza | Read | Structure | No |
-| `dados` | Juliana Alves | No access | Data | No |
+| Login | Name | Role | Endpoints | Database | Audit | Grants access |
+|---|---|---|---|---|---|---|
+| `admin` | Marina Costa | Global administrator | Read | No access | Yes | ✅ |
+| `endpoint` | Bruno Ramos | Endpoint administrator | Administer | No access | No | ❌ |
+| `analista` | Rafael Lima | Endpoint analyst | Operate (with approval) | No access | No | ❌ |
+| `auditor` | Sofia Mendes | Auditor | Read | Query | Yes | ❌ |
+| `dba` | Carlos Souza | DBA | Read | Structure | No | ❌ |
+| `dados` | Juliana Alves | Data analyst | No access | Data | No | ❌ |
 
-- **Endpoint levels:** No access (endpoint modules hidden) · Read (sees everything, runs nothing) · Operate (creates actions that await approval) · Administer (runs, approves, resets the demo, manages users). Since v0.2.0 only administrators can reset the demo.
+- **Separation of duties (v0.3.1):** the global administrator only creates users and grants access (endpoints read-only, sees the audit log); the endpoint administrator deploys, updates, removes, fixes, applies policies and approves the analyst's actions, with no database access; the DBA owns the database structure.
+- **Endpoint levels:** No access (endpoint modules locked) · Read (sees everything, runs nothing) · Operate (creates actions that await approval) · Administer (runs, approves, resets the demo).
 - **Database levels:** Query (SELECT) · Data (INSERT/UPDATE/DELETE, undo) · Structure (also ALTER/CREATE/DROP, rebuild).
 - **Audit:** sign-ins, endpoint actions, approvals, every SQL command, blocked attempts, access changes (before → after) and profile changes. Filters, search and CSV export; no delete button; the latest 3,000 records are kept.
-- **Administration:** edit title, levels, audit permission and active flag; create users; restore defaults. You cannot remove your own admin level or deactivate yourself, and at least one active admin must exist.
+- **Administration:** only for users with **Grants access** (global administrator), whatever their endpoint level. Edit title, levels, audit permission, global administrator flag and active flag; create users; restore the 6 defaults. You cannot remove your own global administrator role or deactivate yourself, and at least one active global administrator must exist. Users saved by older versions (`atalaia.users.v020`) are no longer read.
 - **My profile:** 10 original avatars, 5 themes (Light default, Dark, Castle, Forest, High contrast), accent color, icons-only menu, language. Saved per user.
 
 Since v0.3.0 the side menu lists every module for everyone, greying out and locking the ones outside the profile, and blocked actions are refused in the click handler itself, not just visually. In a connected version, enforcement belongs on the server.

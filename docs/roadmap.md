@@ -25,8 +25,15 @@ Planos, não promessas com data. O que está pronto fica no [CHANGELOG](../CHANG
 - 8 tabelas novas no banco de dados.
 - Guia para usar com a marca da empresa ([personalizar-marca.md](personalizar-marca.md)).
 
+## Feito · v0.3.1
+
+- Separação de funções: Administradora global (só permissões), novo Administrador de endpoint (implanta, corrige e aprova) e banco só com o DBA.
+- Zabbix e Grafana como conectores simulados em Integrações, com as métricas do parque no formato que cada um lê.
+
 ## Próximo · v0.4
 
+- Importar dados do Intune: script PowerShell/Graph somente leitura que exporta dispositivos, aplicativos e conformidade em JSON/CSV para o Atalaia importar, sem nada sair do navegador.
+- Importar e exportar o banco em CSV, JSON e `.sqlite`.
 - Versão para Windows em `.exe` portátil.
 - Teste dos scripts Windows e macOS no [laboratório](laboratorio.md), com evidências publicadas.
 
@@ -36,6 +43,7 @@ Planos, não promessas com data. O que está pronto fica no [CHANGELOG](../CHANG
 - Login corporativo (Entra ID / AD) com MFA e níveis por grupos de segurança, conforme [seguranca-e-acesso.md](seguranca-e-acesso.md).
 - Banco central (PostgreSQL ou SQL Server) com um papel por nível e um agente de acesso entre a tela e o banco.
 - Integrações: WSUS / Windows Update for Business, Ansible, Intune e Jamf.
+- Monitoramento real: agente coletando métricas das máquinas, `/metrics` no formato Prometheus para o Grafana e envio para itens trapper do Zabbix (hoje só simulado).
 
 ## Opcional · agente de IA
 
@@ -52,6 +60,7 @@ Hoje o módulo *Perguntar* e o assistente do banco funcionam por regras e palavr
 - **Done (v0.1.x):** 7-module simulator, real script kit with dry-run and rollback, sign-in with 3 profiles and approvals.
 - **Done (v0.2.0):** Database module with real in-browser SQLite (tables, SQL console, structure changes, undo, rule-based assistant without AI), 5 users with separate endpoint and database levels, Administration, Actions & audit with CSV export, 10 original avatars, 5 themes (Light stays default), and the SSO + MFA sign-in design.
 - **Done (v0.3.0):** the 8 remaining modules, locked menu items per profile, 8 new database tables and a rebranding guide.
-- **Next (v0.4):** a portable Windows `.exe`, lab testing of the Windows and macOS scripts with published evidence.
-- **Later (connected version):** central server and lightweight agent, corporate sign-in (Entra ID / AD) with MFA, a central database with one role per level and an access agent, WSUS/WUfB, Ansible, Intune and Jamf integrations.
+- **Done (v0.3.1):** separation of duties (global administrator only grants access, new endpoint administrator deploys, fixes and approves, database only for the DBA) and simulated Zabbix and Grafana connectors.
+- **Next (v0.4):** read-only Intune export script (devices, apps, compliance) imported into Atalaia, database import/export in CSV, JSON and `.sqlite`, a portable Windows `.exe`, lab testing of the Windows and macOS scripts with published evidence.
+- **Later (connected version):** central server and lightweight agent, corporate sign-in (Entra ID / AD) with MFA, a central database with one role per level and an access agent, WSUS/WUfB, Ansible, Intune and Jamf integrations, and real monitoring (Prometheus `/metrics` for Grafana, Zabbix trapper items).
 - **Optional AI assistant:** for companies that need it, using a free **local model** so fleet data never leaves the company. It only suggests; every action still goes through dry-run, approval and rollback. Today *Ask* and the database assistant work with rules and keywords, no AI.

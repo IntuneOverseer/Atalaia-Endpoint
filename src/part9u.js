@@ -1,9 +1,11 @@
 
 /* ===================== USUÁRIOS, ACESSO, TEMAS E AUDITORIA (v0.2.0) =====================
    Cada usuário tem DOIS níveis independentes:
-     Endpoints: none (sem acesso) · read (leitura) · operate (opera; implantações vão para aprovação) · admin (tudo + administra usuários)
+     Endpoints: none (sem acesso) · read (leitura) · operate (opera; implantações vão para aprovação) · admin (executa e aprova)
      Banco:     none (sem acesso) · query (só SELECT) · data (INSERT/UPDATE/DELETE) · struct (ALTER/CREATE/DROP)
-   + aud: pode ver a tela de auditoria (administradores sempre podem).
+   + aud: pode ver a tela de auditoria.
+   + acc (v0.3.1): gerencia acessos (Administrador global). Separação de funções: quem dá permissão não implanta,
+     quem implanta não mexe no banco e o banco fica com o DBA.
    Tudo fica no navegador (localStorage). AMBIENTE REAL: usuários vêm do Entra ID / AD e os níveis viram grupos
    de segurança (ver docs/seguranca-e-acesso.md). */
 const tt=(pt,en)=>S&&S.lang==='en'?en:pt;
@@ -17,20 +19,21 @@ const LV_TXT={
 };
 const LV_SHORT={ep:{none:{pt:'Sem acesso',en:'No access'},read:{pt:'Leitura',en:'Read'},operate:{pt:'Operar',en:'Operate'},admin:{pt:'Administrar',en:'Administer'}},db:{none:{pt:'Sem acesso',en:'No access'},query:{pt:'Consulta',en:'Query'},data:{pt:'Dados',en:'Data'},struct:{pt:'Estrutura',en:'Structure'}}};
 const LV_HELP={
- ep:{none:{pt:'Não vê os módulos de endpoints.',en:'Cannot see endpoint modules.'},read:{pt:'Vê tudo, não executa nada.',en:'Sees everything, runs nothing.'},operate:{pt:'Cria ações; um administrador aprova.',en:'Creates actions; an administrator approves.'},admin:{pt:'Executa, aprova e administra usuários.',en:'Runs, approves and manages users.'}},
+ ep:{none:{pt:'Não vê os módulos de endpoints.',en:'Cannot see endpoint modules.'},read:{pt:'Vê tudo, não executa nada.',en:'Sees everything, runs nothing.'},operate:{pt:'Cria ações; um administrador de endpoint aprova.',en:'Creates actions; an endpoint administrator approves.'},admin:{pt:'Implanta, corrige, aplica políticas e aprova as ações dos operadores.',en:'Deploys, fixes, applies policies and approves operators’ actions.'}},
  db:{none:{pt:'Não vê o banco de dados.',en:'Cannot see the database.'},query:{pt:'Só consulta. O banco fica em modo somente leitura.',en:'Query only. The database runs read-only.'},data:{pt:'Consulta e altera linhas.',en:'Queries and changes rows.'},struct:{pt:'Tudo em Dados + muda tabelas e colunas.',en:'Everything in Data + changes tables and columns.'}}
 };
 const DEF_PREFS={theme:'claro',side:'full',accent:''};
 const USERS_DEF=[
- {key:'admin',   name:'Marina Costa', title:{pt:'Administradora',en:'Administrator'},        avatar:'paladino', ep:'admin',  db:'struct',aud:true, active:true},
- {key:'analista',name:'Rafael Lima',  title:{pt:'Analista de endpoints',en:'Endpoint analyst'},avatar:'barba',    ep:'operate',db:'query', aud:false,active:true},
- {key:'auditor', name:'Sofia Mendes', title:{pt:'Auditora',en:'Auditor'},                    avatar:'coque',    ep:'read',   db:'query', aud:true, active:true},
- {key:'dba',     name:'Carlos Souza', title:{pt:'DBA',en:'DBA'},                             avatar:'dba',      ep:'read',   db:'struct',aud:false,active:true},
- {key:'dados',   name:'Juliana Alves',title:{pt:'Analista de dados',en:'Data analyst'},       avatar:'cacheado', ep:'none',   db:'data',  aud:false,active:true}
+ {key:'admin',   name:'Marina Costa', title:{pt:'Administradora global',en:'Global administrator'},   avatar:'paladino', ep:'read',   db:'none',  aud:true, acc:true, active:true},
+ {key:'endpoint',name:'Bruno Ramos',  title:{pt:'Administrador de endpoint',en:'Endpoint administrator'},avatar:'suporte', ep:'admin',  db:'none',  aud:false,acc:false,active:true},
+ {key:'analista',name:'Rafael Lima',  title:{pt:'Analista de endpoints',en:'Endpoint analyst'},       avatar:'barba',    ep:'operate',db:'none',  aud:false,acc:false,active:true},
+ {key:'auditor', name:'Sofia Mendes', title:{pt:'Auditora',en:'Auditor'},                           avatar:'coque',    ep:'read',   db:'query', aud:true, acc:false,active:true},
+ {key:'dba',     name:'Carlos Souza', title:{pt:'DBA',en:'DBA'},                                    avatar:'dba',      ep:'read',   db:'struct',aud:false,acc:false,active:true},
+ {key:'dados',   name:'Juliana Alves',title:{pt:'Analista de dados',en:'Data analyst'},              avatar:'cacheado', ep:'none',   db:'data',  aud:false,acc:false,active:true}
 ];
-const USERS_KEY='atalaia.users.v020';
+const USERS_KEY='atalaia.users.v031'; /* v0.3.1: chave nova; usuários salvos de versões antigas não valem mais */
 function freshUsers(){return USERS_DEF.map(u=>Object.assign({},u,{title:Object.assign({},u.title),prefs:Object.assign({},DEF_PREFS)}));}
-function loadUsers(){try{const o=JSON.parse(localStorage.getItem(USERS_KEY)||'null'); if(Array.isArray(o)&&o.length&&o.every(u=>u.key&&EP_LV.includes(u.ep)&&DB_LV.includes(u.db))){o.forEach(u=>u.prefs=Object.assign({},DEF_PREFS,u.prefs||{})); return o;}}catch(e){} return freshUsers();}
+function loadUsers(){try{const o=JSON.parse(localStorage.getItem(USERS_KEY)||'null'); if(Array.isArray(o)&&o.length&&o.every(u=>u.key&&EP_LV.includes(u.ep)&&DB_LV.includes(u.db))){o.forEach(u=>{u.prefs=Object.assign({},DEF_PREFS,u.prefs||{}); u.acc=!!u.acc;}); if(o.some(u=>u.acc&&u.active)) return o;}}catch(e){} return freshUsers();}
 function saveUsers(){try{localStorage.setItem(USERS_KEY,JSON.stringify(USERS));}catch(e){toast(tt('Não foi possível gravar os usuários no navegador.','Could not save users in the browser.'),'bad');}}
 let USERS=loadUsers();
 let SESSION=null;
@@ -46,13 +49,14 @@ const EP_BLOCK={none:WRITE_ACTS,read:WRITE_ACTS,operate:['runnow','approve','rej
 const EP_VIEWS=['dashboard','ask','endpoints','discover','software','patch','vulns','threat','integrity','performance','policies','sensitive','integrations'];
 function can(a){const u=me(); return !u||!(EP_BLOCK[u.ep]||[]).includes(a);}
 function needsAppr(){const u=me(); return !!u&&u.ep==='operate';}
-function canAudit(u){u=u||me(); return !!u&&(u.ep==='admin'||!!u.aud);}
+function canAudit(u){u=u||me(); return !!u&&(!!u.acc||!!u.aud);}
+function canAcc(u){u=u||me(); return !!u&&!!u.acc;}
 function viewAllowed(id){
  if(!VIEWS[id]) return false; const u=me(); if(!u) return true;
  if(EP_VIEWS.includes(id)) return u.ep!=='none';
  if(id==='db') return u.db!=='none';
  if(id==='audit') return canAudit(u);
- if(id==='admin') return u.ep==='admin';
+ if(id==='admin') return canAcc(u);
  if(id==='reports') return u.ep!=='none'||u.db!=='none';
  if(id==='docs') return true;
  return true;
@@ -128,11 +132,11 @@ function openProfile(){
  <section class="pf-sec"><h3>${tt('Cor de destaque','Accent color')}</h3><div class="row">${['',...Object.keys(ACCENTS)].map(k=>{const a=ACCENTS[k]; return `<button class="acc-pick ${p.accent===k?'on':''}" data-act="pf-acc" data-v="${k}" aria-pressed="${p.accent===k}" title="${a?esc(L(a)):tt('Padrão do tema','Theme default')}">${a?`<i style="background:${a.c[0]}"></i>`:'<i class="def">A</i>'}<span>${a?esc(L(a)):tt('Padrão do tema','Theme default')}</span></button>`;}).join('')}</div>${p.theme==='contraste'?`<p class="muted" style="margin:8px 0 0">${tt('O tema alto contraste usa cores fixas para garantir a leitura.','High contrast uses fixed colors to keep text readable.')}</p>`:''}</section>
  <section class="pf-sec"><h3>${tt('Menu lateral','Side menu')}</h3><div class="row"><button class="chip ${p.side!=='icons'?'on':''}" data-act="pf-side" data-v="full">${tt('Completo (ícone e nome)','Full (icon and name)')}</button><button class="chip ${p.side==='icons'?'on':''}" data-act="pf-side" data-v="icons">${tt('Só ícones','Icons only')}</button></div><p class="muted" style="margin:8px 0 0">${tt('No celular o menu sempre abre completo.','On phones the menu always opens in full.')}</p></section>
  <section class="pf-sec"><h3>${tt('Idioma','Language')}</h3><div class="row"><button class="chip ${S.lang==='pt'?'on':''}" data-act="lang" data-v="pt">Português</button><button class="chip ${S.lang==='en'?'on':''}" data-act="lang" data-v="en">English</button></div></section>
- <section class="pf-sec"><h3>${tt('Meu acesso','My access')}</h3>${accessCard(u)}<p class="muted" style="margin:8px 0 0">${tt('Só um administrador muda os níveis de acesso, na tela Administração.','Only an administrator changes access levels, in Administration.')}</p></section>
+ <section class="pf-sec"><h3>${tt('Meu acesso','My access')}</h3>${accessCard(u)}<p class="muted" style="margin:8px 0 0">${tt('Só o administrador global muda os níveis de acesso, na tela Administração.','Only the global administrator changes access levels, in Administration.')}</p></section>
  <button class="btn" data-act="logout"><svg><use href="#i-x"/></svg>${t('logout')}</button>`;
  openDrawer();
 }
-function accessCard(u){return `<div class="acc-card"><div><span class="k">${tt('Endpoints','Endpoints')}</span><b>${esc(L(LV_TXT.ep[u.ep]))}</b><small>${esc(L(LV_HELP.ep[u.ep]))}</small></div><div><span class="k">${tt('Banco de dados','Database')}</span><b>${esc(L(LV_TXT.db[u.db]))}</b><small>${esc(L(LV_HELP.db[u.db]))}</small></div><div><span class="k">${tt('Auditoria','Audit')}</span><b>${canAudit(u)?tt('Pode ver','Can view'):tt('Não vê','Cannot view')}</b><small>${u.ep==='admin'?tt('Administradores sempre veem.','Administrators always see it.'):''}</small></div></div>`;}
+function accessCard(u){return `<div class="acc-card"><div><span class="k">${tt('Endpoints','Endpoints')}</span><b>${esc(L(LV_TXT.ep[u.ep]))}</b><small>${esc(L(LV_HELP.ep[u.ep]))}</small></div><div><span class="k">${tt('Banco de dados','Database')}</span><b>${esc(L(LV_TXT.db[u.db]))}</b><small>${esc(L(LV_HELP.db[u.db]))}</small></div><div><span class="k">${tt('Auditoria','Audit')}</span><b>${canAudit(u)?tt('Pode ver','Can view'):tt('Não vê','Cannot view')}</b><small>${u.acc?tt('O administrador global sempre vê.','The global administrator always sees it.'):''}</small></div><div><span class="k">${tt('Acessos','Access management')}</span><b>${u.acc?tt('Administrador global','Global administrator'):tt('Não gerencia','Does not manage')}</b><small>${u.acc?tt('Cria usuários e dá permissões. Não implanta nem mexe no banco por esse papel.','Creates users and grants access. Does not deploy or touch the database through this role.'):''}</small></div></div>`;}
 
 /* ---------- tela Ações e auditoria ---------- */
 U.aud={cat:'all',user:'',q:'',lim:100};
@@ -177,15 +181,16 @@ VIEWS.admin=()=>{
  const self=me();
  return `
  <div class="card"><h3>${tt('Usuários','Users')} <small>${USERS.filter(u=>u.active).length} ${tt('ativos de','active of')} ${USERS.length}</small></h3>
-  <div class="tbl-wrap"><table class="adm"><thead><tr><th>${tt('Usuário','User')}</th><th>${tt('Cargo','Title')}</th><th>${tt('Endpoints','Endpoints')}</th><th>${tt('Banco de dados','Database')}</th><th>${tt('Auditoria','Audit')}</th><th>${tt('Ativo','Active')}</th><th></th></tr></thead><tbody>
+  <div class="tbl-wrap"><table class="adm"><thead><tr><th>${tt('Usuário','User')}</th><th>${tt('Cargo','Title')}</th><th>${tt('Endpoints','Endpoints')}</th><th>${tt('Banco de dados','Database')}</th><th title="${tt('Pode ver a auditoria','Can view the audit log')}">${tt('Vê auditoria','Sees audit')}</th><th title="${tt('Cria usuários e dá permissões','Creates users and grants access')}">${tt('Dá permissões','Grants access')}</th><th>${tt('Ativo','Active')}</th><th></th></tr></thead><tbody>
   ${USERS.map(u=>{const isMe=self&&self.key===u.key; return `<tr class="${u.active?'':'off'}"><td><div class="row" style="gap:10px;flex-wrap:nowrap"><span class="av-mini">${avatarSVG(u.avatar,36)}</span><div><b>${esc(u.name)}</b>${isMe?` <span class="pill p-acc">${tt('você','you')}</span>`:''}<div class="muted mono">${esc(u.key)}@atalaia.demo</div></div></div></td>
    <td><input class="input sm-in" id="ad-ti-${u.key}" value="${esc(uTitle(u))}" aria-label="${tt('Cargo','Title')}"></td>
-   <td>${sel('ad-ep-'+u.key,'ep',EP_LV,u.ep,isMe)}</td><td>${sel('ad-db-'+u.key,'db',DB_LV,u.db,false)}</td>
-   <td><label class="ck"><input type="checkbox" id="ad-au-${u.key}" ${u.aud||u.ep==='admin'?'checked':''} ${u.ep==='admin'?'disabled':''}><span>${tt('Pode ver','Can view')}</span></label></td>
+   <td>${sel('ad-ep-'+u.key,'ep',EP_LV,u.ep,false)}</td><td>${sel('ad-db-'+u.key,'db',DB_LV,u.db,false)}</td>
+   <td><label class="ck"><input type="checkbox" id="ad-au-${u.key}" ${u.aud||u.acc?'checked':''} ${u.acc?'disabled':''} aria-label="${tt('Pode ver a auditoria','Can view the audit log')}"></label></td>
+   <td><label class="ck"><input type="checkbox" id="ad-pm-${u.key}" ${u.acc?'checked':''} ${isMe?'disabled':''} aria-label="${tt('Administrador global: dá permissões','Global administrator: grants access')}"></label></td>
    <td><label class="ck"><input type="checkbox" id="ad-ac-${u.key}" ${u.active?'checked':''} ${isMe?'disabled':''}><span>${u.active?tt('Sim','Yes'):tt('Não','No')}</span></label></td>
    <td><button class="btn sm pri" data-act="adsave" data-id="${u.key}">${tt('Salvar','Save')}</button></td></tr>`;}).join('')}
   </tbody></table></div>
-  <p class="muted" style="margin:12px 0 0">${tt('Você não pode tirar o seu próprio nível de administrador nem se desativar. Toda mudança fica na auditoria com o antes e o depois.','You cannot remove your own administrator level or deactivate yourself. Every change goes to the audit log with before and after.')}</p>
+  <p class="muted" style="margin:12px 0 0">${tt('Separação de funções: o administrador global só dá permissões; quem implanta e corrige é o administrador de endpoint; o banco fica com o DBA. Você não pode tirar o seu próprio papel de administrador global nem se desativar. Toda mudança fica na auditoria com o antes e o depois.','Separation of duties: the global administrator only grants access; the endpoint administrator deploys and fixes; the database belongs to the DBA. You cannot remove your own global administrator role or deactivate yourself. Every change goes to the audit log with before and after.')}</p>
  </div>
  <div class="grid g-2">
   <div class="card"><h3>${tt('Novo usuário','New user')}</h3>
@@ -196,42 +201,43 @@ VIEWS.admin=()=>{
     <label>${tt('Endpoints','Endpoints')}${sel('nu-ep','ep',EP_LV,'read')}</label>
     <label>${tt('Banco de dados','Database')}${sel('nu-db','db',DB_LV,'none')}</label>
     <label class="ck"><input type="checkbox" id="nu-aud"><span>${tt('Pode ver a auditoria','Can view the audit log')}</span></label>
+    <label class="ck"><input type="checkbox" id="nu-acc"><span>${tt('Administrador global (dá permissões)','Global administrator (grants access)')}</span></label>
    </div>
    <div class="row" style="margin-top:12px"><button class="btn pri" data-act="adnew"><svg><use href="#i-admin"/></svg>${tt('Criar usuário','Create user')}</button></div>
    <p class="muted" style="margin:10px 0 0">${tt('Demonstração: qualquer senha entra. O desenho de login real com MFA está em docs/seguranca-e-acesso.md.','Demo: any password works. The real sign-in design with MFA is in docs/seguranca-e-acesso.md.')}</p>
   </div>
   <div class="card"><h3>${tt('O que cada nível permite','What each level allows')}</h3>
-   <div class="lv-list"><h4>${tt('Endpoints','Endpoints')}</h4>${EP_LV.map(v=>`<div><b>${esc(L(LV_TXT.ep[v]))}</b><span>${esc(L(LV_HELP.ep[v]))}</span></div>`).join('')}
+   <div class="lv-list"><h4>${tt('Papéis da demonstração','Demo roles')}</h4><div><b>${tt('Administrador global','Global administrator')}</b><span>${tt('Cria usuários e dá permissões. Vê endpoints em leitura.','Creates users and grants access. Sees endpoints read-only.')}</span></div><div><b>${tt('Administrador de endpoint','Endpoint administrator')}</b><span>${tt('Endpoints em Administrar: implanta, corrige, aplica políticas e aprova. Sem banco.','Endpoints at Administer: deploys, fixes, applies policies and approves. No database.')}</span></div><div><b>DBA</b><span>${tt('Banco em Estrutura.','Database at Structure.')}</span></div><h4>${tt('Endpoints','Endpoints')}</h4>${EP_LV.map(v=>`<div><b>${esc(L(LV_TXT.ep[v]))}</b><span>${esc(L(LV_HELP.ep[v]))}</span></div>`).join('')}
    <h4>${tt('Banco de dados','Database')}</h4>${DB_LV.map(v=>`<div><b>${esc(L(LV_TXT.db[v]))}</b><span>${esc(L(LV_HELP.db[v]))}</span></div>`).join('')}</div>
-   <div class="row" style="margin-top:14px"><button class="btn sm danger" data-act="adreset">${tt('Restaurar os 5 usuários padrão','Restore the 5 default users')}</button></div>
+   <div class="row" style="margin-top:14px"><button class="btn sm danger" data-act="adreset">${tt('Restaurar os 6 usuários padrão','Restore the 6 default users')}</button></div>
   </div>
  </div>`;
 };
-function lvDiff(a,b){const out=[]; ['ep','db','aud','active','title'].forEach(k=>{const x=k==='title'?uTitle(a):a[k], y=k==='title'?(typeof b.title==='object'?L(b.title):b.title):b[k]; if(String(x)!==String(y)) out.push(`${k}: ${x} → ${y}`);}); return out.join(' · ');}
+function lvDiff(a,b){const out=[]; ['ep','db','aud','acc','active','title'].forEach(k=>{const x=k==='title'?uTitle(a):a[k], y=k==='title'?(typeof b.title==='object'?L(b.title):b.title):b[k]; if(String(x)!==String(y)) out.push(`${k}: ${x} → ${y}`);}); return out.join(' · ');}
 function adminSave(key){
- const u=userBy(key), self=me(); if(!u||!self||self.ep!=='admin') return;
- const ep=$('#ad-ep-'+key).value, db=$('#ad-db-'+key).value, aud=$('#ad-au-'+key).checked, active=$('#ad-ac-'+key).checked, title=($('#ad-ti-'+key).value||'').trim();
- if(ep==='none'&&db==='none'&&!aud) return toast(tt('O usuário precisa de pelo menos um acesso (endpoints, banco ou auditoria).','The user needs at least one access (endpoints, database or audit).'),'bad');
- if(key===self.key&&(ep!=='admin'||!active)) return toast(tt('Você não pode tirar o seu próprio acesso de administrador.','You cannot remove your own administrator access.'),'bad');
- const next={ep,db,aud:ep==='admin'?true:aud,active,title:title||uTitle(u)};
- if(u.ep==='admin'&&(ep!=='admin'||!active)&&USERS.filter(x=>x.active&&x.ep==='admin'&&x.key!==key).length===0) return toast(tt('Precisa existir pelo menos um administrador ativo.','At least one active administrator must exist.'),'bad');
+ const u=userBy(key), self=me(); if(!u||!self||!canAcc(self)) return;
+ const ep=$('#ad-ep-'+key).value, db=$('#ad-db-'+key).value, aud=$('#ad-au-'+key).checked, acc=$('#ad-pm-'+key).checked, active=$('#ad-ac-'+key).checked, title=($('#ad-ti-'+key).value||'').trim();
+ if(ep==='none'&&db==='none'&&!aud&&!acc) return toast(tt('O usuário precisa de pelo menos um acesso (endpoints, banco, auditoria ou administração global).','The user needs at least one access (endpoints, database, audit or global administration).'),'bad');
+ if(key===self.key&&(!acc||!active)) return toast(tt('Você não pode tirar o seu próprio papel de administrador global.','You cannot remove your own global administrator role.'),'bad');
+ const next={ep,db,aud:acc?true:aud,acc,active,title:title||uTitle(u)};
+ if(u.acc&&(!acc||!active)&&USERS.filter(x=>x.active&&x.acc&&x.key!==key).length===0) return toast(tt('Precisa existir pelo menos um administrador global ativo.','At least one active global administrator must exist.'),'bad');
  const diff=lvDiff(u,next); if(!diff) return toast(tt('Nada mudou.','Nothing changed.'));
  Object.assign(u,next); saveUsers(); audit('access','user-update',`${u.name} (${u.key}): ${diff}`);
  toast(tt(`Acesso de ${u.name} atualizado.`,`${u.name}'s access updated.`),'ok'); render(true);
 }
 function adminNew(){
- const name=($('#nu-name').value||'').trim(), key=($('#nu-key').value||'').trim().toLowerCase(), title=($('#nu-title').value||'').trim(), ep=$('#nu-ep').value, db=$('#nu-db').value, aud=$('#nu-aud').checked;
+ const name=($('#nu-name').value||'').trim(), key=($('#nu-key').value||'').trim().toLowerCase(), title=($('#nu-title').value||'').trim(), ep=$('#nu-ep').value, db=$('#nu-db').value, aud=$('#nu-aud').checked, acc=$('#nu-acc').checked;
  if(name.length<3) return toast(tt('Digite o nome completo.','Type the full name.'),'bad');
  if(!/^[a-z][a-z0-9._-]{2,23}$/.test(key)) return toast(tt('Login inválido: use 3 a 24 letras minúsculas, números, ponto, hífen ou sublinhado, começando por letra.','Invalid login: use 3 to 24 lowercase letters, digits, dot, hyphen or underscore, starting with a letter.'),'bad');
  if(userBy(key)) return toast(tt('Já existe um usuário com esse login.','A user with that login already exists.'),'bad');
- if(ep==='none'&&db==='none'&&!aud) return toast(tt('O usuário precisa de pelo menos um acesso.','The user needs at least one access.'),'bad');
+ if(ep==='none'&&db==='none'&&!aud&&!acc) return toast(tt('O usuário precisa de pelo menos um acesso.','The user needs at least one access.'),'bad');
  const av=Object.keys(AVATARS)[USERS.length%Object.keys(AVATARS).length];
- const u={key,name,title:title||tt('Usuário','User'),avatar:av,ep,db,aud:ep==='admin'?true:aud,active:true,prefs:Object.assign({},DEF_PREFS)};
- USERS.push(u); saveUsers(); audit('access','user-create',`${name} (${key}) · endpoints=${ep} · banco=${db} · auditoria=${u.aud}`);
+ const u={key,name,title:title||tt('Usuário','User'),avatar:av,ep,db,aud:acc?true:aud,acc,active:true,prefs:Object.assign({},DEF_PREFS)};
+ USERS.push(u); saveUsers(); audit('access','user-create',`${name} (${key}) · endpoints=${ep} · banco=${db} · auditoria=${u.aud} · admin_global=${u.acc}`);
  toast(tt(`Usuário ${name} criado. Login: ${key}`,`User ${name} created. Login: ${key}`),'ok'); render(true);
 }
 function adminReset(){
- openConfirm(tt('Restaurar usuários padrão?','Restore default users?'),tt('Os usuários criados serão removidos e os 5 usuários de demonstração voltam com os níveis originais. As preferências de tema e avatar também voltam ao padrão. A auditoria continua.','Created users will be removed and the 5 demo users return with their original levels. Theme and avatar preferences reset too. The audit log stays.'),'',()=>{
+ openConfirm(tt('Restaurar usuários padrão?','Restore default users?'),tt('Os usuários criados serão removidos e os 6 usuários de demonstração voltam com os níveis originais. As preferências de tema e avatar também voltam ao padrão. A auditoria continua.','Created users will be removed and the 6 demo users return with their original levels. Theme and avatar preferences reset too. The audit log stays.'),'',()=>{
   const k=me()?me().key:null; USERS=freshUsers(); saveUsers(); audit('access','users-reset',tt('Usuários restaurados ao padrão','Users reset to default'));
   if(k&&!userBy(k)){logout(); return;} SESSION.name=me().name; saveSession(); render(); toast(tt('Usuários restaurados.','Users restored.'),'ok');});
 }

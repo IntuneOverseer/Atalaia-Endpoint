@@ -132,4 +132,12 @@ body.side-icons .nb .lock{display:none}
 .card.pol>.row:first-child{flex-wrap:nowrap;align-items:flex-start}
 .card.pol>.row:first-child>div{min-width:0}
 #view td:first-child{min-width:240px}
+/* v0.3.1: botões de confirmação sempre visíveis no rodapé da janela, mesmo em tela baixa */
+.modal .mfoot{position:sticky;bottom:-24px;margin:0 -24px -24px;padding:14px 24px;background:var(--surface);border-top:1px solid var(--line);z-index:2;flex-wrap:wrap}
+/* v0.3.1: tabela de usuários cabe em notebook (1366px) sem esconder Ativo e Salvar */
+#view table.adm td:first-child{min-width:0}
+table.adm .sm-in{width:100%;min-width:96px;max-width:150px}
+table.adm th{white-space:normal;line-height:1.25}
+table.adm td,table.adm th{padding-left:8px;padding-right:8px}
+table.adm .mono{font-size:11px}
 </style>

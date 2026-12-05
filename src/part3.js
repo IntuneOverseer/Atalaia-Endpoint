@@ -1,6 +1,6 @@
 <script>
 /* ===================== CONFIGURAÇÃO ===================== */
-const APP = { name: 'Atalaia Endpoint', short: 'ATALAIA', version: '0.3.0', credit: 'KaLeK', author: 'William Da Silva Santos (KaLeK)', /* crédito do autor: deve continuar na tela de login, mesmo trocando nome e logo */ storeKey: 'atalaia.state.v010' };
+const APP = { name: 'Atalaia Endpoint', short: 'ATALAIA', version: '0.3.1', credit: 'KaLeK', author: 'William Da Silva Santos (KaLeK)', /* crédito do autor: deve continuar na tela de login, mesmo trocando nome e logo */ storeKey: 'atalaia.state.v010' };
 
 /* ===================== IDIOMAS (PT-BR / EN) ===================== */
 const I18N = {

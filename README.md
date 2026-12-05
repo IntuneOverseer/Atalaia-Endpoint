@@ -12,7 +12,7 @@
 
 [![Abrir o sistema](https://img.shields.io/badge/%E2%96%B6%20Abrir%20o%20sistema-Atalaia%20Endpoint-0a63e8?style=for-the-badge)](https://intuneoverseer.github.io/Atalaia-Endpoint/)
 
-Abre direto no navegador, sem instalar nada. Entre com `admin`, `analista`, `auditor`, `dba` ou `dados` e qualquer senha.
+Abre direto no navegador, sem instalar nada. Entre com `admin`, `endpoint`, `analista`, `auditor`, `dba` ou `dados` e qualquer senha.
 
 O Atalaia Endpoint é um projeto de portfólio inspirado em ferramentas corporativas de gestão de endpoints, como o Tanium e o Microsoft Intune. Ele tem duas partes:
 
@@ -20,11 +20,11 @@ O Atalaia Endpoint é um projeto de portfólio inspirado em ferramentas corporat
 2. **Kit de scripts reais (`scripts/`):** faz o trabalho de verdade em Windows, Linux e macOS usando só ferramentas gratuitas: winget, a API nativa do Windows Update, apt/dnf, Homebrew, WinRM/PsExec e Ansible.
 
 ▶ **Abrir a demonstração:** https://intuneoverseer.github.io/Atalaia-Endpoint/
-(entre com `admin`, `analista`, `auditor`, `dba` ou `dados` e qualquer senha)
+(entre com `admin`, `endpoint`, `analista`, `auditor`, `dba` ou `dados` e qualquer senha)
 
 ## O que é e o que não é (hoje)
 
-| | Situação na v0.3.0 |
+| | Situação na v0.3.1 |
 |---|---|
 | Painel | **Simulador.** Os dados são fictícios e ficam só no seu navegador. O painel ainda não se conecta a máquinas reais. |
 | Scripts | **Reais.** Simulam por padrão e só alteram com `-Apply` / `--apply`. Gravam um manifesto de rollback antes de mudar qualquer coisa. |
@@ -36,11 +36,11 @@ O Atalaia Endpoint é um projeto de portfólio inspirado em ferramentas corporat
 
 ## Funcionalidades do painel
 
-- **Login com 5 usuários fictícios** e **dois níveis de acesso separados** por pessoa:
+- **Login com 6 usuários fictícios** e **separação de funções** (v0.3.1): a **Administradora global** só dá permissões, o **Administrador de endpoint** implanta, corrige e aprova, e o banco fica com o **DBA**. Cada pessoa tem dois níveis separados:
   - **Endpoints:** sem acesso, leitura, operar (com aprovação) ou administrar.
   - **Banco de dados:** sem acesso, consulta (SELECT), dados (INSERT/UPDATE/DELETE) ou estrutura (ALTER/CREATE/DROP).
   - O menu mostra todos os módulos; os que o perfil não permite ficam apagados, com cadeado, e não abrem. Detalhes em [perfis-e-permissoes.md](docs/perfis-e-permissoes.md).
-- **8 módulos novos na v0.3.0**, com dados fictícios: **Ameaças** (alertas com MITRE ATT&CK, isolar máquina, encerrar processo), **Integridade** (mudanças em arquivos e chaves críticas), **Desempenho** (CPU, memória, disco, inicialização), **Políticas** (conformidade por grupo), **Dados sensíveis** (CPF, cartão, senhas, sempre mascarados), **Relatórios** (8 prontos, CSV, SQL equivalente e envios agendados), **Integrações** (SIEM, ITSM, e-mail, webhook, chat e diretório, todas simuladas) e **Documentação** dentro do sistema.
+- **8 módulos novos na v0.3.0**, com dados fictícios: **Ameaças** (alertas com MITRE ATT&CK, isolar máquina, encerrar processo), **Integridade** (mudanças em arquivos e chaves críticas), **Desempenho** (CPU, memória, disco, inicialização), **Políticas** (conformidade por grupo), **Dados sensíveis** (CPF, cartão, senhas, sempre mascarados), **Relatórios** (8 prontos, CSV, SQL equivalente e envios agendados), **Integrações** (SIEM, ITSM, e-mail, webhook, chat, diretório e, desde a v0.3.1, Zabbix e Grafana, todas simuladas) e **Documentação** dentro do sistema.
 - **Banco de dados:** SQLite real com 15 tabelas fictícias (máquinas, software, patches, vulnerabilidades, lojas, chamados). Navegar e editar tabelas, console SQL com histórico e CSV, alterar colunas e tabelas, desfazer, baixar o `.sqlite` e um assistente por regras (sem IA) que monta o SQL e só executa depois da sua confirmação.
 - **Ações e auditoria (novo):** logins, ações, aprovações, cada comando SQL, tentativas bloqueadas e mudanças de acesso, com filtros e exportação CSV.
 - **Administração (novo):** criar usuários e mudar os níveis de cada um, com antes e depois na auditoria.
@@ -115,11 +115,11 @@ Atalaia Endpoint is a portfolio project inspired by enterprise endpoint manageme
 2. **Real script kit (`scripts/`):** does the actual work on Windows, Linux and macOS using only free tools: winget, the native Windows Update API, apt/dnf, Homebrew, WinRM/PsExec and Ansible.
 
 ▶ **Open the demo:** https://intuneoverseer.github.io/Atalaia-Endpoint/
-(sign in as `admin`, `analista`, `auditor`, `dba` or `dados` with any password)
+(sign in as `admin`, `endpoint`, `analista`, `auditor`, `dba` or `dados` with any password)
 
 ## What it is and isn't (today)
 
-| | Status in v0.3.0 |
+| | Status in v0.3.1 |
 |---|---|
 | Dashboard | **Simulator.** Data is fictitious and stays in your browser. It does not connect to real machines yet. |
 | Scripts | **Real.** They simulate by default and only change things with `-Apply` / `--apply`. A rollback manifest is written before any change. |
@@ -131,8 +131,8 @@ Atalaia Endpoint is a portfolio project inspired by enterprise endpoint manageme
 
 ## Dashboard features
 
-- **Sign-in with 5 fictitious users**, each with separate **endpoint** (none, read, operate with approval, administer) and **database** (none, query, data, structure) levels.
-- **8 new modules in v0.3.0**, with fictitious data: Threats (MITRE ATT&CK alerts, isolate machine, kill process), Integrity, Performance, Policies, Sensitive data (always masked), Reports (8 ready-made, CSV, equivalent SQL, scheduled delivery), Integrations (all simulated) and in-app Documentation.
+- **Sign-in with 6 fictitious users** and **separation of duties** (v0.3.1): the global administrator only grants access, the endpoint administrator deploys, fixes and approves, and the database belongs to the DBA. Each user has separate **endpoint** (none, read, operate with approval, administer) and **database** (none, query, data, structure) levels.
+- **8 new modules in v0.3.0**, with fictitious data: Threats (MITRE ATT&CK alerts, isolate machine, kill process), Integrity, Performance, Policies, Sensitive data (always masked), Reports (8 ready-made, CSV, equivalent SQL, scheduled delivery), Integrations (including Zabbix and Grafana since v0.3.1, all simulated) and in-app Documentation.
 - **Database:** real SQLite with 15 fictitious tables, table browser and editor, SQL console with history and CSV, structure changes, undo, `.sqlite` download and a rule-based assistant (no AI).
 - **Actions & audit (new)**, **Administration (new)** and **My profile (new):** 10 original avatars, 5 themes (Light default, Dark, Castle, Forest, High contrast), accent color and icons-only menu.
 - Dashboard, Ask (fleet-wide questions), Endpoints, Discover (unmanaged devices), Software & Deploy, Patch (pilot → production rings), Vulnerabilities (CVEs and CIS checks).

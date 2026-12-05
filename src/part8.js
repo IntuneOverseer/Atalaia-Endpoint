@@ -37,7 +37,7 @@ function drawWizard(){
   </div>
   <div class="summary"><b>${t('wz_sum')}</b><div style="font-size:17px"><b class="num" style="color:var(--accent)">${c.ids.length}</b> · ${t('wz_will',{n:c.ids.length})}</div><div class="muted">${t('wz_skip',{n:c.skip})}</div>
    ${c.cmd?`<div class="muted" style="font-weight:600;margin-top:4px">${t('wz_cmd')}</div><pre class="code">${esc(c.cmd)}</pre>`:''}</div>
-  <div class="row" style="justify-content:flex-end"><button class="btn" data-act="close">${t('wz_cancel')}</button><button class="btn" data-act="kitwz" ${c.ids.length?'':'disabled'}><svg><use href="#i-copy"/></svg>${t('kit_btn')}</button><button class="btn pri" data-act="wzgo" ${c.ids.length?'':'disabled'}><svg><use href="#i-bolt"/></svg>${c.ids.length?t('wz_go'):t('wz_zero')}</button></div>`;
+  <div class="row mfoot" style="justify-content:flex-end"><button class="btn" data-act="close">${t('wz_cancel')}</button><button class="btn" data-act="kitwz" ${c.ids.length?'':'disabled'}><svg><use href="#i-copy"/></svg>${t('kit_btn')}</button><button class="btn pri" data-act="wzgo" ${c.ids.length?'':'disabled'}><svg><use href="#i-bolt"/></svg>${c.ids.length?t('wz_go'):t('wz_zero')}</button></div>`;
 }
 function wzGo(){
  const W=U.wz, c=wzCompute(); if(!c.ids.length) return; const s=SW[W.sw];
