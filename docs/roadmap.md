@@ -30,6 +30,10 @@ Planos, não promessas com data. O que está pronto fica no [CHANGELOG](../CHANG
 - Separação de funções: Administradora global (só permissões), novo Administrador de endpoint (implanta, corrige e aprova) e banco só com o DBA.
 - Zabbix e Grafana como conectores simulados em Integrações, com as métricas do parque no formato que cada um lê.
 
+## Feito · v0.3.2
+
+- Guardião com balões e 4 animações na Documentação (visão geral, instalação do agente, aplicação de uma ação, monitoramento com Zabbix e Grafana), mais tutorial de cada tela com o botão Abrir esta tela.
+
 ## Próximo · v0.4
 
 - Importar dados do Intune: script PowerShell/Graph somente leitura que exporta dispositivos, aplicativos e conformidade em JSON/CSV para o Atalaia importar, sem nada sair do navegador.
@@ -60,6 +64,7 @@ Hoje o módulo *Perguntar* e o assistente do banco funcionam por regras e palavr
 - **Done (v0.1.x):** 7-module simulator, real script kit with dry-run and rollback, sign-in with 3 profiles and approvals.
 - **Done (v0.2.0):** Database module with real in-browser SQLite (tables, SQL console, structure changes, undo, rule-based assistant without AI), 5 users with separate endpoint and database levels, Administration, Actions & audit with CSV export, 10 original avatars, 5 themes (Light stays default), and the SSO + MFA sign-in design.
 - **Done (v0.3.0):** the 8 remaining modules, locked menu items per profile, 8 new database tables and a rebranding guide.
+- **Done (v0.3.2):** guardian with speech balloons and 4 animated explanations in Documentation (overview, agent install, how an action is applied, monitoring with Zabbix and Grafana) plus a per-screen tutorial with an Open this screen button.
 - **Done (v0.3.1):** separation of duties (global administrator only grants access, new endpoint administrator deploys, fixes and approves, database only for the DBA) and simulated Zabbix and Grafana connectors.
 - **Next (v0.4):** read-only Intune export script (devices, apps, compliance) imported into Atalaia, database import/export in CSV, JSON and `.sqlite`, a portable Windows `.exe`, lab testing of the Windows and macOS scripts with published evidence.
 - **Later (connected version):** central server and lightweight agent, corporate sign-in (Entra ID / AD) with MFA, a central database with one role per level and an access agent, WSUS/WUfB, Ansible, Intune and Jamf integrations, and real monitoring (Prometheus `/metrics` for Grafana, Zabbix trapper items).

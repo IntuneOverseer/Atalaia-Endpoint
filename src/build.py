@@ -33,7 +33,7 @@ wasm = base64.b64encode((VEN / 'sql-wasm.wasm').read_bytes()).decode('ascii')
     '\n/* ===== sql.js 1.17.0 (SQLite em WebAssembly) embutido pelo build.py a partir de vendor/ (não editar aqui) =====\n'
     + lic + '\n*/\n' + sqljs + '\nconst SQL_WASM_B64 = "' + wasm + '";\n', encoding='utf-8')
 
-order = ['part1.html', 'part2.html', 'part2b.html', 'part2c.html', 'part3.js', 'part4.js', 'part5.js', 'part6.js', 'part7.js', 'part8.js', 'part9k.js', 'part9a.js', 'part9v.js', 'part9u.js', 'part9s.js', 'part9d.js', 'part9m.js', 'part9r.js', 'part9.js']
+order = ['part1.html', 'part2.html', 'part2b.html', 'part2c.html', 'part3.js', 'part4.js', 'part5.js', 'part6.js', 'part7.js', 'part8.js', 'part9k.js', 'part9a.js', 'part9v.js', 'part9u.js', 'part9s.js', 'part9d.js', 'part9m.js', 'part9g.js', 'part9r.js', 'part9.js']
 out = ROOT.parent / 'index.html'
 out.write_text(''.join((ROOT / f).read_text(encoding='utf-8') for f in order), encoding='utf-8')
 print(out, out.stat().st_size, 'bytes ·', len(files), 'arquivos do kit embutidos')
