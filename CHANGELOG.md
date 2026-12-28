@@ -1,5 +1,17 @@
 # Changelog · Atalaia Endpoint
 
+## v0.5.9 · 2026-12-28
+
+### 🇧🇷 Português
+
+- **Menu só com ícones arrumado:** foto do perfil, temas e botão de restaurar centralizados; nomes de seção cortados viraram uma linha; sem barra de rolagem horizontal.
+- **Nomes nas cores do tema:** no modo só ícones, ao deixar o mouse parado sobre um ícone, o nome aparece no estilo do sistema, no lugar da caixa branca do Windows.
+
+### 🇺🇸 English
+
+- **Icon-only menu fixed:** profile photo, themes and restore button centred; clipped section names became a thin line; no horizontal scrollbar.
+- **Names in theme colours:** in icon-only mode, resting the mouse on an icon shows its name styled like the system, instead of the white Windows tooltip.
+
 ## v0.5.8 · 2026-12-28
 
 ### 🇧🇷 Português

@@ -160,4 +160,20 @@ html .logo .ring{border-color:color-mix(in srgb,var(--accent) 60%,transparent)}
 .lg-stage.lifted #lg-face{-webkit-mask-image:linear-gradient(#000 82%,transparent)!important;mask-image:linear-gradient(#000 82%,transparent)!important}
 @media (max-width:900px){.lg-trail{display:none}}
 </style>
-<style>.login .lg-bal{display:none!important}</style>
+<style>.login .lg-bal{display:none!important}/* v0.5.9: menu só com ícones — rodapé centrado e sem nomes de seção cortados */
+@media (min-width:901px){
+ body.side-icons .nav{overflow-x:hidden}
+ body.side-icons .nav h4{font-size:0;line-height:0;letter-spacing:0;height:1px;min-height:1px;flex:none;padding:0;margin:10px 6px;background:var(--line)}
+ body.side-icons .side-foot{grid-template-columns:minmax(0,1fr);justify-items:stretch}
+ body.side-icons .side-tools,body.side-icons .side-tools .dots{flex-direction:column;align-items:center;gap:2px}
+}
+/* v0.5.9: nome dos itens do menu nas cores do tema (no lugar da dica do Windows) */
+.tip-menu{position:fixed;z-index:200;pointer-events:none;white-space:nowrap;transform:translate(0,-50%);
+ padding:9px 14px;border-radius:10px;font:600 14px/1.2 var(--font-b);color:var(--ink);background:var(--surface);
+ border:1px solid var(--accent);box-shadow:0 10px 30px -10px color-mix(in srgb,var(--accent) 55%,transparent);opacity:0;visibility:hidden}
+.tip-menu.on{opacity:1;visibility:visible;transition:opacity .15s}
+.tip-menu::before{content:"";position:absolute;left:-5px;top:50%;width:8px;height:8px;background:var(--surface);
+ border-left:1px solid var(--accent);border-bottom:1px solid var(--accent);transform:translateY(-50%) rotate(45deg)}
+.tip-menu{max-width:min(340px,90vw);white-space:normal;width:max-content}
+.tip-menu.up::before{display:none}
+</style>

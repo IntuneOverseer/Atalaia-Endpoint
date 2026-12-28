@@ -324,3 +324,31 @@ new ResizeObserver(()=>requestAnimationFrame(fitFace)).observe($('#lg-talk'));
 new MutationObserver(()=>requestAnimationFrame(fitFace)).observe($('#login'),{attributes:true,attributeFilter:['hidden','class']});
 requestAnimationFrame(fitFace);
 
+
+/* v0.5.9: dicas com as cores do tema no sistema inteiro. Todo atributo title vira data-tip
+   assim que aparece, então a caixa branca do Windows não tem o que mostrar. */
+(()=>{const tip=document.createElement('div'); tip.className='tip-menu'; tip.setAttribute('role','tooltip'); document.body.appendChild(tip); let cur=null;
+const swap=el=>{const v=el.getAttribute('title'); if(v===null) return;
+ if(v){el.setAttribute('data-tip',v); if(!el.hasAttribute('aria-label')&&!el.textContent.trim()) el.setAttribute('aria-label',v)} else el.removeAttribute('data-tip');
+ el.removeAttribute('title')};
+const sweep=n=>{if(n.nodeType!==1) return; if(n.hasAttribute('title')) swap(n); n.querySelectorAll('[title]').forEach(swap)};
+new MutationObserver(ms=>{for(const m of ms){if(m.type==='attributes') swap(m.target); else m.addedNodes.forEach(sweep)}})
+ .observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['title']});
+sweep(document.body);
+const hide=()=>{cur=null; tip.classList.remove('on','up')};
+const find=t=>{if(!t||!t.closest) return null; 
+ // no menu, o nome só aparece no modo só ícones (no expandido já está escrito)
+ if(t.closest('.side')&&!(document.body.classList.contains('side-icons')&&innerWidth>900)) return null;
+ const b=t.closest('.side button'); const a=t.closest('button[aria-label],a[aria-label]');
+ return t.closest('[data-tip]')||(b&&document.body.classList.contains('side-icons')?b:null)||(a&&!a.textContent.trim()&&!a.closest('#login')?a:null)};
+const show=el=>{const txt=el.getAttribute('data-tip')||el.textContent.trim()||el.getAttribute('aria-label'); if(!txt){hide();return}
+ cur=el; tip.textContent=txt; const r=el.getBoundingClientRect(), side=!!el.closest('.side'); tip.classList.toggle('up',!side);
+ if(side){tip.style.left=(r.right+12)+'px'; tip.style.top=(r.top+r.height/2)+'px'}
+ else{const w=tip.offsetWidth, h=tip.offsetHeight; tip.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left+r.width/2-w/2))+'px';
+  tip.style.top=(r.top-h-8>8? r.top-h/2-8 : r.bottom+h/2+8)+'px'}
+ tip.classList.add('on')};
+document.addEventListener('mouseover',e=>{const el=find(e.target); if(el) show(el); else hide()});
+document.addEventListener('focusin',e=>{const el=find(e.target); if(el&&e.target.matches(':focus-visible')) show(el)});
+['click','keydown','focusout'].forEach(t=>document.addEventListener(t,hide,true));
+document.addEventListener('scroll',()=>{if(!cur) return; requestAnimationFrame(()=>{const h=document.querySelectorAll(':hover'); const el=find(h[h.length-1]); if(el) show(el); else hide()})},true);
+})();

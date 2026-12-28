@@ -8,6 +8,13 @@
 
 <p align="center"><b><a href="https://intuneoverseer.github.io/Atalaia-Endpoint/">▶ CLIQUE AQUI PARA TESTAR NO NAVEGADOR</a></b><br>Sem instalar nada. Entre com <code>admin</code>, <code>endpoint</code>, <code>analista</code>, <code>auditor</code>, <code>dba</code> ou <code>dados</code> e qualquer senha.</p>
 
+## 🆕 v0.5.9: menu só com ícones
+
+- **Menu só com ícones arrumado:** foto do perfil, temas e botão de restaurar centralizados; nomes de seção cortados viraram uma linha; sem barra de rolagem horizontal.
+- **Nomes nas cores do tema:** no modo só ícones, ao deixar o mouse parado sobre um ícone, o nome aparece no estilo do sistema, no lugar da caixa branca do Windows.
+
+![Nomes do menu nos três temas · Menu names in the three themes](docs/img/v059-menu-nomes.png)
+
 ## ✨ Novidades da v0.5.8: cara nova
 
 - **Nova tela de entrada** com a **Julie**, que acompanha o mouse com os olhos e a cabeça, fecha os olhos quando você digita a senha e explica o acesso de cada perfil. Ela não entra sozinha: você clica em **Entrar** ou **Trocar usuário**. As frases são prontas e variadas, **sem inteligência artificial**.
@@ -33,7 +40,7 @@ O Atalaia Endpoint é um projeto de portfólio inspirado em ferramentas corporat
 
 ## O que é e o que não é (hoje)
 
-| | Situação na v0.5.8 |
+| | Situação na v0.5.9 |
 |---|---|
 | Painel | **Simulador.** Os dados são fictícios e ficam só no seu navegador. O painel ainda não se conecta a máquinas reais. |
 | Scripts | **Reais.** Simulam por padrão e só alteram com `-Apply` / `--apply`. Gravam um manifesto de rollback antes de mudar qualquer coisa. |
@@ -117,6 +124,13 @@ Licença [MIT](LICENSE): pode usar, copiar e adaptar, inclusive em empresas, man
 
 <p align="center"><b><a href="https://intuneoverseer.github.io/Atalaia-Endpoint/">▶ CLICK HERE TO TRY IT IN YOUR BROWSER</a></b><br>Nothing to install. Sign in as <code>admin</code>, <code>endpoint</code>, <code>analista</code>, <code>auditor</code>, <code>dba</code> or <code>dados</code> with any password.</p>
 
+## 🆕 v0.5.9: icon-only menu
+
+- **Icon-only menu fixed:** profile photo, themes and restore button centred; clipped section names became a thin line; no horizontal scrollbar.
+- **Names in theme colours:** in icon-only mode, resting the mouse on an icon shows its name styled like the system, instead of the white Windows tooltip.
+
+![Nomes do menu nos três temas · Menu names in the three themes](docs/img/v059-menu-nomes.png)
+
 ## ✨ New in v0.5.8: a whole new look
 
 - **New sign-in screen** with **Julie**, who follows your mouse with her eyes and head, closes her eyes while you type the password and explains what each profile can do. She never signs you in by herself: you click **Sign in** or **Switch user**. Her lines are pre-written and varied, **no artificial intelligence**.
@@ -136,7 +150,7 @@ Atalaia Endpoint is a portfolio project inspired by enterprise endpoint manageme
 
 ## What it is and isn't (today)
 
-| | Status in v0.5.8 |
+| | Status in v0.5.9 |
 |---|---|
 | Dashboard | **Simulator.** Data is fictitious and stays in your browser. It does not connect to real machines yet. |
 | Scripts | **Real.** They simulate by default and only change things with `-Apply` / `--apply`. A rollback manifest is written before any change. |
