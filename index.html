@@ -470,56 +470,70 @@ table.adm .mono{font-size:11px}
 .g-h5{margin:12px 0 4px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .g-ni{width:18px;height:18px;flex:none;vertical-align:-4px;margin-right:8px;stroke:currentColor;fill:none}
 .g-badge{display:inline-block;margin:8px 0;padding:6px 12px;border-radius:999px;background:var(--soft);border:1px solid var(--line);font-size:13px;color:var(--ink)}
-.g-wrap{position:relative;border:1px solid var(--line);border-radius:16px;background:var(--surface);overflow:hidden}
-.docs>*,.docs-body>*{min-width:0}
-.g-scroll{overflow-x:auto;overflow-y:hidden;max-width:100%}
-.g-stage{position:relative;width:100%;min-width:640px;aspect-ratio:920/420}
-.g-svg{width:100%;height:100%;display:block}
-.g-lane{fill:var(--soft)}
-.g-node rect{fill:var(--surface);stroke:var(--line);stroke-width:1.5;transition:stroke .3s,stroke-width .3s}
-.g-node.on rect{stroke:var(--accent);stroke-width:3}
-.g-em{font-size:24px}.g-lb{font-size:13px;font-weight:600;fill:var(--ink)}.g-sb{font-size:11px;fill:var(--muted)}
-.g-edge{stroke:var(--line);stroke-width:2.5;stroke-dasharray:6 6}
-.g-edge.on{stroke:var(--accent);stroke-width:3.5}
-.g-arrh{fill:var(--accent)}.g-pkt{fill:var(--accent);stroke:var(--surface);stroke-width:2}
-.g-guard{position:absolute;width:9%;max-width:64px;min-width:44px;transform:translate(-50%,-100%);transition:left .9s ease,top .9s ease;pointer-events:none}
-.g-guard svg{width:100%;height:auto;display:block}
-.g-guard.talk{animation:gbob 1.2s ease-in-out infinite}
-@keyframes gbob{0%,100%{transform:translate(-50%,-100%)}50%{transform:translate(-50%,calc(-100% - 4px))}}
-.g-bal{position:relative;margin:12px 12px 10px;padding:12px 14px;border-radius:14px;background:var(--surface);border:2px solid var(--accent);box-shadow:0 4px 14px rgba(0,0,0,.10);font-size:15px;line-height:1.45;color:var(--ink);min-height:4.4em}
-.g-bal::after{content:'';position:absolute;left:var(--tx,50%);bottom:-10px;width:16px;height:16px;background:var(--surface);border-right:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:translateX(-50%) rotate(45deg)}
-.g-bal p{margin:0;overflow-wrap:anywhere}
+.gx-scene{display:grid;grid-template-columns:220px minmax(0,1fr);gap:14px;border:1px solid var(--line);border-radius:18px;background:var(--surface);overflow:hidden}
+.gx-julie{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:8px;padding:16px 12px 12px;background:linear-gradient(180deg,var(--surface),var(--soft));text-align:center;min-width:0}
+.gx-say{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:8px;width:100%}
+.gx-say p{margin:0;font-size:15.5px;line-height:1.45;font-weight:500;color:var(--ink);overflow-wrap:anywhere}
+.gx-ghost{visibility:hidden}
+.gx-eq{display:flex;gap:3px;height:14px;align-items:center}.gx-eq i{width:3px;height:4px;border-radius:2px;background:var(--accent)}
+.gx-julie.talk .gx-eq i{animation:gxeq .7s ease-in-out infinite}.gx-eq i:nth-child(2){animation-delay:.12s!important}.gx-eq i:nth-child(3){animation-delay:.24s!important}.gx-eq i:nth-child(4){animation-delay:.36s!important}
+@keyframes gxeq{50%{height:14px}}
+.gx-face{position:relative;flex:none;width:176px;max-width:100%;aspect-ratio:1}
+.gx-face img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.gx-blink{opacity:0;animation:gxblink 5s infinite}@keyframes gxblink{0%,95%,98%,100%{opacity:0}96%,97%{opacity:1}}
+.gx-name{font:600 14px var(--font-d);color:var(--accent);letter-spacing:.04em}
+.gx-flow{display:flex;flex-direction:column;min-width:0;padding:12px 12px 12px 0}
+.g-scroll{flex:none;margin:auto 0;overflow-x:auto;overflow-y:hidden;max-width:100%;padding:4px 0}
+.gx-stage{position:relative;width:100%;min-width:620px}
+.gx-lines{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.gx-edge{stroke:var(--line);stroke-width:2;stroke-dasharray:5 6}
+.gx-edge.on{stroke:var(--accent);stroke-width:3;stroke-dasharray:8 6;animation:gxdash .8s linear infinite}@keyframes gxdash{to{stroke-dashoffset:-14}}
+.gx-arrh{fill:none;stroke:var(--accent);stroke-width:2}
+.gx-pkt{fill:var(--accent);filter:drop-shadow(0 0 6px var(--accent))}.gx-pkt.p1{opacity:.55}.gx-pkt.p2{opacity:.3}
+.gx-node{position:absolute;transform:translate(-50%,-50%);width:132px;min-height:92px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:8px 6px;text-align:center;background:var(--surface);border:1.5px solid var(--line);border-radius:16px;transition:border-color .3s,box-shadow .3s,transform .3s}
+.gx-node b{font-size:13px;line-height:1.2;color:var(--ink)}.gx-node small{font-size:11px;line-height:1.25;color:var(--muted)}
+.gx-ni{width:28px;height:28px;fill:none;stroke:var(--accent);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.gx-node.on{border-color:var(--accent);background:var(--soft);box-shadow:0 0 0 3px var(--soft),0 10px 30px -10px var(--accent);transform:translate(-50%,-50%) scale(1.06);z-index:2}
+.gx-log{flex:none;border:1px solid var(--line);border-radius:12px;background:var(--soft);padding:10px 12px;font:13px/1.7 ui-monospace,Consolas,monospace;color:var(--muted);min-height:88px}
+.gx-log h6{margin:0 0 2px;font:600 11px var(--font-d);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.gx-log span{color:var(--accent);margin-right:10px;font-weight:600}.gx-log .on{color:var(--ink);font-weight:600}
+.gx-time{display:flex;gap:6px;margin-top:12px}
+.gx-seg{position:relative;flex:1;min-width:0;height:26px;padding:0;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--muted);font:600 12px var(--font-d);cursor:pointer;overflow:hidden}
+.gx-seg i{position:absolute;left:0;bottom:0;height:4px;width:0;background:var(--accent)}
+.gx-seg.on{border-color:var(--accent);color:var(--ink);background:var(--soft)}.gx-seg.past{color:var(--accent)}
 .g-ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
 .g-count{font-size:13px;color:var(--muted);min-width:46px}
-.g-prog{flex:1 1 100%;height:6px;border-radius:99px;background:var(--track);overflow:hidden}
-.g-prog i{display:block;height:100%;width:0;background:var(--accent)}
-.g-dots{display:flex;gap:6px;flex-wrap:wrap;flex:1 1 100%}
-.g-dot{width:14px;height:14px;border-radius:50%;border:2px solid var(--line);background:var(--surface);padding:0;cursor:pointer}
-.g-dot.past{background:var(--soft);border-color:var(--accent)}.g-dot.on{background:var(--accent);border-color:var(--accent)}
-.g-mod{display:grid;gap:12px}.g-mod-h{display:flex;align-items:center;gap:10px}.g-ic{width:28px;height:28px;stroke:var(--accent);fill:none}
-.g-say{display:flex;gap:12px;align-items:flex-start}.g-av{flex:none;width:48px}
-.g-bal2{padding:10px 14px;border-radius:14px;background:var(--soft);border:1px solid var(--accent);font-size:15px;line-height:1.45}
-.g-steps{margin:0;padding-left:22px;display:grid;gap:8px;line-height:1.5}
-@media (max-width:640px){.g-bal{font-size:14px;padding:10px 12px}}
-@media (prefers-reduced-motion:reduce){.g-guard,.g-bal{transition:none}.g-guard.talk{animation:none}}
-
+.gx-bi{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.g-ctl .btn,.g-tctl .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px}
+.g-mod{display:grid;gap:14px}.g-mod-h{display:flex;align-items:center;gap:12px}
+.gx-tile{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:var(--soft);border:1px solid var(--line)}
+.g-ic{width:26px;height:26px;stroke:var(--accent);fill:none}
+.g-tctl{display:flex;flex-wrap:wrap;gap:8px}
+.g-hqs{display:grid;grid-template-columns:220px minmax(0,1fr);gap:14px;align-items:start}
+.g-hqs>.gx-julie{position:sticky;top:12px;border:1px solid var(--line);border-radius:18px;justify-content:flex-start}
+.g-hqs>.gx-julie .gx-say{flex:none;min-height:120px}
+.g-hqcol{display:grid;gap:10px;min-width:0}
+.g-hq{display:flex;gap:12px;align-items:center;width:100%;padding:14px 16px;text-align:left;font:inherit;background:var(--surface);color:var(--ink);border:1.5px solid var(--line);border-radius:14px;cursor:pointer;transition:border-color .25s,box-shadow .25s,opacity .25s}
+.g-hq p{margin:0;overflow-wrap:anywhere;line-height:1.5}
+.g-hq:hover{border-color:var(--accent)}
+.g-n{flex:none;width:32px;height:32px;border-radius:10px;background:var(--soft);border:1px solid var(--accent);color:var(--accent);display:grid;place-items:center;font:600 14px var(--font-d)}
+.g-hqs.focus .g-hq{opacity:.6}
+.g-hqs.focus .g-hq.on{opacity:1;border-color:var(--accent);box-shadow:inset 4px 0 0 var(--accent),0 10px 28px -16px var(--accent)}
+.g-hqs.focus .g-hq.on .g-n{background:var(--accent);color:var(--surface)}
+.docs-nav .input{width:100%;box-sizing:border-box}
+.docs .docs-nav .tl{min-height:46px;padding:6px 10px}
+.docs-nav .tl span{display:flex;align-items:center;gap:10px;min-width:0}
+.docs-nav .tl .g-ni{width:30px;height:30px;box-sizing:border-box;padding:6px;margin:0;border-radius:9px;background:var(--soft);vertical-align:0}
+.docs-nav .tl.on{box-shadow:inset 4px 0 0 var(--accent)}.docs-nav .tl.on .g-ni{background:var(--surface)}
+@media (max-width:1500px){.gx-scene,.g-hqs{grid-template-columns:184px minmax(0,1fr)}.gx-face{width:150px}.gx-say p{font-size:14.5px}.gx-stage{min-width:500px}.gx-node{width:108px}.gx-node b{font-size:12px}.gx-node small{font-size:10.5px}}
+@media (min-width:901px) and (max-width:1500px){.docs{grid-template-columns:232px minmax(0,1fr)}}
+@media (max-width:1340px){.gx-scene,.g-hqs{grid-template-columns:minmax(0,1fr)}.g-hqs>.gx-julie{position:static}.gx-face{width:136px}.gx-flow{padding:0 12px 12px}.gx-say{flex:none;min-height:70px}}
+@media (max-width:640px){.gx-say p{font-size:14px}.gx-seg{height:30px}}
+@media (min-width:901px) and (max-width:1100px){.docs{grid-template-columns:minmax(0,1fr)}.docs-nav{max-height:280px;overflow:auto}}
+@media (prefers-reduced-motion:reduce){.gx-edge.on,.gx-blink,.gx-julie.talk .gx-eq i{animation:none}.gx-node,.g-hq{transition:none}}
+.docs>*,.docs-body>*{min-width:0}
 .docs-body{scroll-margin-top:12px}
 @media (max-width:900px){.docs-body{min-height:80vh;align-content:start}}
-.g-tctl{display:flex;flex-wrap:wrap;gap:8px}
-.g-hqs{display:flex;gap:12px;align-items:flex-start}
-.g-tav{flex:none;width:56px;position:sticky;top:12px}.g-tav svg{width:100%;height:auto;display:block;border-radius:12px}
-.g-tav.talk{animation:gbob2 1.2s ease-in-out infinite}
-@keyframes gbob2{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
-.g-hqcol{display:grid;gap:12px;flex:1;min-width:0}
-.g-hq{position:relative;display:flex;gap:10px;align-items:flex-start;padding:12px 14px;background:var(--surface);color:var(--ink);border:3px solid var(--ink);border-radius:18px;box-shadow:3px 3px 0 var(--line);font-size:15px;line-height:1.5;transition:opacity .3s,transform .3s,border-color .3s}
-.g-hq::before{content:'';position:absolute;left:-12px;top:16px;width:16px;height:16px;background:var(--surface);border-left:3px solid var(--ink);border-bottom:3px solid var(--ink);transform:rotate(45deg)}
-.g-hq p{margin:0;overflow-wrap:anywhere}
-.g-n{flex:none;min-width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;display:inline-grid;place-items:center;font-weight:600;font-size:14px}
-.g-hqs.focus .g-hq{opacity:.45}
-.g-hqs.focus .g-hq.on{opacity:1;border-color:var(--accent);transform:scale(1.015)}
-.g-hqs.focus .g-hq.on::before{border-color:var(--accent)}
-@media (max-width:640px){.g-tav{width:42px}.g-hq{padding:10px 11px;font-size:14px}}
-@media (prefers-reduced-motion:reduce){.g-hq{transition:none}.g-tav.talk{animation:none}}
 </style><style>
 /* ===================== v0.3.4: UM ÚNICO TEMA — "Brisa" (branco suave, azul e verde suaves, desenhos, letras grandes) ===================== */
 html[data-theme=brisa]{--bg:#eef6fb;--surface:#ffffff;--surface2:#f5faff;--ink:#0f2740;--muted:#47607a;--line:#d3e4ef;--accent:#2a74d6;--accent-d:#1c7f93;--cyan:#2fb89a;--soft:#e4f1ff;--ok:#12805a;--warn:#955700;--high:#c0480f;--crit:#c42a3c;
@@ -839,7 +853,7 @@ html .logo .ring{border-color:color-mix(in srgb,var(--accent) 60%,transparent)}
 </style>
 <script>
 /* ===================== CONFIGURAÇÃO ===================== */
-const APP = { name: 'Atalaia Endpoint', short: 'ATALAIA', version: '0.5.9', credit: 'KaLeK', author: 'William Da Silva Santos (KaLeK)', /* crédito do autor: deve continuar na tela de login, mesmo trocando nome e logo */ storeKey: 'atalaia.state.v010' };
+const APP = { name: 'Atalaia Endpoint', short: 'ATALAIA', version: '0.6.0', credit: 'KaLeK', author: 'William Da Silva Santos (KaLeK)', /* crédito do autor: deve continuar na tela de login, mesmo trocando nome e logo */ storeKey: 'atalaia.state.v010' };
 
 /* ===================== IDIOMAS (PT-BR / EN) ===================== */
 const I18N = {
@@ -2505,7 +2519,7 @@ function dbTablesHTML(tbs){
   <div class="row" style="margin-bottom:12px">${canD?`<button class="btn sm pri" data-act="dbrownew"><svg><use href="#i-bolt"/></svg>${tt('Nova linha','New row')}</button>`:`<span class="pill p-off">${tt('Somente leitura no seu nível','Read-only at your level')}</span>`}
    <button class="btn sm" data-act="dbtosql">${tt('Abrir no console SQL','Open in SQL console')}</button>
    <span class="muted" style="margin-left:auto">${tt('Página','Page')} ${U.db.page+1} / ${pages}</span><button class="btn sm" data-act="dbpg" data-v="-1" ${U.db.page?'':'disabled'} aria-label="${tt('Página anterior','Previous page')}">‹</button><button class="btn sm" data-act="dbpg" data-v="1" ${U.db.page<pages-1?'':'disabled'} aria-label="${tt('Próxima página','Next page')}">›</button></div>
-  <div class="tbl-wrap db-grid"><table><thead><tr>${cols.map(c=>`<th title="${esc(c.type)}">${esc(c.name)}${c.pk?' 🔑':''}<small>${esc(c.type||'—')}</small></th>`).join('')}${canD?'<th></th>':''}</tr></thead><tbody>
+  <div class="tbl-wrap db-grid"><table><thead><tr>${cols.map(c=>`<th title="${esc(c.type)}">${esc(c.name)}${c.pk?' <span class="pill">PK</span>':''}<small>${esc(c.type||'—')}</small></th>`).join('')}${canD?'<th></th>':''}</tr></thead><tbody>
   ${rows.map(r=>`<tr>${r.slice(1).map(v=>`<td>${v==null?'<span class="muted">NULL</span>':esc(v)}</td>`).join('')}${canD?`<td style="white-space:nowrap"><button class="btn sm" data-act="dbrowed" data-id="${r[0]}">${tt('Editar','Edit')}</button> <button class="btn sm danger" data-act="dbrowdel" data-id="${r[0]}">${tt('Excluir','Delete')}</button></td>`:''}</tr>`).join('')||`<tr><td colspan="${cols.length+1}"><div class="empty">${tt('Tabela vazia.','Empty table.')}</div></td></tr>`}
   </tbody></table></div></div></div>`;
 }
@@ -3119,7 +3133,7 @@ function regRealEnvM(){Object.assign(REAL_ENV,{
  docs:{pt:['A documentação completa fica no repositório (README e docs/).','Esta tela é a ajuda rápida dentro do sistema.'],en:['Full documentation lives in the repository (README and docs/).','This screen is the quick in-app help.'],code:'docs/\n  arquitetura.md\n  banco-de-dados.md\n  perfis-e-permissoes.md\n  seguranca-e-acesso.md\n  roadmap.md',where:'DOCS'}
 });}
 
-/* ===================== v0.3.2 · GUARDIÃO E GUIA ANIMADO NA DOCUMENTAÇÃO =====================
+/* ===================== v0.6.0 · JULIE E GUIA ANIMADO NA DOCUMENTAÇÃO =====================
    Arquivo isolado: só ADICIONA páginas à tela Documentação. Não altera dados, permissões, banco nem outras telas.
    Tudo aqui é protegido por try/catch: se algo falhar, a Documentação antiga continua funcionando.
    As animações mostram a ARQUITETURA PLANEJADA (versão conectada). Hoje o sistema é um simulador. */
@@ -3142,13 +3156,13 @@ const gS=(pt,en)=>S.lang==='pt'?pt:en;
 const G_SCENES=[
 {id:'g_overview',ic:'bolt',t:{pt:'Visão geral: como tudo se encaixa',en:'Overview: how it all fits'},
  nodes:[
-  {id:'console',x:130,y:110,e:'🖥️',l:{pt:'Console web',en:'Web console'},s:{pt:'onde você está',en:'where you are'}},
-  {id:'server',x:430,y:110,e:'🐧',l:{pt:'Servidor Linux',en:'Linux server'},s:{pt:'API · regras · auditoria',en:'API · rules · audit'}},
-  {id:'agent',x:730,y:110,e:'🛰️',l:{pt:'Agente leve',en:'Light agent'},s:{pt:'em cada máquina',en:'on every machine'}},
-  {id:'db',x:430,y:235,e:'🗄️',l:{pt:'Banco central',en:'Central database'},s:{pt:'um papel por nível',en:'one role per level'}}],
+  {id:'console',x:130,y:110,l:{pt:'Console web',en:'Web console'},s:{pt:'onde você está',en:'where you are'}},
+  {id:'server',x:430,y:110,l:{pt:'Servidor Linux',en:'Linux server'},s:{pt:'API · regras · auditoria',en:'API · rules · audit'}},
+  {id:'agent',x:730,y:110,l:{pt:'Agente leve',en:'Light agent'},s:{pt:'em cada máquina',en:'on every machine'}},
+  {id:'db',x:430,y:235,l:{pt:'Banco central',en:'Central database'},s:{pt:'um papel por nível',en:'one role per level'}}],
  steps:[
-  {at:'console',t:c=>[`Oi, ${c.n}! Eu sou o Guardião da torre. Vou mostrar como o Atalaia Endpoint funciona de verdade, num passeio curto. Pode deixar rodar sozinho ou usar Próximo.`,
-                       `Hi, ${c.n}! I'm the Tower Guardian. I'll show how Atalaia Endpoint really works in a short tour. Let it run on its own or use Next.`]},
+  {at:'console',t:c=>[`Oi, ${c.n}! Eu sou a Julie. Vou mostrar como o Atalaia Endpoint funciona de verdade, num passeio curto. Pode deixar rodar sozinho ou usar Próximo.`,
+                       `Hi, ${c.n}! I'm Julie. I'll show how Atalaia Endpoint really works in a short tour. Let it run on its own or use Next.`]},
   {at:'console',t:c=>[c.mode==='deploy'?`Este é o console web. Como ${c.r}, você implanta, corrige e aprova ações das máquinas.`:
                        c.mode==='ask'?`Este é o console web. Como ${c.r}, você consulta tudo e pede ações; o administrador de endpoint aprova.`:
                        c.mode==='acc'?`Este é o console web. Como ${c.r}, você cuida de usuários e permissões, e vê os endpoints só em leitura.`:
@@ -3170,10 +3184,10 @@ const G_SCENES=[
 
 {id:'g_install',ic:'software',t:{pt:'Instalação do agente na máquina',en:'Installing the agent on a machine'},
  nodes:[
-  {id:'server',x:130,y:110,e:'🐧',l:{pt:'Servidor Linux',en:'Linux server'},s:{pt:'gera o pacote',en:'builds the package'}},
-  {id:'pack',x:350,y:110,e:'📦',l:{pt:'Pacote do agente',en:'Agent package'},s:{pt:'com endereço e token',en:'with address and token'}},
-  {id:'chan',x:570,y:110,e:'🚚',l:{pt:'Canal de distribuição',en:'Distribution channel'},s:{pt:'GPO · Ansible · Intune',en:'GPO · Ansible · Intune'}},
-  {id:'mach',x:790,y:110,e:'💻',l:{pt:'Máquina',en:'Machine'},s:{pt:'Windows · Linux · macOS',en:'Windows · Linux · macOS'}}],
+  {id:'server',x:130,y:110,l:{pt:'Servidor Linux',en:'Linux server'},s:{pt:'gera o pacote',en:'builds the package'}},
+  {id:'pack',x:350,y:110,l:{pt:'Pacote do agente',en:'Agent package'},s:{pt:'com endereço e token',en:'with address and token'}},
+  {id:'chan',x:570,y:110,l:{pt:'Canal de distribuição',en:'Distribution channel'},s:{pt:'GPO · Ansible · Intune',en:'GPO · Ansible · Intune'}},
+  {id:'mach',x:790,y:110,l:{pt:'Máquina',en:'Machine'},s:{pt:'Windows · Linux · macOS',en:'Windows · Linux · macOS'}}],
  steps:[
   {at:'server',t:c=>[`${c.n}, vamos ver como o agente chega até uma máquina. Tudo começa no servidor.`,`${c.n}, let's see how the agent reaches a machine. It all starts on the server.`]},
   {at:'pack',e:['server','pack'],t:c=>[`O servidor monta o pacote do agente já com o endereço dele e um token de registro. Um instalador pequeno por sistema: Windows, Linux e macOS.`,
@@ -3189,11 +3203,11 @@ const G_SCENES=[
 
 {id:'g_deploy',ic:'bolt',t:{pt:'Como uma ação é aplicada (deploy)',en:'How an action is applied (deploy)'},
  nodes:[
-  {id:'you',x:110,y:110,e:'🧑‍💻',l:{pt:'Você',en:'You'},s:{pt:'pede a ação',en:'ask for the action'}},
-  {id:'appr',x:330,y:110,e:'✅',l:{pt:'Aprovação',en:'Approval'},s:{pt:'administrador de endpoint',en:'endpoint administrator'}},
-  {id:'server',x:550,y:110,e:'🐧',l:{pt:'Servidor Linux',en:'Linux server'},s:{pt:'confere e envia',en:'checks and sends'}},
-  {id:'agent',x:790,y:110,e:'🛰️',l:{pt:'Agente',en:'Agent'},s:{pt:'executa na máquina',en:'runs on the machine'}},
-  {id:'audit',x:550,y:235,e:'📜',l:{pt:'Auditoria',en:'Audit log'},s:{pt:'quem, o quê, quando',en:'who, what, when'}}],
+  {id:'you',x:110,y:110,l:{pt:'Você',en:'You'},s:{pt:'pede a ação',en:'ask for the action'}},
+  {id:'appr',x:330,y:110,l:{pt:'Aprovação',en:'Approval'},s:{pt:'administrador de endpoint',en:'endpoint administrator'}},
+  {id:'server',x:550,y:110,l:{pt:'Servidor Linux',en:'Linux server'},s:{pt:'confere e envia',en:'checks and sends'}},
+  {id:'agent',x:790,y:110,l:{pt:'Agente',en:'Agent'},s:{pt:'executa na máquina',en:'runs on the machine'}},
+  {id:'audit',x:550,y:235,l:{pt:'Auditoria',en:'Audit log'},s:{pt:'quem, o quê, quando',en:'who, what, when'}}],
  steps:[
   {at:'you',t:c=>[c.mode==='deploy'?`${c.n}, como ${c.r}, aqui você faz deploy de forma simples: escolhe o software e os alvos e confirma. A sua ação roda direto, sem esperar ninguém.`:
                        c.mode==='ask'?`${c.n}, como ${c.r}, você escolhe o software e os alvos e pede a ação. Ela espera a aprovação do administrador de endpoint antes de rodar.`:
@@ -3218,11 +3232,11 @@ const G_SCENES=[
 
 {id:'g_monitor',ic:'performance',t:{pt:'Monitoramento: Zabbix e Grafana',en:'Monitoring: Zabbix and Grafana'},
  nodes:[
-  {id:'agent',x:130,y:110,e:'🛰️',l:{pt:'Agente',en:'Agent'},s:{pt:'coleta as métricas',en:'collects metrics'}},
-  {id:'server',x:390,y:110,e:'🐧',l:{pt:'Servidor Linux',en:'Linux server'},s:{pt:'guarda e calcula',en:'stores and computes'}},
-  {id:'prom',x:650,y:70,e:'📈',l:{pt:'Prometheus',en:'Prometheus'},s:{pt:'busca em /metrics',en:'scrapes /metrics'}},
-  {id:'graf',x:820,y:195,e:'📊',l:{pt:'Grafana',en:'Grafana'},s:{pt:'painéis',en:'dashboards'}},
-  {id:'zbx',x:560,y:215,e:'🔔',l:{pt:'Zabbix',en:'Zabbix'},s:{pt:'itens trapper',en:'trapper items'}}],
+  {id:'agent',x:130,y:110,l:{pt:'Agente',en:'Agent'},s:{pt:'coleta as métricas',en:'collects metrics'}},
+  {id:'server',x:390,y:110,l:{pt:'Servidor Linux',en:'Linux server'},s:{pt:'guarda e calcula',en:'stores and computes'}},
+  {id:'prom',x:650,y:70,l:{pt:'Prometheus',en:'Prometheus'},s:{pt:'busca em /metrics',en:'scrapes /metrics'}},
+  {id:'graf',x:820,y:195,l:{pt:'Grafana',en:'Grafana'},s:{pt:'painéis',en:'dashboards'}},
+  {id:'zbx',x:560,y:215,l:{pt:'Zabbix',en:'Zabbix'},s:{pt:'itens trapper',en:'trapper items'}}],
  steps:[
   {at:'agent',t:c=>[`${c.n}, vamos ver o caminho dos dados de monitoramento. O agente coleta CPU, memória, disco, patches pendentes e alertas, a cada poucos minutos.`,
                        `${c.n}, let's follow the monitoring data. The agent collects CPU, memory, disk, pending patches and alerts every few minutes.`]},
@@ -3323,60 +3337,104 @@ function gScene(id){return G_SCENES.find(s=>s.id===id);}
 function gNode(sc,id){return sc.nodes.find(n=>n.id===id);}
 function gStepText(sc,i){const c=gCtx(); const r=sc.steps[i].t(c); return (S.lang==='pt'?r[0]:(r[1]||r[0]))||'';}
 function gDur(sc){const len=gStepText(sc,G.i).length; return (2600+len*52)/1;}
-function gEdge(a,b){ /* pontos na borda dos retângulos */
- const dx=b.x-a.x, dy=b.y-a.y, hw=78, hh=40;
- const t=Math.min(dx===0?Infinity:hw/Math.abs(dx), dy===0?Infinity:hh/Math.abs(dy));
- const ux=dx*t, uy=dy*t, L=Math.hypot(dx,dy)||1, m=6/L;
- return {x1:a.x+ux+dx*m, y1:a.y+uy+dy*m, x2:b.x-ux-dx*m, y2:b.y-uy-dy*m};
+/* ícones de linha no mesmo traço do menu (desenho próprio), um por tipo de nó */
+const GI={
+ console:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',
+ server:'<rect x="4" y="3.5" width="16" height="7" rx="2"/><rect x="4" y="13.5" width="16" height="7" rx="2"/><path d="M8 7h.01M8 17h.01M12 7h5M12 17h5"/>',
+ agent:'<circle cx="12" cy="12" r="2"/><path d="M7.8 7.8a6 6 0 0 0 0 8.4M16.2 7.8a6 6 0 0 1 0 8.4M4.9 4.9a10 10 0 0 0 0 14.2M19.1 4.9a10 10 0 0 1 0 14.2"/>',
+ db:'<ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',
+ pack:'<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/>',
+ chan:'<circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="5.5" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M8.3 10.9l7.4-4.1M8.3 13.1l7.4 4.1"/>',
+ mach:'<rect x="5" y="5" width="14" height="10" rx="1.5"/><path d="M2.5 19h19"/>',
+ you:'<circle cx="12" cy="8" r="4"/><path d="M4 21c.8-4.4 4-6.5 8-6.5s7.2 2.1 8 6.5"/>',
+ appr:'<path d="M12 3l7.5 3v5.5c0 4.7-3.2 8.2-7.5 9.5-4.3-1.3-7.5-4.8-7.5-9.5V6z"/><path d="M8.8 11.8l2.3 2.3 4.3-4.4"/>',
+ audit:'<path d="M6 3h9l4 4v14H6zM15 3v4h4M9 11h7M9 14.5h7M9 18h4"/>',
+ prom:'<path d="M3 3v18h18"/><path d="M6 15l4-5 3 3 6-7"/>',
+ graf:'<path d="M3 21h18M6 21v-7M12 21V5M18 21v-10"/>',
+ zbx:'<path d="M18 9a6 6 0 0 0-12 0c0 6-2.5 7-2.5 8.5h17C20.5 16 18 15 18 9zM10 20.5a2.2 2.2 0 0 0 4 0"/>',
+ play:'<path d="M7 5l12 7-12 7z"/>', pause:'<path d="M8 5v14M16 5v14"/>', prev:'<path d="M18 6l-8 6 8 6zM6 5v14"/>', next:'<path d="M6 6l8 6-8 6zM18 5v14"/>',
+ again:'<path d="M4 12a8 8 0 1 0 2.5-5.8L4 8.5M4 3.5v5h5"/>', speed:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/>', all:'<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>'
+};
+const gIco=(k,c)=>`<svg class="${c||'gx-bi'}" viewBox="0 0 24 24" aria-hidden="true">${GI[k]||GI.server}</svg>`;
+const gPx=n=>n.x/G_W;
+/* altura do palco conforme a cena: sem área vazia em cima e sem nada por baixo do registro */
+const gMinY=sc=>Math.min(...sc.nodes.map(n=>n.y)), gSH=sc=>Math.max(...sc.nodes.map(n=>n.y))-gMinY(sc)+124, gPy=(sc,n)=>n.y-gMinY(sc)+62;
+function gEdge(a,b){ /* pontos na borda dos cartões, em pixels do palco */
+ const sc=gScene(G.scene), stg=$('#g-stage'), W=stg?stg.offsetWidth:700;
+ const ax=gPx(a)*W, ay=gPy(sc,a), bx=gPx(b)*W, by=gPy(sc,b), dx=bx-ax, dy=by-ay, nw=document.querySelector('#g-stage .gx-node'), hw=(nw?nw.offsetWidth:132)/2+2, hh=48;
+ const t=Math.min(dx===0?Infinity:hw/Math.abs(dx), dy===0?Infinity:hh/Math.abs(dy)), L=Math.hypot(dx,dy)||1, m=5/L;
+ return {x1:ax+dx*(t+m), y1:ay+dy*(t+m), x2:bx-dx*(t+m), y2:by-dy*(t+m)};
+}
+
+/* Julie: a mesma foto da tela de login (personagem gerada por IA, só ilustração). A fala fica sempre acima da cabeça. */
+function gJulie(id){
+ let foto='';
+ try{foto=`<img src="data:image/webp;base64,${LG_FR.c}" alt="Julie"><img class="gx-blink" src="data:image/webp;base64,${LG_FR.s}" alt="">`;}catch(e){}
+ return `<div class="gx-julie" id="${id}"><div class="gx-say"><p><span></span><span class="gx-ghost" aria-hidden="true"></span></p><span class="gx-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+  <div class="gx-face">${foto}</div><div class="gx-name">Julie</div></div>`;
+}
+function gSay(box,txt,n){
+ const p=box&&box.querySelector('.gx-say p'); if(!p) return;
+ n=n==null?txt.length:Math.max(0,Math.min(txt.length,Math.floor(n)));
+ if(p.dataset.t===txt&&p.dataset.n==n) return; p.dataset.t=txt; p.dataset.n=n;
+ p.setAttribute('aria-label',txt); p.firstChild.textContent=txt.slice(0,n); p.lastChild.textContent=txt.slice(n);
 }
 
 /* ---------- desenho do palco ---------- */
 function gStageHtml(sc){
- const edges=[]; const seen={};
- sc.steps.forEach(s=>{if(s.e){const k=s.e.join('>'); if(!seen[k]){seen[k]=1; edges.push(s.e);}}});
- const eh=edges.map(([a,b])=>{const p=gEdge(gNode(sc,a),gNode(sc,b)); return `<line class="g-edge" data-e="${a}>${b}" x1="${p.x1}" y1="${p.y1}" x2="${p.x2}" y2="${p.y2}" marker-end="url(#g-arr)"/>`;}).join('');
- const nh=sc.nodes.map(n=>`<g class="g-node" data-n="${n.id}"><rect x="${n.x-78}" y="${n.y-40}" width="156" height="80" rx="16"/><text class="g-em" x="${n.x}" y="${n.y-8}" text-anchor="middle">${n.e}</text><text class="g-lb" x="${n.x}" y="${n.y+16}" text-anchor="middle">${gEsc(L(n.l))}</text><text class="g-sb" x="${n.x}" y="${n.y+31}" text-anchor="middle">${gEsc(L(n.s))}</text></g>`).join('');
- return `<svg viewBox="0 0 ${G_W} ${G_H}" class="g-svg" role="img" aria-label="${gEsc(L(sc.t))}"><defs><marker id="g-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="g-arrh"/></marker></defs>
- <rect class="g-lane" x="0" y="0" width="${G_W}" height="${G_LANE+10}"/>${eh}${nh}<circle id="g-pkt" class="g-pkt" r="7" cx="-20" cy="-20"/></svg>`;
+ const nh=sc.nodes.map(n=>`<div class="gx-node" data-n="${n.id}" style="left:${(gPx(n)*100).toFixed(2)}%;top:${gPy(sc,n)}px">${gIco(n.id,'gx-ni')}<b>${gEsc(L(n.l))}</b><small>${gEsc(L(n.s))}</small></div>`).join('');
+ return `<svg class="gx-lines" aria-hidden="true"></svg>${nh}`;
+}
+function gLines(){
+ const sc=gScene(G.scene), svg=document.querySelector('#g-stage .gx-lines'); if(!sc||!svg) return;
+ const seen={}, edges=[]; sc.steps.forEach(s=>{if(s.e){const k=s.e.join('>'); if(!seen[k]){seen[k]=1; edges.push(s.e);}}});
+ const cur=sc.steps[G.i].e, on=cur?cur.join('>'):'';
+ svg.innerHTML=`<defs><marker id="g-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L9 5L1 9" class="gx-arrh"/></marker></defs>`+
+  edges.map(([a,b])=>{const p=gEdge(gNode(sc,a),gNode(sc,b)), k=a+'>'+b; return `<line class="gx-edge${k===on?' on':''}" data-e="${k}" x1="${p.x1}" y1="${p.y1}" x2="${p.x2}" y2="${p.y2}" marker-end="url(#g-arr)"/>`;}).join('')+
+  [0,1,2].map(i=>`<circle class="gx-pkt p${i}" r="${6-i*1.6}" cx="-30" cy="-30"/>`).join('');
+}
+function gLog(sc){
+ const box=$('#g-log'); if(!box) return; const de=Math.max(0,G.i-2);
+ box.innerHTML=sc.steps.slice(de,G.i+1).map((st,k)=>{const i=de+k, nd=gNode(sc,st.at);
+  const fr=gStepText(sc,i).replace(/^[^!]{0,24}!\s*/,'').split(/(?<=[.!?])\s/)[0].replace(/[.]$/,''), curto=fr.length>64?fr.slice(0,64).replace(/\s+\S*$/,'')+'…':fr;
+  const msg=st.e?`${L(gNode(sc,st.e[0]).l)} → ${L(gNode(sc,st.e[1]).l)}`:`${L(nd.l)} · ${curto}`;
+  return `<div class="${i===G.i?'on':''}"><span>${String(i+1).padStart(2,'0')}</span>${gEsc(msg)}</div>`;}).join('');
 }
 function gCtlHtml(sc){
  const n=sc.steps.length;
- return `<div class="g-ctl" role="group" aria-label="${gEsc(gS('Controles do guia','Guide controls'))}">
-  <button class="btn sm" data-act="g-prev" aria-label="${gEsc(gS('Voltar','Back'))}">⏮ <span>${gS('Voltar','Back')}</span></button>
-  <button class="btn sm primary" id="g-pp" data-act="g-play" aria-label="${gEsc(gS('Tocar ou pausar','Play or pause'))}"></button>
-  <button class="btn sm" data-act="g-next" aria-label="${gEsc(gS('Próximo','Next'))}"><span>${gS('Próximo','Next')}</span> ⏭</button>
-  <button class="btn sm" data-act="g-restart" aria-label="${gEsc(gS('Reiniciar','Restart'))}">↻ <span>${gS('Reiniciar','Restart')}</span></button>
+ return `<div class="gx-time">${sc.steps.map((s,i)=>`<button class="gx-seg" data-act="g-dot" data-v="${i}" aria-label="${gEsc(gS('Passo','Step'))} ${i+1}"><i></i><span>${i+1}</span></button>`).join('')}</div>
+ <div class="g-ctl" role="group" aria-label="${gEsc(gS('Controles do guia','Guide controls'))}">
+  <button class="btn sm" data-act="g-prev">${gIco('prev')}<span>${gS('Voltar','Back')}</span></button>
+  <button class="btn sm primary pri" id="g-pp" data-act="g-play"></button>
+  <button class="btn sm" data-act="g-next"><span>${gS('Próximo','Next')}</span>${gIco('next')}</button>
+  <button class="btn sm" data-act="g-restart">${gIco('again')}<span>${gS('Reiniciar','Restart')}</span></button>
   <button class="btn sm" id="g-spd" data-act="g-speed" aria-label="${gEsc(gS('Velocidade','Speed'))}"></button>
-  <span class="g-count" id="g-count" aria-live="polite"></span>
-  <div class="g-prog"><i id="g-prog"></i></div>
-  <div class="g-dots">${sc.steps.map((s,i)=>`<button class="g-dot" data-act="g-dot" data-v="${i}" aria-label="${gEsc(gS('Passo','Step'))} ${i+1}"></button>`).join('')}</div></div>`;
+  <span class="g-count" id="g-count" aria-live="polite"></span></div>`;
 }
 function gSceneHtml(sc){
  return `<div class="g-badge">${gS('Arquitetura planejada (versão conectada). Hoje o sistema é um simulador com dados fictícios.','Planned architecture (connected version). Today the system is a simulator with fictitious data.')}</div>
- <div class="g-wrap" id="g-wrap"><div class="g-bal" id="g-bal" role="status" aria-live="polite"><p id="g-bal-t"></p></div>
- <div class="g-scroll" id="g-scroll"><div class="g-stage" id="g-stage">${gStageHtml(sc)}<div class="g-guard" id="g-guard" aria-hidden="true">${guardianSVG(64)}</div></div></div></div>${gCtlHtml(sc)}`;
+ <div class="gx-scene" id="g-wrap">${gJulie('g-guard')}
+  <div class="gx-flow"><div class="g-scroll" id="g-scroll"><div class="gx-stage" id="g-stage" style="height:${gSH(sc)}px">${gStageHtml(sc)}</div></div>
+   <div class="gx-log"><h6>${gS('Registro do guia (demonstração)','Guide log (demo)')}</h6><div id="g-log"></div></div></div></div>${gCtlHtml(sc)}`;
 }
 
 /* ---------- estado visual ---------- */
 function gShow(){
  const sc=gScene(G.scene), root=$('#g-wrap'); if(!sc||!root) return;
- const st=sc.steps[G.i], nd=gNode(sc,st.at), wrap=root;
- const gx=nd.x/G_W*100, gy=G_LANE/G_H*100;
- const g=$('#g-guard'); g.style.left=gx+'%'; g.style.top=gy+'%'; g.classList.toggle('talk',G.playing);
- gAll('.g-node',wrap).forEach(e=>e.classList.toggle('on',e.dataset.n===st.at));
- gAll('.g-edge',wrap).forEach(e=>e.classList.toggle('on',!!st.e&&e.dataset.e===st.e.join('>')));
- $('#g-bal-t').textContent=gStepText(sc,G.i);
+ const st=sc.steps[G.i], nd=gNode(sc,st.at);
+ gAll('.gx-node',root).forEach(e=>e.classList.toggle('on',e.dataset.n===st.at));
+ gLines(); gLog(sc);
+ gSay($('#g-guard'),gStepText(sc,G.i),G.playing&&!G_REDUCED?G.el/24:null);
  const sc2=$('#g-scroll'), stg=$('#g-stage');
- if(sc2&&stg&&stg.offsetWidth>sc2.clientWidth){const want=nd.x/G_W*stg.offsetWidth-sc2.clientWidth/2; try{sc2.scrollTo({left:Math.max(0,want),behavior:G_REDUCED?'auto':'smooth'});}catch(e){sc2.scrollLeft=Math.max(0,want);}}
- const px=nd.x/G_W*(stg?stg.offsetWidth:wrap.clientWidth)-(sc2?sc2.scrollLeft:0);
- const b=$('#g-bal'); b.style.setProperty('--tx',Math.max(24,Math.min(wrap.clientWidth-24,px))+'px');
- const dots=gAll('.g-dot'); dots.forEach((d,i)=>{d.classList.toggle('on',i===G.i); d.classList.toggle('past',i<G.i);});
+ if(sc2&&stg&&stg.offsetWidth>sc2.clientWidth){const want=gPx(nd)*stg.offsetWidth-sc2.clientWidth/2; try{sc2.scrollTo({left:Math.max(0,want),behavior:G_REDUCED?'auto':'smooth'});}catch(e){sc2.scrollLeft=Math.max(0,want);}}
+ gAll('.gx-seg').forEach((d,i)=>{d.classList.toggle('on',i===G.i); d.classList.toggle('past',i<G.i); d.firstChild.style.width=i<G.i?'100%':i>G.i?'0%':Math.min(100,G.el/gDur(sc)*100)+'%';});
  const c=$('#g-count'); if(c) c.textContent=(G.i+1)+' / '+sc.steps.length;
  gCtl();
 }
+function gProg(p){const i=document.querySelector('.gx-seg.on i'); if(i) i.style.width=Math.min(100,p)+'%';}
 function gCtl(){
- const pp=$('#g-pp'); if(pp){pp.textContent=G.playing?'⏸ '+gS('Pausar','Pause'):(G.done?'↻ '+gS('Repetir','Replay'):'▶ '+gS('Tocar','Play'));}
- const sp=$('#g-spd'); if(sp) sp.textContent='⏱ '+G.speed+'x';
+ const pp=$('#g-pp'); if(pp){const k=G.playing?'pause':(G.done?'again':'play'); if(pp.dataset.k!==k+S.lang){pp.dataset.k=k+S.lang; pp.innerHTML=gIco(k)+'<span>'+(G.playing?gS('Pausar','Pause'):(G.done?gS('Repetir','Replay'):gS('Tocar','Play')))+'</span>';}}
+ const sp=$('#g-spd'); if(sp) sp.innerHTML=gIco('speed')+'<span>'+G.speed+'x</span>';
  const g=$('#g-guard'); if(g) g.classList.toggle('talk',G.playing);
 }
 function gEase(p){return p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;}
@@ -3389,23 +3447,23 @@ function gFrame(ts){
   if(G.i<sc.steps.length-1){G.i++; G.el=0; gShow();}
   else {G.playing=false; G.done=true; G.el=dur; gCtl(); G.raf=0; gPacket(sc,0); return;}
  }
- const pr=$('#g-prog'); if(pr) pr.style.width=Math.min(100,G.el/gDur(sc)*100)+'%';
+ gProg(G.el/gDur(sc)*100); gSay($('#g-guard'),gStepText(sc,G.i),G_REDUCED?null:G.el/24);
  gPacket(sc,G.el);
  G.raf=requestAnimationFrame(gFrame);
 }
 function gPacket(sc,el){
- const p=$('#g-pkt'); if(!p) return; const st=sc.steps[G.i];
- if(!st.e||G_REDUCED||!G.playing){p.setAttribute('cx',-20); p.setAttribute('cy',-20); return;}
- const e=gEdge(gNode(sc,st.e[0]),gNode(sc,st.e[1])), t=gEase((el%1700)/1700);
- p.setAttribute('cx',e.x1+(e.x2-e.x1)*t); p.setAttribute('cy',e.y1+(e.y2-e.y1)*t);
+ const ps=gAll('#g-stage .gx-pkt'); if(!ps.length) return; const st=sc.steps[G.i];
+ const e=st.e&&!G_REDUCED&&G.playing?gEdge(gNode(sc,st.e[0]),gNode(sc,st.e[1])):null;
+ ps.forEach((p,i)=>{const t=e?gEase(((el%1700)/1700))-i*.07:-1; if(t<0){p.setAttribute('cx',-30); p.setAttribute('cy',-30); return;}
+  p.setAttribute('cx',e.x1+(e.x2-e.x1)*t); p.setAttribute('cy',e.y1+(e.y2-e.y1)*t);});
 }
 function gPlay(){
  const sc=gScene(G.scene); if(!sc) return;
  if(G.done){G.i=0; G.el=0; G.done=false; gShow();}
  G.playing=true; G.last=performance.now(); if(G.raf) cancelAnimationFrame(G.raf); G.raf=requestAnimationFrame(gFrame); gCtl();
 }
-function gPause(){G.playing=false; if(G.raf) cancelAnimationFrame(G.raf); G.raf=0; gCtl(); const sc=gScene(G.scene); if(sc) gPacket(sc,0);}
-function gGo(i){const sc=gScene(G.scene); if(!sc) return; G.i=Math.max(0,Math.min(sc.steps.length-1,i)); G.el=0; G.done=false; const pr=$('#g-prog'); if(pr) pr.style.width='0%'; gShow();}
+function gPause(){G.playing=false; if(G.raf) cancelAnimationFrame(G.raf); G.raf=0; gCtl(); const sc=gScene(G.scene); if(sc){gPacket(sc,0); gSay($('#g-guard'),gStepText(sc,G.i));}}
+function gGo(i){const sc=gScene(G.scene); if(!sc) return; G.i=Math.max(0,Math.min(sc.steps.length-1,i)); G.el=0; G.done=false; gShow();}
 
 function gMount(){
  try{
@@ -3415,9 +3473,8 @@ function gMount(){
   const fresh=G.scene!==id;
   if(fresh){G.scene=id; G.i=0; G.el=0; G.done=false; G.playing=!G_REDUCED;}
   root.innerHTML=gSceneHtml(sc); gShow();
-  const pr=$('#g-prog'); if(pr) pr.style.width=Math.min(100,G.el/gDur(sc)*100)+'%';
   if(G.playing){G.last=performance.now(); G.raf=requestAnimationFrame(gFrame);}
- }catch(e){try{console.error('guardião:',e);}catch(_){}}
+ }catch(e){try{console.error('julie:',e);}catch(_){}}
 }
 window.addEventListener('resize',()=>{try{if($('#g-wrap')) gShow();}catch(e){}});
 
@@ -3428,43 +3485,45 @@ function gGuideHtml(v){
  if(EP_VIEWS.includes(v)&&ok) capa=c.u.ep==='admin'?gS('executar e aprovar','run and approve'):c.u.ep==='operate'?gS('consultar e pedir ações (com aprovação)','query and request actions (with approval)'):gS('consultar (sem executar)','query (no actions)');
  const frase=ok?gS(`Oi, ${c.n}! Como ${c.r}, você pode abrir esta tela${capa?' e '+capa:''}. Vou te mostrar como, passo a passo.`,`Hi, ${c.n}! As ${c.r}, you can open this screen${capa?' and '+capa:''}. I'll show you how, step by step.`)
                :gS(`${c.n}, esta tela está com cadeado para o seu perfil (${c.r}). Você pode ler como funciona, mas não abri-la.`,`${c.n}, this screen is locked for your profile (${c.r}). You can read how it works, but not open it.`);
- const hq=(n,txt)=>`<div class="g-hq" data-s="${n}"><span class="g-n">${n===0?'👋':n}</span><p>${n===0?gEsc(txt):gBold(txt)}</p></div>`;
- return `<div class="g-mod"><div class="g-mod-h"><svg class="g-ic"><use href="#i-${v}"/></svg><h3 style="margin:0">${gEsc(t('nav_'+v))}</h3></div>
-  <div class="g-tctl" role="group" aria-label="${gEsc(gS('Controles do guardião','Guardian controls'))}">
-   <button class="btn sm primary" id="g-tpp" data-act="g-tplay"></button>
-   <button class="btn sm" data-act="g-tprev">⏮ <span>${gS('Voltar','Back')}</span></button>
-   <button class="btn sm" data-act="g-tnext"><span>${gS('Próximo','Next')}</span> ⏭</button>
-   <button class="btn sm" data-act="g-tall">${gS('Ler tudo','Read all')}</button></div>
-  <div class="g-hqs" id="g-hqs"><div class="g-tav" id="g-tav">${guardianSVG(64)}</div>
-   <div class="g-hqcol">${hq(0,frase)}${steps.map((x,k)=>hq(k+1,S.lang==='pt'?x[0]:x[1])).join('')}</div></div>
-  ${ok?`<button class="btn primary" data-act="g-open" data-v="${v}"><svg width="18" height="18"><use href="#i-${v}"/></svg>${gS('Abrir esta tela','Open this screen')}</button>`
+ const hq=(n,txt)=>`<button type="button" class="g-hq" data-act="g-tstep" data-v="${n-1}"><span class="g-n">${n}</span><p>${gBold(txt)}</p></button>`;
+ return `<div class="g-mod"><div class="g-mod-h"><span class="gx-tile"><svg class="g-ic"><use href="#i-${v}"/></svg></span><h3 style="margin:0">${gEsc(t('nav_'+v))}</h3></div>
+  <div class="g-tctl" role="group" aria-label="${gEsc(gS('Controles da Julie','Julie controls'))}">
+   <button class="btn sm primary pri" id="g-tpp" data-act="g-tplay"></button>
+   <button class="btn sm" data-act="g-tprev">${gIco('prev')}<span>${gS('Voltar','Back')}</span></button>
+   <button class="btn sm" data-act="g-tnext"><span>${gS('Próximo','Next')}</span>${gIco('next')}</button>
+   <button class="btn sm" data-act="g-tall">${gIco('all')}<span>${gS('Ler tudo','Read all')}</span></button></div>
+  <div class="g-hqs" id="g-hqs" data-hi="${gEsc(frase)}">${gJulie('g-tav')}<div class="g-hqcol">${steps.map((x,k)=>hq(k+1,S.lang==='pt'?x[0]:x[1])).join('')}</div></div>
+  ${ok?`<button class="btn primary pri" data-act="g-open" data-v="${v}"><svg width="18" height="18"><use href="#i-${v}"/></svg>${gS('Abrir esta tela','Open this screen')}</button>`
       :`<p class="muted" style="margin:0"><svg width="16" height="16" style="vertical-align:-3px"><use href="#i-lock"/></svg> ${gS('Sem permissão no seu perfil.','Not allowed for your profile.')}</p>`}</div>`;
 }
 
-/* ---------- guardião no tutorial das telas: balões de HQ, passo a passo ou leitura livre ---------- */
+/* ---------- Julie no tutorial das telas: passo a passo ou leitura livre ---------- */
 const T={i:-1,playing:false,tm:0};
+function tSpeech(){const w=$('#g-hqs'); if(!w) return; const e=T.i>=0?w.querySelectorAll('.g-hq p')[T.i]:null; gSay($('#g-tav'),e?e.textContent:w.dataset.hi);}
 function tStop(){if(T.tm){clearTimeout(T.tm); T.tm=0;} T.playing=false;}
 function tCtl(){
- const b=$('#g-tpp'); if(b) b.textContent=T.playing?'⏸ '+gS('Pausar','Pause'):'▶ '+gS('Guardião explica','Guardian explains');
+ const b=$('#g-tpp'); if(b) b.innerHTML=gIco(T.playing?'pause':'play')+'<span>'+(T.playing?gS('Pausar','Pause'):gS('Julie explica','Julie explains'))+'</span>';
  const a=$('#g-tav'); if(a) a.classList.toggle('talk',T.playing);
+ tSpeech();
  const w=$('#g-hqs'); if(w) w.classList.toggle('focus',T.i>=0);
 }
 function tShow(i){
  const bs=gAll('.g-hq'); if(!bs.length) return; if(T.tm){clearTimeout(T.tm); T.tm=0;}
  T.i=Math.max(0,Math.min(bs.length-1,i));
  bs.forEach((e,k)=>{e.classList.toggle('on',k===T.i);});
- try{bs[T.i].scrollIntoView({behavior:G_REDUCED?'auto':'smooth',block:'center'});}catch(e){}
+ try{bs[T.i].scrollIntoView({behavior:G_REDUCED?'auto':'smooth',block:'nearest'});}catch(e){}
  tCtl();
  if(T.playing){
   const len=(bs[T.i].textContent||'').length;
   T.tm=setTimeout(()=>{ if(!$('#g-hqs')){tStop(); return;} if(T.i<bs.length-1) tShow(T.i+1); else {tStop(); tCtl();} },(2600+len*52)/G.speed);
  }
 }
-function tClick(a){
+function tClick(a,b){
  switch(a){
   case 'g-tplay': if(T.playing){tStop(); tCtl();} else {T.playing=true; const n=gAll('.g-hq').length; tShow(T.i<0||T.i>=n-1?0:T.i);} return true;
   case 'g-tnext': tShow(T.i+1); return true;
   case 'g-tprev': tShow(T.i<0?0:T.i-1); return true;
+  case 'g-tstep': tStop(); tShow(parseInt(b.dataset.v,10)||0); return true;
   case 'g-tall': tStop(); T.i=-1; gAll('.g-hq').forEach(e=>e.classList.remove('on')); tCtl(); return true;
  }
  return false;
@@ -3479,7 +3538,7 @@ VIEWS.docs=()=>{
  try{
   const q=(U.m.docQ||'').trim().toLowerCase(), norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
   const hq=txt=>!q||norm(txt).includes(norm(q));
-  const scenes=G_SCENES.filter(s=>hq(L(s.t)+' guia animado guardiao'));
+  const scenes=G_SCENES.filter(s=>hq(L(s.t)+' guia animado julie'));
   const mods=G_ORDER.filter(m=>hq(t('nav_'+m)+' tutorial '+(G_GUIDE[m]||[]).map(x=>x[0]).join(' ')));
   const refs=DOCS.filter(d=>hq(L(d.t)+' '+L(d.b).join(' ')));
   const all=[].concat(scenes.map(s=>s.id),mods.map(m=>'m_'+m),refs.map(d=>d.id));
@@ -3501,7 +3560,7 @@ VIEWS.docs=()=>{
 
 /* ---------- ações (prefixo g-) e ligação com o resto, sem mexer em nada que já existe ---------- */
 function gClick(a,b){
- if(a.indexOf('g-t')===0&&a!=='g-tN') {if(tClick(a)) return true;}
+ if(a.indexOf('g-t')===0&&a!=='g-tN') {if(tClick(a,b)) return true;}
  switch(a){
   case 'g-play': if(G.playing) gPause(); else gPlay(); return true;
   case 'g-next': {const sc=gScene(G.scene); if(sc){const was=G.playing; gGo(G.i+1); if(was&&!G.raf){G.playing=true; gPlay();}} return true;}
@@ -3514,7 +3573,7 @@ function gClick(a,b){
  return false;
 }
 const _mClickG=mClick;
-mClick=function(a,b){ if(typeof a==='string'&&a.indexOf('g-')===0){try{if(gClick(a,b)) return true;}catch(e){try{console.error('guardião:',e);}catch(_){}}} const r=_mClickG(a,b); if(a==='doc'&&r){tStop(); T.i=-1; setTimeout(gScrollBody,30);} return r; };
+mClick=function(a,b){ if(typeof a==='string'&&a.indexOf('g-')===0){try{if(gClick(a,b)) return true;}catch(e){try{console.error('julie:',e);}catch(_){}}} const r=_mClickG(a,b); if(a==='doc'&&r){tStop(); T.i=-1; setTimeout(gScrollBody,30);} return r; };
 const _renderG=render;
 render=function(){ const r=_renderG.apply(this,arguments); if(U.view==='docs'){gMount(); if($('#g-hqs')){tStop(); T.i=-1; tCtl();} else tStop();} else {tStop(); if(G.raf){cancelAnimationFrame(G.raf); G.raf=0; G.playing=false;}} return r; };
 /* Personagem da tela de login: fictícia, gerada por IA como mera ilustração. Ela não existe. */

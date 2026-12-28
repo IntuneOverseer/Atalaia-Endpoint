@@ -1,5 +1,23 @@
 # Changelog · Atalaia Endpoint
 
+## v0.6.0 · 2026-12-28
+
+### 🇧🇷 Português
+
+- **Documentação nova:** a **Julie** explica no lugar do antigo desenho, com a fala sempre acima da cabeça.
+- **Guias animados em forma de fluxo:** ícones no estilo do menu, um ponto de luz levando o pedido e a etapa atual acesa na cor do tema.
+- **Registro do guia** e **linha do tempo** numerada: clique em qualquer passo.
+- **Tutorial das telas e menu lateral** no mesmo estilo; clicar num passo faz a Julie explicar aquele passo.
+- **Sem emojis** na interface.
+
+### 🇺🇸 English
+
+- **New Documentation:** **Julie** explains instead of the old cartoon, with her words always above her head.
+- **Animated guides as a live flow:** icons matching the menu, a dot of light carrying the request and the current step lit in the theme colour.
+- **Guide log** and numbered **timeline**: click any step.
+- **Screen tutorials and side list** in the same style; clicking a step makes Julie explain it.
+- **No emojis** in the interface.
+
 ## v0.5.9 · 2026-12-28
 
 ### 🇧🇷 Português
