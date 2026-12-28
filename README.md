@@ -4,15 +4,24 @@
 
 **Gestão de endpoints Windows, Linux e macOS em um só lugar, de código aberto e gratuita.**
 
-## ▶ [Clique aqui para abrir o sistema](https://intuneoverseer.github.io/Atalaia-Endpoint/)
+<p align="center"><a href="https://intuneoverseer.github.io/Atalaia-Endpoint/"><img src="docs/img/banner-v058.gif" alt="Atalaia Endpoint: clique para testar no navegador" width="100%"></a></p>
 
-[![Tela de login do Atalaia Endpoint. Clique para abrir o sistema](docs/img/01-login.png)](https://intuneoverseer.github.io/Atalaia-Endpoint/)
+<p align="center"><b><a href="https://intuneoverseer.github.io/Atalaia-Endpoint/">▶ CLIQUE AQUI PARA TESTAR NO NAVEGADOR</a></b><br>Sem instalar nada. Entre com <code>admin</code>, <code>endpoint</code>, <code>analista</code>, <code>auditor</code>, <code>dba</code> ou <code>dados</code> e qualquer senha.</p>
 
-**Clique na imagem** e o sistema abre na tela de login, com o paladino de guarda na torre. Toda visita nova começa por ela.
+## ✨ Novidades da v0.5.8: cara nova
 
-[![Abrir o sistema](https://img.shields.io/badge/%E2%96%B6%20Abrir%20o%20sistema-Atalaia%20Endpoint-0a63e8?style=for-the-badge)](https://intuneoverseer.github.io/Atalaia-Endpoint/)
+- **Nova tela de entrada** com a **Julie**, que acompanha o mouse com os olhos e a cabeça, fecha os olhos quando você digita a senha e explica o acesso de cada perfil. Ela não entra sozinha: você clica em **Entrar** ou **Trocar usuário**. As frases são prontas e variadas, **sem inteligência artificial**.
+- **Três temas:** verde, branco suave e azul.
+- **Mapa do ecossistema** depois do login: um clique leva direto ao módulo.
+- **Avatares com foto** gerados com um clique no perfil, menu lateral com ícones, letras maiores e barras de rolagem finas.
 
-Abre direto no navegador, sem instalar nada. Entre com `admin`, `endpoint`, `analista`, `auditor`, `dba` ou `dados` e qualquer senha.
+| | |
+|---|---|
+| ![Tela de entrada](docs/img/v058-01-login.png) | ![Julie explicando o perfil](docs/img/v058-02-julie.png) |
+| ![Tema branco](docs/img/v058-07-tema-branco.png) | ![Tema azul](docs/img/v058-08-tema-azul.png) |
+| ![Mapa do ecossistema](docs/img/v058-03-ecossistema.png) | ![Painel](docs/img/v058-04-painel.png) |
+
+<sub>A Julie e as pessoas dos avatares não existem: são imagens geradas por IA, usadas como mera ilustração.</sub>
 
 O Atalaia Endpoint é um projeto de portfólio inspirado em ferramentas corporativas de gestão de endpoints, como o Tanium e o Microsoft Intune. Ele tem duas partes:
 
@@ -24,7 +33,7 @@ O Atalaia Endpoint é um projeto de portfólio inspirado em ferramentas corporat
 
 ## O que é e o que não é (hoje)
 
-| | Situação na v0.3.2 |
+| | Situação na v0.5.8 |
 |---|---|
 | Painel | **Simulador.** Os dados são fictícios e ficam só no seu navegador. O painel ainda não se conecta a máquinas reais. |
 | Scripts | **Reais.** Simulam por padrão e só alteram com `-Apply` / `--apply`. Gravam um manifesto de rollback antes de mudar qualquer coisa. |
@@ -44,7 +53,7 @@ O Atalaia Endpoint é um projeto de portfólio inspirado em ferramentas corporat
 - **Banco de dados:** SQLite real com 15 tabelas fictícias (máquinas, software, patches, vulnerabilidades, lojas, chamados). Navegar e editar tabelas, console SQL com histórico e CSV, alterar colunas e tabelas, desfazer, baixar o `.sqlite` e um assistente por regras (sem IA) que monta o SQL e só executa depois da sua confirmação.
 - **Ações e auditoria (novo):** logins, ações, aprovações, cada comando SQL, tentativas bloqueadas e mudanças de acesso, com filtros e exportação CSV.
 - **Administração (novo):** criar usuários e mudar os níveis de cada um, com antes e depois na auditoria.
-- **Meu perfil (novo):** 10 avatares originais (paladino, DBA de óculos, mago, arqueira, hacker do bem, robô sentinela, suporte de boné, analista de barba, cabelo cacheado e coque), escolhidos clicando no próprio nome no rodapé do menu, 5 temas (Claro padrão, Escuro, Castelo, Floresta e Alto contraste), cor de destaque e menu só com ícones.
+- **Meu perfil:** avatar com foto gerado automaticamente, 3 temas (verde padrão, branco suave e azul), menu só com ícones e idioma.
 - **Painel:** parque por sistema, conformidade de patch, vulnerabilidades por gravidade, máquinas de maior risco e ações em andamento.
 - **Perguntar:** monte uma pergunta ("obter X de máquinas onde Y") ou escreva em português/inglês; as respostas chegam máquina por máquina.
 - **Endpoints:** inventário com filtros e detalhes de cada máquina.
@@ -57,8 +66,9 @@ O Atalaia Endpoint é um projeto de portfólio inspirado em ferramentas corporat
 
 | | |
 |---|---|
-| ![Painel](docs/img/02-dashboard.png) | ![Perguntar](docs/img/03-ask.png) |
-| ![Patch](docs/img/05-patch.png) | ![Nova ação de software](docs/img/07-deploy.png) |
+| | |
+|---|---|
+| ![Perguntar](docs/img/v058-05-perguntar.png) | ![Patch](docs/img/v058-06-patch.png) |
 
 ## Como usar
 
@@ -103,11 +113,18 @@ Licença [MIT](LICENSE): pode usar, copiar e adaptar, inclusive em empresas, man
 
 **Windows, Linux and macOS endpoint management in one place, open source and free.**
 
-## ▶ [Click here to open the system](https://intuneoverseer.github.io/Atalaia-Endpoint/)
+<p align="center"><a href="https://intuneoverseer.github.io/Atalaia-Endpoint/"><img src="docs/img/banner-v058.gif" alt="Atalaia Endpoint: click to try it in your browser" width="100%"></a></p>
 
-[![Atalaia Endpoint sign-in screen. Click to open the system](docs/img/01-login.png)](https://intuneoverseer.github.io/Atalaia-Endpoint/)
+<p align="center"><b><a href="https://intuneoverseer.github.io/Atalaia-Endpoint/">▶ CLICK HERE TO TRY IT IN YOUR BROWSER</a></b><br>Nothing to install. Sign in as <code>admin</code>, <code>endpoint</code>, <code>analista</code>, <code>auditor</code>, <code>dba</code> or <code>dados</code> with any password.</p>
 
-**Click the image** and the system opens on the sign-in screen, with the paladin guarding the tower. Every new visit starts there.
+## ✨ New in v0.5.8: a whole new look
+
+- **New sign-in screen** with **Julie**, who follows your mouse with her eyes and head, closes her eyes while you type the password and explains what each profile can do. She never signs you in by herself: you click **Sign in** or **Switch user**. Her lines are pre-written and varied, **no artificial intelligence**.
+- **Three themes:** green, soft white and blue.
+- **Ecosystem map** after sign-in: one click opens the module.
+- **Photo avatars** generated with one click in your profile, icon side menu, larger type and thin scrollbars.
+
+<sub>Julie and the people in the avatars do not exist: they are AI-generated images, used as illustration only.</sub>
 
 Atalaia Endpoint is a portfolio project inspired by enterprise endpoint management tools such as Tanium and Microsoft Intune. It has two parts:
 
@@ -119,7 +136,7 @@ Atalaia Endpoint is a portfolio project inspired by enterprise endpoint manageme
 
 ## What it is and isn't (today)
 
-| | Status in v0.3.2 |
+| | Status in v0.5.8 |
 |---|---|
 | Dashboard | **Simulator.** Data is fictitious and stays in your browser. It does not connect to real machines yet. |
 | Scripts | **Real.** They simulate by default and only change things with `-Apply` / `--apply`. A rollback manifest is written before any change. |
@@ -134,7 +151,7 @@ Atalaia Endpoint is a portfolio project inspired by enterprise endpoint manageme
 - **Sign-in with 6 fictitious users** and **separation of duties** (v0.3.1): the global administrator only grants access, the endpoint administrator deploys, fixes and approves, and the database belongs to the DBA. Each user has separate **endpoint** (none, read, operate with approval, administer) and **database** (none, query, data, structure) levels.
 - **8 new modules in v0.3.0**, with fictitious data: Threats (MITRE ATT&CK alerts, isolate machine, kill process), Integrity, Performance, Policies, Sensitive data (always masked), Reports (8 ready-made, CSV, equivalent SQL, scheduled delivery), Integrations (including Zabbix and Grafana since v0.3.1, all simulated) and in-app Documentation. Since v0.3.2 the Documentation has an **animated guardian** (4 animations with speech balloons, play/pause and a tutorial for each screen) showing the planned architecture.
 - **Database:** real SQLite with 15 fictitious tables, table browser and editor, SQL console with history and CSV, structure changes, undo, `.sqlite` download and a rule-based assistant (no AI).
-- **Actions & audit (new)**, **Administration (new)** and **My profile (new):** 10 original avatars, 5 themes (Light default, Dark, Castle, Forest, High contrast), accent color and icons-only menu.
+- **Actions & audit (new)**, **Administration (new)** and **My profile:** auto-generated photo avatar, 3 themes (green default, soft white and blue) and icons-only menu.
 - Dashboard, Ask (fleet-wide questions), Endpoints, Discover (unmanaged devices), Software & Deploy, Patch (pilot → production rings), Vulnerabilities (CVEs and CIS checks).
 - **Real script** button on every action: step by step, target list and downloadable scripts.
 - Portuguese and English, mobile friendly, honors "reduce motion".

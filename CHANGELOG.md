@@ -1,5 +1,31 @@
 # Changelog · Atalaia Endpoint
 
+## v0.5.8 · 2026-12-28
+
+### 🇧🇷 Português
+
+- **Interface nova** na tela de entrada e dentro do sistema: letras maiores e mais leves, barras de rolagem finas e logo que acompanha o tema.
+- **Julie na tela de entrada:** acompanha o mouse com os olhos e a cabeça, fecha os olhos na digitação da senha, explica o acesso do perfil escolhido e espera o clique em **Entrar** ou **Trocar usuário**. 136 frases por idioma, escritas à mão, sem repetir até acabar o assunto. Sem inteligência artificial.
+- A fala da Julie nunca cobre o rosto: o rosto se ajusta ao tamanho da tela.
+- **Ponteiro da entrada:** no computador, a seta dá lugar a uma bolinha com rastro, só na tela de login.
+- **Três temas** (verde, branco suave e azul), no lugar dos cinco anteriores.
+- **Mapa "Seu ecossistema Atalaia"** depois do login; só avança com **Pular** ou clicando em um módulo.
+- **Avatares com foto** gerados no perfil, no lugar dos desenhos.
+- Permissões, dados, banco e segurança continuam como antes.
+- A Julie e as pessoas dos avatares não existem: são imagens geradas por IA como mera ilustração.
+
+### 🇺🇸 English
+
+- **New interface** on the sign-in screen and inside the system: larger, lighter type, thin scrollbars and a logo that follows the theme.
+- **Julie on the sign-in screen:** follows the mouse with eyes and head, closes her eyes while the password is typed, explains the chosen profile and waits for **Sign in** or **Switch user**. 136 hand-written lines per language, no repeats until a topic is used up. No artificial intelligence.
+- Julie's text never covers her face: the face resizes to fit the screen.
+- **Sign-in pointer:** on computers the arrow becomes a dot with a trail, on the sign-in screen only.
+- **Three themes** (green, soft white, blue) instead of the previous five.
+- **"Your Atalaia ecosystem" map** after sign-in; it only moves on with **Skip** or by clicking a module.
+- **Photo avatars** generated in the profile, replacing the drawings.
+- Permissions, data, database and security are unchanged.
+- Julie and the avatar people do not exist: they are AI-generated images used as illustration only.
+
 ## v0.3.2 · 2026-12-07
 
 ### 🇧🇷 Português

@@ -44,7 +44,11 @@ O `index.html` é gerado a partir de partes menores (HTML, CSS e JavaScript puro
 | `part2c.html` | temas, menu em ícones, avatares, banco, auditoria e administração (v0.2.0) |
 | `part3.js` a `part8.js` | idiomas, dados fictícios, motor de ações e módulos de endpoints |
 | `part9a.js` | kit de scripts no painel |
-| `part9v.js` | avatares em SVG |
+| `part9v.js` | desenhos de apoio em SVG |
+| `part9av.js` | fotos dos avatares (pessoas fictícias geradas por IA) |
+| `part9l0.js` | quadros da Julie (personagem fictícia gerada por IA) |
+| `part9j.js` | frases prontas da Julie, PT e EN |
+| `part2d.html`, `part2e.html` | tela de entrada e temas atuais |
 | `part9u.js` | usuários, níveis, temas, auditoria e administração |
 | `part9d.js` | módulo Banco de dados |
 | `part9r.js` | tela de login |

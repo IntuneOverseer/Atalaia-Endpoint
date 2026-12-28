@@ -79,7 +79,7 @@ A tela **Ações e auditoria** aparece para o administrador global e para quem t
 | SQL | todo comando executado no banco, com linhas lidas ou alteradas, erros, desfazer e download do arquivo |
 | Bloqueado | botão, tela ou comando SQL negado pelo nível |
 | Acesso | usuário criado, níveis alterados (com antes → depois), usuários restaurados, auditoria exportada |
-| Perfil | troca de avatar, tema, cor de destaque e modo do menu |
+| Perfil | troca de avatar, tema, idioma e modo do menu |
 
 Tem filtro por categoria e usuário, busca e **Exportar CSV**. Não existe botão para apagar registros, e **Restaurar demonstração** não apaga a auditoria. Ficam guardados os 3.000 registros mais recentes neste navegador.
 
@@ -102,18 +102,17 @@ Travas:
 
 Clicando no cartão do usuário (avatar ou nome), no canto de baixo do menu, cada usuário escolhe:
 
-- **Avatar:** 10 opções originais (paladino, DBA de óculos, cabelo cacheado, coque, arqueira, hacker do bem, suporte de boné, robô sentinela, mago e analista de barba).
-- **Tema:** Claro (padrão), Escuro, Castelo, Floresta e Alto contraste.
-- **Cor de destaque:** padrão do tema, azul, ciano, verde, âmbar, roxo ou tijolo. O tema Alto contraste usa cores fixas.
+- **Avatar:** foto de pessoa fictícia (imagem gerada por IA), gerada automaticamente no perfil.
+- **Tema:** verde (padrão), branco suave e azul.
 - **Menu lateral:** completo ou só ícones (no celular, o menu sempre abre completo).
 - **Idioma:** português ou inglês.
 
-As escolhas ficam salvas por usuário. Ao sair, a tela volta ao tema claro.
+As escolhas ficam salvas por usuário.
 
 ## Onde mudar no código
 
 - `src/part9u.js`: `USERS_DEF` (usuários padrão), `EP_BLOCK` (ações bloqueadas por nível), `viewAllowed()` (quais telas cada um abre), `THEMES` e `ACCENTS`.
-- `src/part9v.js`: os avatares em SVG.
+- `src/part9av.js`: as fotos dos avatares (pessoas fictícias geradas por IA).
 - `src/part9d.js`: `sqlNeed()` (nível exigido por comando SQL).
 
 > Numa versão conectada, o login viria do Entra ID ou do AD, com MFA, e os níveis de grupos de segurança. Uma regra no navegador não substitui a autorização no servidor.
@@ -140,6 +139,6 @@ Six fictitious users; **any non-empty password works**. Real sign-in with MFA is
 - **Database levels:** Query (SELECT) · Data (INSERT/UPDATE/DELETE, undo) · Structure (also ALTER/CREATE/DROP, rebuild).
 - **Audit:** sign-ins, endpoint actions, approvals, every SQL command, blocked attempts, access changes (before → after) and profile changes. Filters, search and CSV export; no delete button; the latest 3,000 records are kept.
 - **Administration:** only for users with **Grants access** (global administrator), whatever their endpoint level. Edit title, levels, audit permission, global administrator flag and active flag; create users; restore the 6 defaults. You cannot remove your own global administrator role or deactivate yourself, and at least one active global administrator must exist. Users saved by older versions (`atalaia.users.v020`) are no longer read.
-- **My profile:** 10 original avatars, 5 themes (Light default, Dark, Castle, Forest, High contrast), accent color, icons-only menu, language. Saved per user.
+- **My profile:** auto-generated photo avatar (fictional, AI-generated people), 3 themes (green default, soft white, blue), icons-only menu, language. Saved per user.
 
 Since v0.3.0 the side menu lists every module for everyone, greying out and locking the ones outside the profile, and blocked actions are refused in the click handler itself, not just visually. In a connected version, enforcement belongs on the server.

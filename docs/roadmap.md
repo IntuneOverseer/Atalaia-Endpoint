@@ -15,7 +15,7 @@ Planos, não promessas com data. O que está pronto fica no [CHANGELOG](../CHANG
 - **Banco de dados** com SQLite real no navegador: tabelas, console SQL, alteração de estrutura, desfazer e assistente por regras (sem IA). Ver [banco-de-dados.md](banco-de-dados.md).
 - **5 usuários** com dois níveis independentes (endpoints e banco) e tela **Administração**.
 - **Ações e auditoria** com filtros e exportação em CSV.
-- **10 avatares** originais e **5 temas** (o claro continua padrão), cor de destaque e menu só com ícones.
+- **Avatares** e **temas** (na v0.5.8: foto fictícia gerada no perfil e 3 temas), menu só com ícones.
 - Desenho de login real com SSO e MFA em [seguranca-e-acesso.md](seguranca-e-acesso.md).
 
 ## Feito · v0.3.0

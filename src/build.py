@@ -33,7 +33,15 @@ wasm = base64.b64encode((VEN / 'sql-wasm.wasm').read_bytes()).decode('ascii')
     '\n/* ===== sql.js 1.17.0 (SQLite em WebAssembly) embutido pelo build.py a partir de vendor/ (não editar aqui) =====\n'
     + lic + '\n*/\n' + sqljs + '\nconst SQL_WASM_B64 = "' + wasm + '";\n', encoding='utf-8')
 
-order = ['part1.html', 'part2.html', 'part2b.html', 'part2c.html', 'part3.js', 'part4.js', 'part5.js', 'part6.js', 'part7.js', 'part8.js', 'part9k.js', 'part9a.js', 'part9v.js', 'part9u.js', 'part9s.js', 'part9d.js', 'part9m.js', 'part9g.js', 'part9r.js', 'part9.js']
+order = ['part1.html', 'part2.html', 'part2b.html', 'part2c.html', 'part2d.html', 'part2e.html', 'part3.js', 'part4.js', 'part5.js', 'part6.js', 'part7.js', 'part8.js', 'part9k.js', 'part9a.js', 'part9av.js', 'part9v.js', 'part9u.js', 'part9s.js', 'part9d.js', 'part9m.js', 'part9g.js', 'part9l0.js', 'part9j.js','part9r.js', 'part9.js']
 out = ROOT.parent / 'index.html'
-out.write_text(''.join((ROOT / f).read_text(encoding='utf-8') for f in order), encoding='utf-8')
+import re
+def soften(css):
+    w={'900':'600','800':'600','700':'600','600':'500'}
+    css=re.sub(r'(font-weight:\s*)(900|800|700|600)\b',lambda m:m[1]+w[m[2]],css)
+    return re.sub(r'(\bfont:\s*)(900|800|700|600)\b',lambda m:m[1]+w[m[2]],css)
+def part(f):
+    s=(ROOT / f).read_text(encoding='utf-8')
+    return re.sub(r'<style>.*?</style>',lambda m:soften(m[0]),s,flags=re.S) if f.endswith('.html') else s
+out.write_text(''.join(part(f) for f in order), encoding='utf-8')
 print(out, out.stat().st_size, 'bytes ·', len(files), 'arquivos do kit embutidos')

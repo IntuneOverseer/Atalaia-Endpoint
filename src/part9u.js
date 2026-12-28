@@ -22,7 +22,7 @@ const LV_HELP={
  ep:{none:{pt:'Não vê os módulos de endpoints.',en:'Cannot see endpoint modules.'},read:{pt:'Vê tudo, não executa nada.',en:'Sees everything, runs nothing.'},operate:{pt:'Cria ações; um administrador de endpoint aprova.',en:'Creates actions; an endpoint administrator approves.'},admin:{pt:'Implanta, corrige, aplica políticas e aprova as ações dos operadores.',en:'Deploys, fixes, applies policies and approves operators’ actions.'}},
  db:{none:{pt:'Não vê o banco de dados.',en:'Cannot see the database.'},query:{pt:'Só consulta. O banco fica em modo somente leitura.',en:'Query only. The database runs read-only.'},data:{pt:'Consulta e altera linhas.',en:'Queries and changes rows.'},struct:{pt:'Tudo em Dados + muda tabelas e colunas.',en:'Everything in Data + changes tables and columns.'}}
 };
-const DEF_PREFS={theme:'claro',side:'full',accent:''};
+const DEF_PREFS={theme:'brisa',side:'full',accent:''};
 const USERS_DEF=[
  {key:'admin',   name:'Marina Costa', title:{pt:'Administradora global',en:'Global administrator'},   avatar:'paladino', ep:'read',   db:'none',  aud:true, acc:true, active:true},
  {key:'endpoint',name:'Bruno Ramos',  title:{pt:'Administrador de endpoint',en:'Endpoint administrator'},avatar:'suporte', ep:'admin',  db:'none',  aud:false,acc:false,active:true},
@@ -84,13 +84,14 @@ function audDetail(d){return d&&typeof d==='object'?L(d):String(d||'');}
 
 /* ---------- temas ---------- */
 const THEMES={
- claro:{pt:'Claro',en:'Light',sw:['#edf2f8','#ffffff','#0a63e8','#0b1626']},
- escuro:{pt:'Escuro',en:'Dark',sw:['#12161d','#1b212b','#5b9bff','#e7edf5']},
- castelo:{pt:'Castelo',en:'Castle',sw:['#f4ede2','#fffaf3','#a8431f','#c98a1b']},
- floresta:{pt:'Floresta',en:'Forest',sw:['#edf4ef','#fbfefc','#1f7a4d','#2f9e8f']},
- contraste:{pt:'Alto contraste',en:'High contrast',sw:['#ffffff','#ffffff','#0033a0','#000000']}
+ verde:{pt:'Verde e preto',en:'Green and black',mode:'dark',sw:'#2fbf7a',fx:['47,224,138','236,238,241']},
+ branco:{pt:'Branco e azul',en:'White and blue',mode:'light',sw:'#7fb0f5',fx:['47,111,214','120,170,240']},
+ azul:{pt:'Azul noite',en:'Night blue',mode:'dark',sw:'#6d5ee0',fx:['77,141,255','150,120,255']}
 };
-/* [claro, claro escuro, tema escuro, tema escuro escuro] — testados para contraste de texto (WCAG AA) */
+const THEME_LS='atalaia.theme.v033';
+function themeChoice(){let v=null; try{v=localStorage.getItem(THEME_LS);}catch(e){} return THEMES[v]?v:'verde';}
+function themeSave(v){try{localStorage.setItem(THEME_LS,v);}catch(e){}}
+/* [tema claro, claro escuro, tema escuro, tema escuro escuro] — testados para contraste de texto (WCAG AA) */
 const ACCENTS={
  azul:{pt:'Azul',en:'Blue',c:['#0a63e8','#0748b0','#5b9bff','#3b7ff0']},
  ciano:{pt:'Ciano',en:'Cyan',c:['#00788c','#005c6b','#2cc6d8','#1fb3c6']},
@@ -99,15 +100,18 @@ const ACCENTS={
  roxo:{pt:'Roxo',en:'Purple',c:['#6b3fd1','#5129a8','#a98bff','#9473f5']},
  tijolo:{pt:'Tijolo',en:'Brick',c:['#b0421f','#8a3216','#ff8a66','#f0754f']}
 };
+function themeDots(){const cur=themeChoice(); return Object.entries(THEMES).map(([k,x])=>`<button type="button" class="tdot ${cur===k?'on':''}" data-act="lg-theme" data-v="${k}" style="--c:${x.sw}" title="${L(x)}" aria-label="${tt('Tema','Theme')}: ${L(x)}" aria-pressed="${cur===k}"></button>`).join('');}
 function applyTheme(){
  const u=me(), p=u?u.prefs:DEF_PREFS, root=document.documentElement;
- root.dataset.theme=THEMES[p.theme]?p.theme:'claro';
+ const th=themeChoice();
+ root.dataset.theme='brisa'; root.dataset.skin=th; root.dataset.mode=THEMES[th].mode;
+ document.querySelectorAll('.dots').forEach(d=>{d.innerHTML=themeDots();});
  document.body.classList.toggle('side-icons',p.side==='icons');
  const a=ACCENTS[p.accent];
- if(a&&p.theme!=='contraste'){const dark=p.theme==='escuro'; root.style.setProperty('--accent',a.c[dark?2:0]); root.style.setProperty('--accent-d',a.c[dark?3:1]);}
+ if(a){const dark=(THEMES[th]||{}).mode==='dark'; root.style.setProperty('--accent',a.c[dark?2:0]); root.style.setProperty('--accent-d',a.c[dark?3:1]);}
  else {root.style.removeProperty('--accent'); root.style.removeProperty('--accent-d');}
 }
-function setPref(k,v){const u=me(); if(!u) return; const old=u.prefs[k]; u.prefs[k]=v; saveUsers(); applyTheme(); if(old!==v){const nm={theme:{pt:'tema',en:'theme'},side:{pt:'menu lateral',en:'side menu'},accent:{pt:'cor de destaque',en:'accent color'}}[k]||{pt:k,en:k}, lab=(x,lg)=>{const o=(THEMES[x]||ACCENTS[x]||{full:{pt:'completo',en:'full'},icons:{pt:'só ícones',en:'icons only'}}[x]); return o?o[lg]:(lg==='pt'?'padrão':'default');};
+function setPref(k,v){const u=me(); if(!u) return; const old=u.prefs[k]; u.prefs[k]=v; if(k==='theme') themeSave(v); saveUsers(); applyTheme(); if(old!==v){const nm={theme:{pt:'tema',en:'theme'},side:{pt:'menu lateral',en:'side menu'},accent:{pt:'cor de destaque',en:'accent color'}}[k]||{pt:k,en:k}, lab=(x,lg)=>{const o=(THEMES[x]||ACCENTS[x]||{full:{pt:'completo',en:'full'},icons:{pt:'só ícones',en:'icons only'}}[x]); return o?o[lg]:(lg==='pt'?'padrão':'default');};
   audit('profile','pref',{pt:`${nm.pt}: ${lab(old,'pt')} → ${lab(v,'pt')}`,en:`${nm.en}: ${lab(old,'en')} → ${lab(v,'en')}`});}}
 
 /* ---------- caixa do usuário no menu ---------- */
@@ -116,22 +120,22 @@ function renderWho(){
  document.body.className=document.body.className.replace(/\b(r|ep|db)-\w+/g,'').trim()+(u?` r-${u.key} ep-${u.ep} db-${u.db}`:'');
  let w=$('#who'); if(!w){w=document.createElement('div'); w.id='who'; w.className='who'; $('.side-foot').prepend(w);}
  if(!u){w.hidden=true; applyTheme(); return;} w.hidden=false;
- w.innerHTML=`<button class="av av-btn" data-act="profile" title="${tt('Meu perfil','My profile')}" aria-label="${tt('Abrir meu perfil','Open my profile')}">${avatarSVG(u.avatar,40)}</button><button class="who-txt" data-act="profile" title="${tt('Meu perfil','My profile')}"><b>${esc(u.name)}</b><small>${esc(uTitle(u))}${u.ep==='read'&&u.db==='query'?' · '+t('rb_ro'):''}</small></button><button class="btn sm" data-act="logout" title="${t('logout')}">${t('logout')}</button>`;
+ w.innerHTML=`<button class="av av-btn" data-act="profile" title="${tt('Meu perfil','My profile')}" aria-label="${tt('Abrir meu perfil','Open my profile')}">${iniHtml(u,40)}</button><button class="who-txt" data-act="profile" title="${tt('Meu perfil','My profile')}"><b>${esc(u.name)}</b><small>${esc(uTitle(u))}${u.ep==='read'&&u.db==='query'?' · '+t('rb_ro'):''}</small></button><button class="btn sm" data-act="logout" title="${t('logout')}">${t('logout')}</button>`;
  applyTheme();
 }
 
 /* ---------- painel "Meu perfil" ---------- */
+let AV_OPTS=[];
 function openProfile(){
  const u=me(); if(!u) return; U.drawer='profile';
  $('#d-title').textContent=tt('Meu perfil','My profile');
  const p=u.prefs;
  $('#d-body').innerHTML=`
- <div class="pf-head">${avatarSVG(u.avatar,72)}<div><b>${esc(u.name)}</b><span class="muted">${esc(uTitle(u))} · ${esc(u.key)}@atalaia.demo</span></div></div>
- <section class="pf-sec"><h3>${tt('Avatar','Avatar')}</h3><div class="av-grid">${Object.keys(AVATARS).map(k=>`<button class="av-pick ${u.avatar===k?'on':''}" data-act="pf-av" data-v="${k}" aria-pressed="${u.avatar===k}" title="${esc(L(AVATARS[k]))}">${avatarSVG(k,56)}<span>${esc(L(AVATARS[k]))}</span></button>`).join('')}</div></section>
- <section class="pf-sec"><h3>${tt('Tema','Theme')}</h3><div class="th-grid">${Object.keys(THEMES).map(k=>{const th=THEMES[k]; return `<button class="th-pick ${p.theme===k?'on':''}" data-act="pf-theme" data-v="${k}" aria-pressed="${p.theme===k}"><span class="th-prev" style="background:${th.sw[0]}"><i style="background:${th.sw[1]};border-color:${th.sw[3]}33"></i><i style="background:${th.sw[2]}"></i><i style="background:${th.sw[3]}"></i></span><b>${esc(L(th))}${k==='claro'?' · '+tt('padrão','default'):''}</b></button>`;}).join('')}</div></section>
- <section class="pf-sec"><h3>${tt('Cor de destaque','Accent color')}</h3><div class="row">${['',...Object.keys(ACCENTS)].map(k=>{const a=ACCENTS[k]; return `<button class="acc-pick ${p.accent===k?'on':''}" data-act="pf-acc" data-v="${k}" aria-pressed="${p.accent===k}" title="${a?esc(L(a)):tt('Padrão do tema','Theme default')}">${a?`<i style="background:${a.c[0]}"></i>`:'<i class="def">A</i>'}<span>${a?esc(L(a)):tt('Padrão do tema','Theme default')}</span></button>`;}).join('')}</div>${p.theme==='contraste'?`<p class="muted" style="margin:8px 0 0">${tt('O tema alto contraste usa cores fixas para garantir a leitura.','High contrast uses fixed colors to keep text readable.')}</p>`:''}</section>
+ <div class="pf-head">${iniHtml(u,64)}<div><b>${esc(u.name)}</b><span class="muted">${esc(uTitle(u))} · ${esc(u.key)}@atalaia.demo</span></div></div>
+ <section class="pf-sec"><h3>${tt('Tema','Theme')}</h3><div class="row dots">${themeDots()}</div></section>
+ <section class="pf-sec"><h3>Avatar</h3><div class="row"><button class="btn sm pri" data-act="pf-av-gen">${AV_OPTS.length?tt('Gerar outros','Generate more'):tt('Gerar automático','Generate automatically')}</button>${avOf(u)?`<button class="btn sm" data-act="pf-av-set" data-v="">${tt('Usar iniciais','Use initials')}</button>`:''}</div>${AV_OPTS.length?`<div class="av-grid">${AV_OPTS.map(x=>`<button type="button" class="av-opt ${avOf(u)===x?'on':''}" data-act="pf-av-set" data-v="${x}" aria-label="${tt('Escolher este avatar','Choose this avatar')}">${avatarImg(x,64)}</button>`).join('')}</div>`:''}</section>
  <section class="pf-sec"><h3>${tt('Menu lateral','Side menu')}</h3><div class="row"><button class="chip ${p.side!=='icons'?'on':''}" data-act="pf-side" data-v="full">${tt('Completo (ícone e nome)','Full (icon and name)')}</button><button class="chip ${p.side==='icons'?'on':''}" data-act="pf-side" data-v="icons">${tt('Só ícones','Icons only')}</button></div><p class="muted" style="margin:8px 0 0">${tt('No celular o menu sempre abre completo.','On phones the menu always opens in full.')}</p></section>
- <section class="pf-sec"><h3>${tt('Idioma','Language')}</h3><div class="row"><button class="chip ${S.lang==='pt'?'on':''}" data-act="lang" data-v="pt">Português</button><button class="chip ${S.lang==='en'?'on':''}" data-act="lang" data-v="en">English</button></div></section>
+ <section class="pf-sec"><h3>${tt('Idioma','Language')}</h3><div class="row"><button class="chip ${S.lang==='pt'?'on':''}" data-act="lang" data-v="pt">PT</button><button class="chip ${S.lang==='en'?'on':''}" data-act="lang" data-v="en">EN</button></div></section>
  <section class="pf-sec"><h3>${tt('Meu acesso','My access')}</h3>${accessCard(u)}<p class="muted" style="margin:8px 0 0">${tt('Só o administrador global muda os níveis de acesso, na tela Administração.','Only the global administrator changes access levels, in Administration.')}</p></section>
  <button class="btn" data-act="logout"><svg><use href="#i-x"/></svg>${t('logout')}</button>`;
  openDrawer();
@@ -182,7 +186,7 @@ VIEWS.admin=()=>{
  return `
  <div class="card"><h3>${tt('Usuários','Users')} <small>${USERS.filter(u=>u.active).length} ${tt('ativos de','active of')} ${USERS.length}</small></h3>
   <div class="tbl-wrap"><table class="adm"><thead><tr><th>${tt('Usuário','User')}</th><th>${tt('Cargo','Title')}</th><th>${tt('Endpoints','Endpoints')}</th><th>${tt('Banco de dados','Database')}</th><th title="${tt('Pode ver a auditoria','Can view the audit log')}">${tt('Vê auditoria','Sees audit')}</th><th title="${tt('Cria usuários e dá permissões','Creates users and grants access')}">${tt('Dá permissões','Grants access')}</th><th>${tt('Ativo','Active')}</th><th></th></tr></thead><tbody>
-  ${USERS.map(u=>{const isMe=self&&self.key===u.key; return `<tr class="${u.active?'':'off'}"><td><div class="row" style="gap:10px;flex-wrap:nowrap"><span class="av-mini">${avatarSVG(u.avatar,36)}</span><div><b>${esc(u.name)}</b>${isMe?` <span class="pill p-acc">${tt('você','you')}</span>`:''}<div class="muted mono">${esc(u.key)}@atalaia.demo</div></div></div></td>
+  ${USERS.map(u=>{const isMe=self&&self.key===u.key; return `<tr class="${u.active?'':'off'}"><td><div class="row" style="gap:10px;flex-wrap:nowrap"><span class="av-mini">${iniHtml(u,30)}</span><div><b>${esc(u.name)}</b>${isMe?` <span class="pill p-acc">${tt('você','you')}</span>`:''}<div class="muted mono">${esc(u.key)}@atalaia.demo</div></div></div></td>
    <td><input class="input sm-in" id="ad-ti-${u.key}" value="${esc(uTitle(u))}" aria-label="${tt('Cargo','Title')}"></td>
    <td>${sel('ad-ep-'+u.key,'ep',EP_LV,u.ep,false)}</td><td>${sel('ad-db-'+u.key,'db',DB_LV,u.db,false)}</td>
    <td><label class="ck"><input type="checkbox" id="ad-au-${u.key}" ${u.aud||u.acc?'checked':''} ${u.acc?'disabled':''} aria-label="${tt('Pode ver a auditoria','Can view the audit log')}"></label></td>
@@ -231,8 +235,7 @@ function adminNew(){
  if(!/^[a-z][a-z0-9._-]{2,23}$/.test(key)) return toast(tt('Login inválido: use 3 a 24 letras minúsculas, números, ponto, hífen ou sublinhado, começando por letra.','Invalid login: use 3 to 24 lowercase letters, digits, dot, hyphen or underscore, starting with a letter.'),'bad');
  if(userBy(key)) return toast(tt('Já existe um usuário com esse login.','A user with that login already exists.'),'bad');
  if(ep==='none'&&db==='none'&&!aud&&!acc) return toast(tt('O usuário precisa de pelo menos um acesso.','The user needs at least one access.'),'bad');
- const av=Object.keys(AVATARS)[USERS.length%Object.keys(AVATARS).length];
- const u={key,name,title:title||tt('Usuário','User'),avatar:av,ep,db,aud:acc?true:aud,acc,active:true,prefs:Object.assign({},DEF_PREFS)};
+ const u={key,name,title:title||tt('Usuário','User'),ep,db,aud:acc?true:aud,acc,active:true,prefs:Object.assign({},DEF_PREFS)};
  USERS.push(u); saveUsers(); audit('access','user-create',`${name} (${key}) · endpoints=${ep} · banco=${db} · auditoria=${u.aud} · admin_global=${u.acc}`);
  toast(tt(`Usuário ${name} criado. Login: ${key}`,`User ${name} created. Login: ${key}`),'ok'); render(true);
 }
@@ -255,9 +258,10 @@ function openConfirm(title,body,code,fn,danger,typeWord){
 function uxClick(a,b){
  switch(a){
   case 'profile': openProfile(); return true;
-  case 'pf-av': {const u=me(); if(u){const o=u.avatar; u.avatar=b.dataset.v; saveUsers(); audit('profile','avatar',`${o} → ${u.avatar}`); renderWho(); openProfile();} return true;}
   case 'pf-theme': setPref('theme',b.dataset.v); openProfile(); render(true); return true;
   case 'pf-acc': setPref('accent',b.dataset.v); openProfile(); render(true); return true;
+  case 'pf-av-gen': {const all=AV_IMG.map((_,i)=>'p'+i), rest=all.filter(x=>!AV_OPTS.includes(x)); AV_OPTS=(rest.length>=8?rest:all).sort(()=>Math.random()-.5).slice(0,8);} openProfile(); return true;
+  case 'pf-av-set': {const u=me(); if(!u) return true; u.prefs.av=b.dataset.v; saveUsers(); audit('profile','pref',{pt:'avatar alterado',en:'avatar changed'}); renderWho(); openProfile(); render(true); return true;}
   case 'pf-side': setPref('side',b.dataset.v); openProfile(); return true;
   case 'audcat': U.aud.cat=b.dataset.v; U.aud.lim=100; render(true); return true;
   case 'audmore': U.aud.lim+=200; render(true); return true;

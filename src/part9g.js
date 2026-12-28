@@ -234,7 +234,7 @@ function gCtlHtml(sc){
 function gSceneHtml(sc){
  return `<div class="g-badge">${gS('Arquitetura planejada (versão conectada). Hoje o sistema é um simulador com dados fictícios.','Planned architecture (connected version). Today the system is a simulator with fictitious data.')}</div>
  <div class="g-wrap" id="g-wrap"><div class="g-bal" id="g-bal" role="status" aria-live="polite"><p id="g-bal-t"></p></div>
- <div class="g-scroll" id="g-scroll"><div class="g-stage" id="g-stage">${gStageHtml(sc)}<div class="g-guard" id="g-guard" aria-hidden="true">${avatarSVG('paladino',64)}</div></div></div></div>${gCtlHtml(sc)}`;
+ <div class="g-scroll" id="g-scroll"><div class="g-stage" id="g-stage">${gStageHtml(sc)}<div class="g-guard" id="g-guard" aria-hidden="true">${guardianSVG(64)}</div></div></div></div>${gCtlHtml(sc)}`;
 }
 
 /* ---------- estado visual ---------- */
@@ -315,7 +315,7 @@ function gGuideHtml(v){
    <button class="btn sm" data-act="g-tprev">⏮ <span>${gS('Voltar','Back')}</span></button>
    <button class="btn sm" data-act="g-tnext"><span>${gS('Próximo','Next')}</span> ⏭</button>
    <button class="btn sm" data-act="g-tall">${gS('Ler tudo','Read all')}</button></div>
-  <div class="g-hqs" id="g-hqs"><div class="g-tav" id="g-tav">${avatarSVG('paladino',64)}</div>
+  <div class="g-hqs" id="g-hqs"><div class="g-tav" id="g-tav">${guardianSVG(64)}</div>
    <div class="g-hqcol">${hq(0,frase)}${steps.map((x,k)=>hq(k+1,S.lang==='pt'?x[0]:x[1])).join('')}</div></div>
   ${ok?`<button class="btn primary" data-act="g-open" data-v="${v}"><svg width="18" height="18"><use href="#i-${v}"/></svg>${gS('Abrir esta tela','Open this screen')}</button>`
       :`<p class="muted" style="margin:0"><svg width="16" height="16" style="vertical-align:-3px"><use href="#i-lock"/></svg> ${gS('Sem permissão no seu perfil.','Not allowed for your profile.')}</p>`}</div>`;
